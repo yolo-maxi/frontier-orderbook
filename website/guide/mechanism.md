@@ -55,6 +55,8 @@ materializes survivors once at the end. Cost: O(order endpoints crossed +
 bitmap words), independent of tick count. `maxPay` budgets park
 mid-run at the exact affordable thin tick and resume losslessly.
 
+<FeatureExplainers focus="sweep" />
+
 ## 4. Shapes are second-order notes
 
 A ladder with linearly varying size (`L0 + slope·k`) adds two entries to a

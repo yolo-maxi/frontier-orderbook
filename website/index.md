@@ -3,7 +3,7 @@ layout: home
 hero:
   name: "FRONTIER"
   text: "The order book is back onchain."
-  tagline: A full central-limit order book, living on the chain. Prices in tenths of a cent. Whole ladders in one click. Fills that wait for you. No operator — nothing to trust but the chain.
+  tagline: A full central-limit order book, living on the chain. Thin ticks without a gas penalty. Whole ladders in one click. Fills that wait for you. No operator — nothing to trust but the chain.
   actions:
     - theme: brand
       text: Trade at the edge
@@ -15,8 +15,8 @@ hero:
       text: How it works
       link: /guide/mechanism
 features:
-  - title: Ticks finer than a cent
-    details: Prices step in $0.001 increments — granularity a centralized exchange would envy. The gas bill doesn't care how fine the grid is. That's the breakthrough; the numbers are in the table.
+  - title: Thin ticks without a tax
+    details: Production books use a 1 bp geometric tick curve; the demo uses $0.001 linear ticks to make the point visible. The gas bill doesn't care how fine the grid is. That's the breakthrough; the numbers are in the table.
     link: /guide/gas
     linkText: See the numbers
   - title: Ladders, not orders
@@ -62,5 +62,8 @@ What's left is what order books were always better at: real limit
 orders, real price-time priority on a grid, depth you can see, and
 market making that doesn't bleed against arbitrage by design.
 
+<FeatureExplainers />
+
 *Start with [The Mechanism](/guide/mechanism), price it in
-[Gas](/guide/gas), or read [how we talk about it](/brand).*
+[Gas](/guide/gas), or read the first-class guide to
+[range orders, copy liquidity, and frontier sweeps](/guide/features).*

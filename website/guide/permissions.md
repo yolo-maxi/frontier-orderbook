@@ -46,3 +46,12 @@ use the same registry for keeper-driven rebalancing.
 
 Transferable positions compose with this: transfer the position, and the
 new owner's grants govern it.
+
+## Compliance markets
+
+The same "operators trigger, owners receive" rule is what lets Frontier
+support compliant assets without turning operators into custodians. In a
+B20-style stock or RWA market, issuer policy can freeze an account while a
+permissionless quarantine path removes that frozen maker's affected
+position from live liquidity. The caller earns no withdrawal right; value
+is credited to the frozen owner or issuer-defined recovery path.

@@ -17,6 +17,8 @@ export default defineConfig({
         text: 'Protocol',
         items: [
           { text: 'The Mechanism', link: '/guide/mechanism' },
+          { text: 'Range, Copy, Sweep', link: '/guide/features' },
+          { text: 'Markets', link: '/guide/markets' },
           { text: 'Architecture', link: '/guide/architecture' },
           { text: 'Delegatable Permissions', link: '/guide/permissions' },
           { text: 'Hooks', link: '/guide/hooks' },
