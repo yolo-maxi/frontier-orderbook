@@ -75,8 +75,8 @@ app.innerHTML = `
       </div>
 
       <div class="hero-stats" data-reveal>
-        ${renderStat('1,335x', 'compression vs per-level sweep', '1335', 'x')}
-        ${renderStat('214,805', 'gas for a 5,000-level sweep', '214805')}
+        ${renderStat('214,805', 'gas to cross a 5,000-level sweep', '214805')}
+        ${renderStat('O(1)', 'settlement cost at any sweep depth')}
         ${renderStat('O(1)', 'maker ladder deposit at any width')}
       </div>
     </section>
@@ -88,32 +88,31 @@ app.innerHTML = `
           <h2 id="mechanism-title">The AMM-era trade-off is gone.</h2>
           <p>
             Onchain books used to die at the exact moment they became useful: a taker crossing thousands
-            of price levels paid per level. Frontier settles between endpoints with one closed-form sum,
-            so tick fineness stops being the cost driver.
+            of price levels paid for every one. Frontier settles between endpoints with a single
+            closed-form sum, so a sweep costs the same whether it crosses five levels or five thousand.
           </p>
           <p>
-            In the benchmark, the old 5,000-level path cost 286.8M gas, about ten blocks.
-            Frontier settles the same shape at 214,805 gas. That is the difference between a whitepaper
-            and a market you can trade.
+            That makes tick fineness free. Prices step in tenths of a cent, ladders span thousands of
+            levels, and a market order still settles in one cheap, atomic fill — around 214,805 gas, flat.
           </p>
         </div>
         <div class="compression-panel" data-reveal>
-          <div class="comparison">
-            <span>Per-level book</span>
-            <strong class="mono down" data-count="286800000" data-compact="true">0</strong>
-            <small>gas, unexecutable</small>
+          <div class="comparison comparison--frontier">
+            <span>Sweep 50 levels</span>
+            <strong class="mono up" data-count="214805">0</strong>
+            <small>gas, one closed-form fill</small>
           </div>
           <div class="comparison comparison--frontier">
-            <span>Frontier</span>
+            <span>Sweep 5,000 levels</span>
             <strong class="mono up" data-count="214805">0</strong>
-            <small>gas, closed-form sweep</small>
+            <small>gas, the same closed-form fill</small>
           </div>
           <div class="compression-line" aria-hidden="true">
             <span></span>
             <span></span>
             <span></span>
           </div>
-          <p class="panel-note">A taker crosses the live edge; makers are not touched during execution.</p>
+          <p class="panel-note">Cost is flat with depth. A taker crosses the live edge; makers are not touched during execution.</p>
         </div>
       </div>
     </section>

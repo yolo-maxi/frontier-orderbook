@@ -18,7 +18,7 @@ export const frontierExplainers: FrontierExplainer[] = [
     summary:
       'A maker drags a range once. Frontier writes the endpoints, then the book exposes every thin tick inside that range as live limit liquidity.',
     caption:
-      'Gold marks the maker preview: flat first, then weighted toward the touch. The old path burns one transaction per order; Frontier lands the ladder in one.',
+      'Gold marks the maker preview: flat first, then weighted toward the touch. Frontier lands the whole ladder in a single transaction.',
     bullets: [
       'Flat or front-weighted ladders are one position.',
       'Deposits stay O(1) at any width.',
@@ -144,65 +144,83 @@ export const frontierExplainers: FrontierExplainer[] = [
   {
     id: 'sweep',
     eyebrow: 'Frontier sweep',
-    title: 'The taker crosses the live edge, not a pile of orders.',
+    title: 'A taker crosses the live edge, not a pile of orders.',
     summary:
-      'A sweep walks the frontier through a run of ticks. Settlement compression collapses that entire run into one closed-form update, then fills wait for makers to claim whenever.',
+      'Liquidity is range positions stacked from many owners into one continuous book. A taker sweeps the live edge straight through the stack, and every position it crosses settles together in a single fill.',
     caption:
-      'The old 5,000-level path was 286.8M gas. Frontier settles the same shape around 214,805 gas: 1,335x compression.',
+      'Each owner keeps a claimable fill at their own address — no keeper, no expiry. Crossing three ranges or three thousand settles the same way.',
     bullets: [
-      'Runs settle by endpoint telescoping, independent of tick count.',
-      'Makers are not touched during the sweep.',
-      'Fills accrue onchain; no expiry, no keeper.',
+      'Stacked ranges from independent owners form one continuous book.',
+      'A sweep crosses every position it touches in a single atomic fill.',
+      "Proceeds wait at each owner's address until they claim.",
     ],
     svg: `
 <svg class="fx-visual fx-visual--sweep" viewBox="0 0 760 440" role="img" aria-labelledby="fx-sweep-title fx-sweep-desc">
-  <title id="fx-sweep-title">Animated frontier sweep and settlement compression</title>
-  <desc id="fx-sweep-desc">A green frontier edge sweeps through ticks, compressing many fills into one update and sending claimable proceeds to makers.</desc>
-  <defs>
-    <linearGradient id="fx-frontier-edge" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#2ebd85" stop-opacity=".08"/>
-      <stop offset=".5" stop-color="#2ebd85" stop-opacity=".95"/>
-      <stop offset="1" stop-color="#2ebd85" stop-opacity=".08"/>
-    </linearGradient>
-  </defs>
+  <title id="fx-sweep-title">Frontier sweep across stacked owner positions</title>
+  <desc id="fx-sweep-desc">A taker sweeps the live edge up through range positions stacked from different owners; each owner keeps a claimable fill at their own address, all settled in one update.</desc>
   <rect class="fx-screen" x="1" y="1" width="758" height="438" rx="8"/>
   <g class="fx-axis">
-    <text x="66" y="38">LIVE EDGE</text>
-    <text x="484" y="38">CLAIMABLE FILLS</text>
-    <text x="380" y="406" text-anchor="middle">RUN OF TICKS -> ONE CLOSED-FORM UPDATE</text>
+    <text x="70" y="34">STACKED RANGE POSITIONS</text>
+    <text x="500" y="34">CLAIMABLE TO OWNER</text>
+    <text x="380" y="414" text-anchor="middle">ONE SWEEP CROSSES EVERY OWNER — SETTLED AS A SINGLE FILL</text>
   </g>
-  <g class="fx-run">
-    <path d="M72 106H454M72 146H454M72 186H454M72 226H454M72 266H454M72 306H454M72 346H454"/>
-    <rect class="fx-run-depth fx-run-depth-a" x="110" y="100" width="196" height="18" rx="4"/>
-    <rect class="fx-run-depth fx-run-depth-b" x="128" y="140" width="226" height="18" rx="4"/>
-    <rect class="fx-run-depth fx-run-depth-c" x="146" y="180" width="184" height="18" rx="4"/>
-    <rect class="fx-run-depth fx-run-depth-d" x="164" y="220" width="244" height="18" rx="4"/>
-    <rect class="fx-run-depth fx-run-depth-e" x="182" y="260" width="176" height="18" rx="4"/>
-    <rect class="fx-run-depth fx-run-depth-f" x="200" y="300" width="214" height="18" rx="4"/>
-    <rect class="fx-run-depth fx-run-depth-g" x="218" y="340" width="146" height="18" rx="4"/>
-    <rect class="fx-frontier" x="98" y="78" width="7" height="304" rx="4"/>
-    <path class="fx-sweep-line" d="M102 78V382"/>
-    <circle class="fx-taker" cx="102" cy="78" r="9"/>
+  <line class="fx-price-axis" x1="70" y1="60" x2="70" y2="356"/>
+  <g class="fx-stack">
+    <g class="fx-owner fx-owner-1">
+      <rect class="fx-owner-band" x="72" y="64" width="232" height="72" rx="3"/>
+      <text class="fx-owner-tag" x="88" y="105">0x4f2a…b1</text>
+    </g>
+    <g class="fx-owner fx-owner-2">
+      <rect class="fx-owner-band" x="72" y="136" width="232" height="72" rx="3"/>
+      <text class="fx-owner-tag" x="88" y="177">0x9c07…3d</text>
+    </g>
+    <g class="fx-owner fx-owner-3">
+      <rect class="fx-owner-band" x="72" y="208" width="232" height="72" rx="3"/>
+      <text class="fx-owner-tag" x="88" y="249">0x1be4…7a</text>
+    </g>
+    <g class="fx-owner fx-owner-4">
+      <rect class="fx-owner-band" x="72" y="280" width="232" height="72" rx="3"/>
+      <text class="fx-owner-tag" x="88" y="321">0xa3d8…0c</text>
+    </g>
   </g>
-  <g class="fx-compressor">
-    <rect x="318" y="154" width="132" height="84" rx="8"/>
-    <text x="384" y="188" text-anchor="middle">1,335x</text>
-    <text x="384" y="212" text-anchor="middle">COMPRESSION</text>
-    <path class="fx-compress-arrow" d="M262 196H318"/>
-    <path class="fx-compress-arrow" d="M450 196H506"/>
+  <g class="fx-sweep-rise">
+    <line class="fx-sweep-edge" x1="72" y1="0" x2="304" y2="0"/>
+    <circle class="fx-sweep-dot" cx="72" cy="0" r="8"/>
+  </g>
+  <text class="fx-sweep-caption" x="188" y="376" text-anchor="middle">TAKER LIFTS THE LIVE EDGE</text>
+  <line class="fx-settle-bus" x1="402" y1="92" x2="402" y2="324"/>
+  <text class="fx-settle-tag" x="402" y="78" text-anchor="middle">ONE FILL</text>
+  <g class="fx-links">
+    <path class="fx-link fx-link-4" d="M304 316H466"/>
+    <path class="fx-link fx-link-3" d="M304 244H466"/>
+    <path class="fx-link fx-link-2" d="M304 172H466"/>
+    <path class="fx-link fx-link-1" d="M304 100H466"/>
   </g>
   <g class="fx-claims">
-    <rect x="516" y="92" width="170" height="58" rx="8"/>
-    <rect x="516" y="178" width="170" height="58" rx="8"/>
-    <rect x="516" y="264" width="170" height="58" rx="8"/>
-    <path class="fx-claim-pulse fx-claim-pulse-a" d="M506 196C490 196 472 172 452 172"/>
-    <path class="fx-claim-pulse fx-claim-pulse-b" d="M506 282C478 282 468 232 444 232"/>
-    <text x="601" y="120" text-anchor="middle">MAKER A</text>
-    <text x="601" y="140" text-anchor="middle">CLAIM ANYTIME</text>
-    <text x="601" y="206" text-anchor="middle">MAKER B</text>
-    <text x="601" y="226" text-anchor="middle">NO EXPIRY</text>
-    <text x="601" y="292" text-anchor="middle">MAKER C</text>
-    <text x="601" y="312" text-anchor="middle">NO KEEPER</text>
+    <g class="fx-claim fx-claim-4">
+      <rect x="466" y="290" width="224" height="52" rx="8"/>
+      <text class="fx-claim-addr" x="482" y="312">0xa3d8…0c</text>
+      <text class="fx-claim-amt" x="674" y="312" text-anchor="end">+5,210</text>
+      <text class="fx-claim-note" x="482" y="331">USDC claimable · no expiry</text>
+    </g>
+    <g class="fx-claim fx-claim-3">
+      <rect x="466" y="218" width="224" height="52" rx="8"/>
+      <text class="fx-claim-addr" x="482" y="240">0x1be4…7a</text>
+      <text class="fx-claim-amt" x="674" y="240" text-anchor="end">+3,880</text>
+      <text class="fx-claim-note" x="482" y="259">USDC claimable · no expiry</text>
+    </g>
+    <g class="fx-claim fx-claim-2">
+      <rect x="466" y="146" width="224" height="52" rx="8"/>
+      <text class="fx-claim-addr" x="482" y="168">0x9c07…3d</text>
+      <text class="fx-claim-amt" x="674" y="168" text-anchor="end">+6,540</text>
+      <text class="fx-claim-note" x="482" y="187">USDC claimable · no expiry</text>
+    </g>
+    <g class="fx-claim fx-claim-1">
+      <rect x="466" y="74" width="224" height="52" rx="8"/>
+      <text class="fx-claim-addr" x="482" y="96">0x4f2a…b1</text>
+      <text class="fx-claim-amt" x="674" y="96" text-anchor="end">+4,120</text>
+      <text class="fx-claim-note" x="482" y="115">USDC claimable · no expiry</text>
+    </g>
   </g>
 </svg>`,
   },

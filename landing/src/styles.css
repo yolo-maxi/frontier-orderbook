@@ -1340,3 +1340,230 @@ p {
     transform: none;
   }
 }
+
+/* --- Frontier sweep explainer (stacked owners → claims) --- */
+.fx-price-axis {
+  stroke: rgba(230, 232, 234, 0.18);
+  stroke-width: 1;
+}
+
+.fx-owner-band {
+  fill: rgba(46, 189, 133, 0.34);
+  stroke: rgba(46, 189, 133, 0.6);
+  stroke-width: 1;
+}
+
+.fx-owner-tag {
+  fill: var(--bone);
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  opacity: 0.92;
+}
+
+.explainer-card.is-visible .fx-owner-band,
+.explainer-card.is-replaying .fx-owner-band {
+  animation: ownerSweep 900ms ease forwards;
+}
+
+.fx-owner-1 .fx-owner-band {
+  animation-delay: 1800ms;
+}
+.fx-owner-2 .fx-owner-band {
+  animation-delay: 1300ms;
+}
+.fx-owner-3 .fx-owner-band {
+  animation-delay: 800ms;
+}
+.fx-owner-4 .fx-owner-band {
+  animation-delay: 300ms;
+}
+
+.fx-sweep-rise {
+  transform: translateY(352px);
+}
+
+.explainer-card.is-visible .fx-sweep-rise,
+.explainer-card.is-replaying .fx-sweep-rise {
+  animation: sweepRise 2200ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.fx-sweep-edge {
+  stroke: var(--green);
+  stroke-width: 3;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 10px rgba(46, 189, 133, 0.65));
+}
+
+.fx-sweep-dot {
+  fill: var(--green);
+  filter: drop-shadow(0 0 14px rgba(46, 189, 133, 0.7));
+}
+
+.fx-sweep-caption {
+  fill: var(--green);
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  opacity: 0;
+}
+
+.explainer-card.is-visible .fx-sweep-caption,
+.explainer-card.is-replaying .fx-sweep-caption {
+  animation: fadeScale 500ms ease 200ms forwards;
+}
+
+.fx-settle-bus {
+  stroke: var(--gold);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 240;
+  stroke-dashoffset: 240;
+  opacity: 0.85;
+}
+
+.fx-settle-tag {
+  fill: var(--gold);
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  opacity: 0;
+}
+
+.explainer-card.is-visible .fx-settle-bus,
+.explainer-card.is-replaying .fx-settle-bus {
+  animation: drawPath 900ms ease 700ms forwards;
+}
+
+.explainer-card.is-visible .fx-settle-tag,
+.explainer-card.is-replaying .fx-settle-tag {
+  animation: fadeScale 500ms ease 900ms forwards;
+}
+
+.fx-link {
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 170;
+  stroke-dashoffset: 170;
+  opacity: 0.9;
+}
+
+.explainer-card.is-visible .fx-link,
+.explainer-card.is-replaying .fx-link {
+  animation: drawPath 600ms ease forwards;
+}
+
+.fx-link-4 {
+  animation-delay: 360ms;
+}
+.fx-link-3 {
+  animation-delay: 860ms;
+}
+.fx-link-2 {
+  animation-delay: 1360ms;
+}
+.fx-link-1 {
+  animation-delay: 1860ms;
+}
+
+.fx-claim {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.explainer-card.is-visible .fx-claim,
+.explainer-card.is-replaying .fx-claim {
+  animation: fadeScale 460ms ease forwards;
+}
+
+.fx-claim-4 {
+  animation-delay: 420ms;
+}
+.fx-claim-3 {
+  animation-delay: 920ms;
+}
+.fx-claim-2 {
+  animation-delay: 1420ms;
+}
+.fx-claim-1 {
+  animation-delay: 1920ms;
+}
+
+.fx-claim-addr {
+  fill: var(--bone);
+  font-family: var(--mono);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.fx-claim-amt {
+  fill: var(--green);
+  font-family: var(--mono);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.fx-claim-note {
+  fill: #8a93a0;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+@keyframes ownerSweep {
+  0% {
+    fill: rgba(46, 189, 133, 0.34);
+  }
+  35% {
+    fill: rgba(240, 185, 11, 0.42);
+    stroke: rgba(240, 185, 11, 0.85);
+  }
+  100% {
+    fill: rgba(46, 189, 133, 0.16);
+    stroke: rgba(240, 185, 11, 0.55);
+  }
+}
+
+@keyframes sweepRise {
+  0% {
+    transform: translateY(352px);
+  }
+  100% {
+    transform: translateY(60px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .explainer-card .fx-sweep-rise,
+  .explainer-card .fx-owner-band,
+  .explainer-card .fx-link,
+  .explainer-card .fx-claim,
+  .explainer-card .fx-settle-bus,
+  .explainer-card .fx-settle-tag,
+  .explainer-card .fx-sweep-caption {
+    animation: none !important;
+  }
+  .fx-sweep-rise {
+    transform: translateY(60px);
+  }
+  .fx-claim,
+  .fx-sweep-caption,
+  .fx-settle-tag {
+    opacity: 1;
+  }
+  .fx-link,
+  .fx-settle-bus {
+    stroke-dashoffset: 0;
+  }
+  .fx-owner-band {
+    fill: rgba(46, 189, 133, 0.2);
+    stroke: rgba(240, 185, 11, 0.5);
+  }
+}
