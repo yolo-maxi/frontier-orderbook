@@ -1567,3 +1567,94 @@ p {
     stroke: rgba(240, 185, 11, 0.5);
   }
 }
+
+/* --- Range explainer: two endpoints → posted ladder --- */
+.fx-range-stem {
+  stroke: var(--gold);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 240;
+  stroke-dashoffset: 240;
+  filter: drop-shadow(0 0 8px rgba(240, 185, 11, 0.4));
+}
+
+.explainer-card.is-visible .fx-range-stem,
+.explainer-card.is-replaying .fx-range-stem {
+  animation: drawPath 700ms ease 200ms forwards;
+}
+
+.fx-range-cap {
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 2;
+  stroke-linecap: round;
+  opacity: 0;
+}
+
+.explainer-card.is-visible .fx-range-cap,
+.explainer-card.is-replaying .fx-range-cap {
+  animation: fadeIn 400ms ease 350ms forwards;
+}
+
+.fx-range-price {
+  fill: var(--gold);
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 700;
+  opacity: 0;
+}
+
+.explainer-card.is-visible .fx-range-price,
+.explainer-card.is-replaying .fx-range-price {
+  animation: fadeIn 400ms ease 460ms forwards;
+}
+
+.fx-empty-tick {
+  fill: #5b636e;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.fx-chip {
+  opacity: 0;
+}
+
+.explainer-card.is-visible .fx-chip,
+.explainer-card.is-replaying .fx-chip {
+  animation: fadeIn 500ms ease 1150ms forwards;
+}
+
+.fx-chip-num {
+  fill: var(--gold);
+  font-family: var(--mono);
+  font-size: 18px;
+  font-weight: 800;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .explainer-card .fx-range-stem,
+  .explainer-card .fx-range-cap,
+  .explainer-card .fx-range-price,
+  .explainer-card .fx-chip {
+    animation: none !important;
+  }
+  .fx-range-stem {
+    stroke-dashoffset: 0;
+  }
+  .fx-range-cap,
+  .fx-range-price,
+  .fx-chip {
+    opacity: 1;
+  }
+}

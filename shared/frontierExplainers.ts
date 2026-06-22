@@ -18,7 +18,7 @@ export const frontierExplainers: FrontierExplainer[] = [
     summary:
       'A maker drags a range once. Frontier writes the endpoints, then the book exposes every thin tick inside that range as live limit liquidity.',
     caption:
-      'Gold marks the maker preview: flat first, then weighted toward the touch. Frontier lands the whole ladder in a single transaction.',
+      'Pick a high and a low price. Frontier posts a resting limit order at every tick between them, in one transaction, and stores the whole position as just those two endpoints. Size can be flat or weighted toward the touch.',
     bullets: [
       'Flat or front-weighted ladders are one position.',
       'Deposits stay O(1) at any width.',
@@ -37,25 +37,39 @@ export const frontierExplainers: FrontierExplainer[] = [
   </defs>
   <rect class="fx-screen" x="1" y="1" width="758" height="438" rx="8"/>
   <g class="fx-axis">
-    <text x="70" y="34">MAKER PREVIEW → LIVE LADDER</text>
-    <text x="380" y="414" text-anchor="middle">ONE DRAG · ONE TRANSACTION · TWO ENDPOINTS WRITTEN</text>
+    <text x="40" y="34">PICK A HIGH AND A LOW PRICE</text>
+    <text x="380" y="416" text-anchor="middle">ONE TRANSACTION POSTS A LIMIT ORDER AT EVERY TICK BETWEEN — STORED AS JUST TWO ENDPOINTS</text>
   </g>
-  <line class="fx-price-axis" x1="92" y1="58" x2="92" y2="374"/>
+  <line class="fx-price-axis" x1="132" y1="72" x2="132" y2="384"/>
   <g class="fx-grid">
-    <path d="M92 96H704M92 140H704M92 184H704M92 228H704M92 272H704M92 316H704M92 360H704"/>
+    <path d="M132 84H708M132 120H708M132 156H708M132 192H708M132 228H708M132 264H708M132 300H708M132 336H708M132 372H708"/>
+  </g>
+  <g class="fx-empty">
+    <text class="fx-empty-tick" x="146" y="88">— no order above your range</text>
+    <text class="fx-empty-tick" x="146" y="376">— no order below your range</text>
   </g>
   <g class="fx-ladder">
-    <rect class="fx-bar fx-bar-7" x="96" y="86" width="184" height="22" rx="4"/>
-    <rect class="fx-bar fx-bar-6" x="96" y="130" width="236" height="22" rx="4"/>
-    <rect class="fx-bar fx-bar-5" x="96" y="174" width="304" height="22" rx="4"/>
-    <rect class="fx-bar fx-bar-4" x="96" y="218" width="376" height="22" rx="4"/>
-    <rect class="fx-bar fx-bar-3" x="96" y="262" width="456" height="22" rx="4"/>
-    <rect class="fx-bar fx-bar-2" x="96" y="306" width="536" height="22" rx="4"/>
-    <rect class="fx-bar fx-bar-1" x="96" y="350" width="608" height="22" rx="4"/>
-    <path class="fx-drag" d="M104 360C236 330 320 296 408 244C512 184 606 138 698 96"/>
-    <circle class="fx-handle fx-handle-a" cx="104" cy="360" r="9"/>
-    <circle class="fx-handle fx-handle-b" cx="698" cy="96" r="9"/>
-    <rect class="fx-sheen" x="80" y="80" width="124" height="300" rx="8"/>
+    <rect class="fx-bar fx-bar-7" x="140" y="110" width="150" height="20" rx="3"/>
+    <rect class="fx-bar fx-bar-6" x="140" y="146" width="198" height="20" rx="3"/>
+    <rect class="fx-bar fx-bar-5" x="140" y="182" width="252" height="20" rx="3"/>
+    <rect class="fx-bar fx-bar-4" x="140" y="218" width="312" height="20" rx="3"/>
+    <rect class="fx-bar fx-bar-3" x="140" y="254" width="378" height="20" rx="3"/>
+    <rect class="fx-bar fx-bar-2" x="140" y="290" width="450" height="20" rx="3"/>
+    <rect class="fx-bar fx-bar-1" x="140" y="326" width="528" height="20" rx="3"/>
+  </g>
+  <g class="fx-range-pick">
+    <line class="fx-range-stem" x1="132" y1="120" x2="132" y2="336"/>
+    <path class="fx-range-cap" d="M118 120H152M118 336H152"/>
+    <circle class="fx-handle fx-handle-b" cx="132" cy="120" r="8"/>
+    <circle class="fx-handle fx-handle-a" cx="132" cy="336" r="8"/>
+    <text class="fx-range-price" x="120" y="115" text-anchor="end">4000.60</text>
+    <text class="fx-range-price" x="120" y="343" text-anchor="end">4000.00</text>
+  </g>
+  <g class="fx-chip">
+    <rect x="470" y="96" width="216" height="98" rx="8"/>
+    <text class="fx-chip-num" x="488" y="127">1</text><text x="514" y="127">transaction</text>
+    <text class="fx-chip-num" x="488" y="155">2</text><text x="514" y="155">endpoints stored</text>
+    <text class="fx-chip-num" x="488" y="183">7</text><text x="514" y="183">live limit orders</text>
   </g>
 </svg>`,
   },
