@@ -61,10 +61,10 @@ hookless books are byte-identical to a system without hooks.
 
 ## Against per-level settlement
 
-For reference, the same scenarios on a conventional per-level engine (the
-pre-telescoping implementation, `test/PublishBench.t.sol` at both
-commits): a 5,000-level sweep was 286.8M gas — about ten blocks,
-unexecutable — versus 214,805 now, a **1,335× compression**. Fine ticks
+For reference, the same scenarios on a **naive per-level path** that settles
+each tick as its own write (benchmarked in `test/PublishBench.t.sol`): a
+5,000-level sweep is 286.8M gas — about ten blocks, unexecutable — versus
+214,805 with endpoint telescoping, a **1,335× compression**. Fine ticks
 went from the reason on-chain books die to costing nothing; the full
 before/after matrix lives in the bench file.
 

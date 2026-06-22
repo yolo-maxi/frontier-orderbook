@@ -27,7 +27,7 @@ export const frontierExplainers: FrontierExplainer[] = [
     svg: `
 <svg class="fx-visual fx-visual--range" viewBox="0 0 760 440" role="img" aria-labelledby="fx-range-title fx-range-desc">
   <title id="fx-range-title">Animated range order ladder</title>
-  <desc id="fx-range-desc">A gold maker preview expands across ticks and becomes a live ladder in one transaction, compared with a slower one-order-per-transaction lane.</desc>
+  <desc id="fx-range-desc">A maker drags one gold preview across many ticks; it lands as a full ladder of limit orders in a single transaction that writes only the two endpoints.</desc>
   <defs>
     <linearGradient id="fx-range-sheen" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0" stop-color="#f0b90b" stop-opacity="0"/>
@@ -36,42 +36,26 @@ export const frontierExplainers: FrontierExplainer[] = [
     </linearGradient>
   </defs>
   <rect class="fx-screen" x="1" y="1" width="758" height="438" rx="8"/>
-  <g class="fx-grid">
-    <path d="M70 68H690M70 118H690M70 168H690M70 218H690M70 268H690M70 318H690M70 368H690"/>
-    <path d="M130 52V386M190 52V386M250 52V386M310 52V386M370 52V386M430 52V386M490 52V386M550 52V386M610 52V386"/>
-  </g>
   <g class="fx-axis">
-    <text x="72" y="37">OLD PATH</text>
-    <text x="432" y="37">FRONTIER LADDER</text>
-    <text x="72" y="408">ONE ORDER = ONE TX</text>
-    <text x="432" y="408">ONE TX = RANGE CURVE</text>
+    <text x="70" y="34">MAKER PREVIEW → LIVE LADDER</text>
+    <text x="380" y="414" text-anchor="middle">ONE DRAG · ONE TRANSACTION · TWO ENDPOINTS WRITTEN</text>
   </g>
-  <g class="fx-old-orders">
-    <rect x="86" y="328" width="88" height="18" rx="4"/>
-    <rect x="104" y="284" width="88" height="18" rx="4"/>
-    <rect x="122" y="240" width="88" height="18" rx="4"/>
-    <rect x="140" y="196" width="88" height="18" rx="4"/>
-    <rect x="158" y="152" width="88" height="18" rx="4"/>
-    <rect x="176" y="108" width="88" height="18" rx="4"/>
-    <path d="M238 117h64M220 161h82M202 205h100M184 249h118M166 293h136M148 337h154"/>
+  <line class="fx-price-axis" x1="92" y1="58" x2="92" y2="374"/>
+  <g class="fx-grid">
+    <path d="M92 96H704M92 140H704M92 184H704M92 228H704M92 272H704M92 316H704M92 360H704"/>
   </g>
   <g class="fx-ladder">
-    <path class="fx-drag" d="M438 326C474 286 503 254 536 218C570 179 602 142 660 96"/>
-    <circle class="fx-handle fx-handle-a" cx="438" cy="326" r="9"/>
-    <circle class="fx-handle fx-handle-b" cx="660" cy="96" r="9"/>
-    <rect class="fx-bar fx-bar-1" x="430" y="318" width="78" height="20" rx="4"/>
-    <rect class="fx-bar fx-bar-2" x="430" y="282" width="92" height="20" rx="4"/>
-    <rect class="fx-bar fx-bar-3" x="430" y="246" width="108" height="20" rx="4"/>
-    <rect class="fx-bar fx-bar-4" x="430" y="210" width="132" height="20" rx="4"/>
-    <rect class="fx-bar fx-bar-5" x="430" y="174" width="168" height="20" rx="4"/>
-    <rect class="fx-bar fx-bar-6" x="430" y="138" width="204" height="20" rx="4"/>
-    <rect class="fx-bar fx-bar-7" x="430" y="102" width="238" height="20" rx="4"/>
-    <rect class="fx-sheen" x="410" y="88" width="94" height="270" rx="8"/>
-  </g>
-  <g class="fx-chip">
-    <rect x="308" y="193" width="92" height="54" rx="8"/>
-    <text x="354" y="216" text-anchor="middle">1 TX</text>
-    <text x="354" y="236" text-anchor="middle">2 DELTAS</text>
+    <rect class="fx-bar fx-bar-7" x="96" y="86" width="184" height="22" rx="4"/>
+    <rect class="fx-bar fx-bar-6" x="96" y="130" width="236" height="22" rx="4"/>
+    <rect class="fx-bar fx-bar-5" x="96" y="174" width="304" height="22" rx="4"/>
+    <rect class="fx-bar fx-bar-4" x="96" y="218" width="376" height="22" rx="4"/>
+    <rect class="fx-bar fx-bar-3" x="96" y="262" width="456" height="22" rx="4"/>
+    <rect class="fx-bar fx-bar-2" x="96" y="306" width="536" height="22" rx="4"/>
+    <rect class="fx-bar fx-bar-1" x="96" y="350" width="608" height="22" rx="4"/>
+    <path class="fx-drag" d="M104 360C236 330 320 296 408 244C512 184 606 138 698 96"/>
+    <circle class="fx-handle fx-handle-a" cx="104" cy="360" r="9"/>
+    <circle class="fx-handle fx-handle-b" cx="698" cy="96" r="9"/>
+    <rect class="fx-sheen" x="80" y="80" width="124" height="300" rx="8"/>
   </g>
 </svg>`,
   },

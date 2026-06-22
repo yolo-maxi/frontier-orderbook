@@ -39,7 +39,7 @@ through resting liquidity. It does not loop over makers, and it does not
 settle every thin tick as an independent order.
 
 Between endpoints the active ladder is affine, so the sweep collapses the
-whole run into a closed-form update. In the benchmark, a conventional
-5,000-level sweep cost 286.8M gas; Frontier settles the same shape at
+whole run into a closed-form update. In the benchmark, a naive per-level
+5,000-level sweep costs 286.8M gas; Frontier settles the same shape at
 214,805 gas, a 1,335x compression. Fills accrue to maker positions and
 wait onchain until the maker claims.
