@@ -47,15 +47,15 @@ export const frontierExplainers: FrontierExplainer[] = [
   <line class="fx-dim-axis" x1="120" y1="184" x2="120" y2="360"/>
   <line class="fx-dim-axis" x1="120" y1="360" x2="690" y2="360"/>
   <g class="fx-depth">
-    <rect class="fx-depth-col fx-dc-1" x="127" y="320" width="50" height="40"/>
-    <rect class="fx-depth-col fx-dc-2" x="190" y="280" width="50" height="80"/>
-    <rect class="fx-depth-col fx-dc-3" x="253" y="240" width="50" height="120"/>
-    <rect class="fx-depth-col fx-dc-4" x="316" y="200" width="50" height="160"/>
-    <rect class="fx-depth-col fx-dc-5" x="379" y="200" width="50" height="160"/>
-    <rect class="fx-depth-col fx-dc-6" x="442" y="200" width="50" height="160"/>
-    <rect class="fx-depth-col fx-dc-7" x="505" y="240" width="50" height="120"/>
-    <rect class="fx-depth-col fx-dc-8" x="568" y="280" width="50" height="80"/>
-    <rect class="fx-depth-col fx-dc-9" x="631" y="320" width="50" height="40"/>
+    <rect class="fx-depth-col fx-dc-1" x="127" y="306" width="50" height="54"/>
+    <rect class="fx-depth-col fx-dc-2" x="190" y="266" width="50" height="94"/>
+    <rect class="fx-depth-col fx-dc-3" x="253" y="226" width="50" height="134"/>
+    <rect class="fx-depth-col fx-dc-4" x="316" y="186" width="50" height="174"/>
+    <rect class="fx-depth-col fx-dc-5" x="379" y="186" width="50" height="174"/>
+    <rect class="fx-depth-col fx-dc-6" x="442" y="186" width="50" height="174"/>
+    <rect class="fx-depth-col fx-dc-7" x="505" y="186" width="50" height="174"/>
+    <rect class="fx-depth-col fx-dc-8" x="568" y="266" width="50" height="94"/>
+    <rect class="fx-depth-col fx-dc-9" x="631" y="266" width="50" height="94"/>
   </g>
   <g class="fx-users">
     <g class="fx-user fx-ub-1">
@@ -63,7 +63,7 @@ export const frontierExplainers: FrontierExplainer[] = [
       <text class="fx-user-addr" x="137" y="345">0x4f2a…b1</text>
     </g>
     <g class="fx-user fx-ub-2">
-      <rect class="fx-user-band" x="190" y="285" width="428" height="30" rx="3"/>
+      <rect class="fx-user-band" x="190" y="285" width="491" height="30" rx="3"/>
       <text class="fx-user-addr" x="200" y="305">0x9c07…3d</text>
     </g>
     <g class="fx-user fx-ub-3">
@@ -71,7 +71,7 @@ export const frontierExplainers: FrontierExplainer[] = [
       <text class="fx-user-addr" x="263" y="265">0x1be4…7a</text>
     </g>
     <g class="fx-user fx-ub-4">
-      <rect class="fx-user-band" x="316" y="205" width="176" height="30" rx="3"/>
+      <rect class="fx-user-band" x="316" y="205" width="239" height="30" rx="3"/>
       <text class="fx-user-addr" x="326" y="225">0xa3d8…0c</text>
     </g>
   </g>
