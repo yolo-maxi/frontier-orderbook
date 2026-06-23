@@ -240,9 +240,11 @@ function renderExplainerSection(explainer: FrontierExplainer) {
   const id =
     explainer.id === 'range'
       ? 'range-orders'
-      : explainer.id === 'copy'
-        ? 'copy-liquidity'
-        : 'frontier-sweep'
+      : explainer.id === 'fill'
+        ? 'taker-fill'
+        : explainer.id === 'copy'
+          ? 'copy-liquidity'
+          : 'frontier-sweep'
   const reversed = explainer.id === 'copy' ? ' feature-section--reverse' : ''
   const controls = `<button class="replay-button" type="button" data-replay="${explainer.id}">Replay</button>`
 
@@ -341,10 +343,13 @@ function initReplayButtons() {
     button.addEventListener('click', () => {
       const card = button.closest<HTMLElement>('.explainer-card')
       if (!card) return
-      card.classList.remove('is-replaying')
+      // Remove is-visible too: the reveal animations live on .is-visible, so
+      // toggling only .is-replaying never actually restarts them. Drop both,
+      // force a reflow, then re-add to replay from frame zero.
+      card.classList.remove('is-visible', 'is-replaying')
       void card.offsetWidth
-      card.classList.add('is-replaying')
-      window.setTimeout(() => card.classList.remove('is-replaying'), 1200)
+      card.classList.add('is-visible', 'is-replaying')
+      window.setTimeout(() => card.classList.remove('is-replaying'), 2600)
     })
   })
 }

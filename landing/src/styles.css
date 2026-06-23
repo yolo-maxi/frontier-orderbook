@@ -1928,14 +1928,15 @@ p {
 @keyframes growColUp { to { transform: scaleY(1); } }
 
 @media (prefers-reduced-motion: reduce) {
-  .explainer-card .fx-depth-col,
-  .explainer-card .fx-user-band,
-  .explainer-card .fx-user-addr {
+  /* default: no motion. An explicit Replay (.is-replaying) opts back in. */
+  .explainer-card:not(.is-replaying) .fx-depth-col,
+  .explainer-card:not(.is-replaying) .fx-user-band,
+  .explainer-card:not(.is-replaying) .fx-user-addr {
     animation: none !important;
   }
-  .fx-depth-col { transform: scaleY(1); }
-  .fx-user-band { transform: scaleX(1); }
-  .fx-user-addr { opacity: 1; }
+  .explainer-card:not(.is-replaying) .fx-depth-col { transform: scaleY(1); }
+  .explainer-card:not(.is-replaying) .fx-user-band { transform: scaleX(1); }
+  .explainer-card:not(.is-replaying) .fx-user-addr { opacity: 1; }
 }
 
 .fx-dc-9 { animation-delay: 600ms; }
@@ -2015,11 +2016,11 @@ p {
 .fx-mc-3 { animation-delay: 1820ms; }
 
 @media (prefers-reduced-motion: reduce) {
-  .explainer-card .fx-fill-col { transform: scaleX(1); }
-  .explainer-card .fx-taker-arrow { stroke-dashoffset: 0; }
-  .explainer-card .fx-fill-front,
-  .explainer-card .fx-fill-front-label,
-  .explainer-card .fx-taker-label,
-  .explainer-card .fx-maker-check { opacity: 1; }
-  .explainer-card .fx-addr-dim { opacity: 0.5; }
+  .explainer-card:not(.is-replaying) .fx-fill-col { transform: scaleX(1); }
+  .explainer-card:not(.is-replaying) .fx-taker-arrow { stroke-dashoffset: 0; }
+  .explainer-card:not(.is-replaying) .fx-fill-front,
+  .explainer-card:not(.is-replaying) .fx-fill-front-label,
+  .explainer-card:not(.is-replaying) .fx-taker-label,
+  .explainer-card:not(.is-replaying) .fx-maker-check { opacity: 1; }
+  .explainer-card:not(.is-replaying) .fx-addr-dim { opacity: 0.5; }
 }
