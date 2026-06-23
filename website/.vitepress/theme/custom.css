@@ -565,4 +565,142 @@ table {
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
   }
+  /* staggered explainers have long animation-delays; force final state so
+     reduced-motion users still see the composed chart */
+  .docs-explainer .fx-depth-col { transform: scaleY(1); }
+  .docs-explainer .fx-user-band,
+  .docs-explainer .fx-fill-col { transform: scaleX(1); }
+  .docs-explainer .fx-user-addr,
+  .docs-explainer .fx-taker-label,
+  .docs-explainer .fx-fill-front,
+  .docs-explainer .fx-fill-front-label,
+  .docs-explainer .fx-maker-check { opacity: 1; }
+  .docs-explainer .fx-addr-dim { opacity: 0.5; }
+  .docs-explainer .fx-taker-arrow { stroke-dashoffset: 0; }
 }
+
+/* === Range + Fill explainers (aggregate depth green / maker bands gold / taker red) === */
+.fx-dim-title {
+  fill: #c8ccd2;
+  font-family: var(--fr-mono);
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+.fx-legend-green { fill: rgba(46, 189, 133, 0.55); }
+.fx-legend-gold { fill: rgba(240, 185, 11, 0.45); stroke: rgba(240, 185, 11, 0.85); }
+.fx-legend-red { fill: rgba(255, 99, 99, 0.30); stroke: rgba(255, 99, 99, 0.95); }
+.fx-legend-txt { fill: #8a93a0; font-family: var(--fr-mono); font-size: 12px; font-weight: 700; }
+.fx-axis-label { fill: #8a93a0; font-family: var(--fr-mono); font-size: 12px; font-weight: 700; letter-spacing: 0.08em; }
+.fx-axis-x, .fx-tick-px { fill: #8a93a0; font-family: var(--fr-mono); font-weight: 700; }
+.fx-tick-px { font-size: 12px; }
+.fx-dim-axis { stroke: rgba(230, 232, 234, 0.18); stroke-width: 1; }
+
+.fx-depth-col {
+  fill: rgba(46, 189, 133, 0.32);
+  stroke: rgba(46, 189, 133, 0.6);
+  stroke-width: 1;
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  transform: scaleY(0);
+  animation: docsGrowColUp 640ms ease forwards;
+}
+.fx-dc-1 { animation-delay: 200ms; }
+.fx-dc-2 { animation-delay: 250ms; }
+.fx-dc-3 { animation-delay: 300ms; }
+.fx-dc-4 { animation-delay: 350ms; }
+.fx-dc-5 { animation-delay: 400ms; }
+.fx-dc-6 { animation-delay: 450ms; }
+.fx-dc-7 { animation-delay: 500ms; }
+.fx-dc-8 { animation-delay: 550ms; }
+.fx-dc-9 { animation-delay: 600ms; }
+
+.fx-user-band {
+  fill: rgba(240, 185, 11, 0.34);
+  stroke: rgba(240, 185, 11, 0.92);
+  stroke-width: 1.5;
+  transform-box: fill-box;
+  transform-origin: left center;
+  transform: scaleX(0);
+  filter: drop-shadow(0 0 6px rgba(240, 185, 11, 0.22));
+  animation: docsGrowBar 620ms ease forwards;
+}
+.fx-ub-1 .fx-user-band { animation-delay: 700ms; }
+.fx-ub-2 .fx-user-band { animation-delay: 820ms; }
+.fx-ub-3 .fx-user-band { animation-delay: 940ms; }
+.fx-ub-4 .fx-user-band { animation-delay: 1060ms; }
+
+.fx-user-addr {
+  fill: #0b0e11;
+  font-family: var(--fr-mono);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  opacity: 0;
+  animation: docsFadeIn 360ms ease forwards;
+}
+.fx-ub-1 .fx-user-addr { animation-delay: 950ms; }
+.fx-ub-2 .fx-user-addr { animation-delay: 1070ms; }
+.fx-ub-3 .fx-user-addr { animation-delay: 1190ms; }
+.fx-ub-4 .fx-user-addr { animation-delay: 1310ms; }
+.fx-addr-dim { animation-name: docsFadeDim; }
+
+.fx-fill-col {
+  fill: rgba(255, 99, 99, 0.34);
+  stroke: rgba(255, 99, 99, 0.95);
+  stroke-width: 1.5;
+  transform-box: fill-box;
+  transform-origin: left center;
+  transform: scaleX(0);
+  animation: docsGrowBar 520ms ease forwards;
+}
+.fx-fc-1 { animation-delay: 1300ms; }
+.fx-fc-2 { animation-delay: 1460ms; }
+.fx-fc-3 { animation-delay: 1620ms; }
+
+.fx-fill-front {
+  stroke: rgba(255, 99, 99, 0.85);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 4;
+  opacity: 0;
+  animation: docsFadeIn 360ms ease 1750ms forwards;
+}
+.fx-fill-front-label {
+  fill: #ff8a8a;
+  font-family: var(--fr-mono);
+  font-size: 11px;
+  font-weight: 700;
+  opacity: 0;
+  animation: docsFadeIn 360ms ease 1850ms forwards;
+}
+.fx-taker-arrow {
+  fill: none;
+  stroke: #ff6363;
+  stroke-width: 2.5;
+  stroke-dasharray: 200;
+  stroke-dashoffset: 200;
+  animation: docsDrawPath 700ms ease 1100ms forwards;
+}
+.fx-taker-label {
+  fill: #ff8a8a;
+  font-family: var(--fr-mono);
+  font-size: 12px;
+  font-weight: 800;
+  opacity: 0;
+  animation: docsFadeIn 360ms ease 1000ms forwards;
+}
+.fx-maker-check {
+  fill: #ff6363;
+  font-family: var(--fr-mono);
+  font-size: 13px;
+  font-weight: 800;
+  opacity: 0;
+  animation: docsFadeIn 320ms ease forwards;
+}
+.fx-mc-1 { animation-delay: 1500ms; }
+.fx-mc-2 { animation-delay: 1660ms; }
+.fx-mc-3 { animation-delay: 1820ms; }
+
+@keyframes docsGrowColUp { to { transform: scaleY(1); } }
+@keyframes docsFadeIn { to { opacity: 1; } }
+@keyframes docsFadeDim { to { opacity: 0.5; } }

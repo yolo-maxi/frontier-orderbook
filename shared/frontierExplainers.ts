@@ -1,4 +1,4 @@
-export type ExplainerId = 'range' | 'copy' | 'sweep'
+export type ExplainerId = 'range' | 'fill' | 'copy' | 'sweep'
 
 export type FrontierExplainer = {
   id: ExplainerId
@@ -74,6 +74,98 @@ export const frontierExplainers: FrontierExplainer[] = [
       <rect class="fx-user-band" x="316" y="205" width="239" height="30" rx="3"/>
       <text class="fx-user-addr" x="326" y="225">0xa3d8…0c</text>
     </g>
+  </g>
+  <g class="fx-tick-labels">
+    <text class="fx-tick-px" x="152" y="378" text-anchor="middle">.00</text>
+    <text class="fx-tick-px" x="215" y="378" text-anchor="middle">.01</text>
+    <text class="fx-tick-px" x="278" y="378" text-anchor="middle">.02</text>
+    <text class="fx-tick-px" x="341" y="378" text-anchor="middle">.03</text>
+    <text class="fx-tick-px" x="404" y="378" text-anchor="middle">.04</text>
+    <text class="fx-tick-px" x="467" y="378" text-anchor="middle">.05</text>
+    <text class="fx-tick-px" x="530" y="378" text-anchor="middle">.06</text>
+    <text class="fx-tick-px" x="593" y="378" text-anchor="middle">.07</text>
+    <text class="fx-tick-px" x="656" y="378" text-anchor="middle">.08</text>
+    <text class="fx-axis-label fx-axis-x" x="404" y="402" text-anchor="middle">PRICE  (4000.00 → 4000.08)</text>
+  </g>
+</svg>`,
+  },
+  {
+    id: 'fill',
+    eyebrow: 'Taking',
+    title: 'One taker fill, many makers paid.',
+    summary:
+      'A market order walks the book from the touch inward, consuming aggregate depth tick by tick. Because that depth is the sum of many makers’ range orders, a single fill draws from every maker in its path — pro-rata, in one trade.',
+    caption:
+      'Red is the depth a taker consumes, eaten from the touch inward, stopping mid-book where the order is filled. Every maker whose range covers those ticks is filled at once (✓); makers above the fill front are untouched.',
+    bullets: [
+      'Takers consume the aggregate depth, never individual orders.',
+      'One fill draws from every maker in its price path, pro-rata.',
+      'The fill stops at the tick where the order’s size runs out.',
+    ],
+    svg: `
+<svg class="fx-visual fx-visual--range" viewBox="0 0 760 440" role="img" aria-labelledby="fx-fill-title fx-fill-desc">
+  <title id="fx-fill-title">Animated taker fill across aggregate depth</title>
+  <desc id="fx-fill-desc">A taker order eats green depth from the touch inward; the consumed depth fills red from the left and stops mid-book, marking every maker it drew from.</desc>
+  <defs>
+    <marker id="fx-fill-arrow" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#ff6363"/>
+    </marker>
+  </defs>
+  <rect class="fx-screen" x="1" y="1" width="758" height="438" rx="8"/>
+  <text class="fx-dim-title" x="394" y="34" text-anchor="middle">ONE TAKER FILL → MANY MAKERS PAID</text>
+  <g class="fx-legend">
+    <rect class="fx-legend-green" x="96" y="52" width="16" height="12" rx="2"/>
+    <text class="fx-legend-txt" x="120" y="62">resting depth</text>
+    <rect class="fx-legend-red" x="250" y="52" width="16" height="12" rx="2"/>
+    <text class="fx-legend-txt" x="274" y="62">consumed by the taker</text>
+    <rect class="fx-legend-gold" x="470" y="52" width="16" height="12" rx="2"/>
+    <text class="fx-legend-txt" x="494" y="62">each address = a maker</text>
+  </g>
+  <text class="fx-axis-label" x="40" y="270" transform="rotate(-90 40 270)" text-anchor="middle">DEPTH</text>
+  <line class="fx-dim-axis" x1="120" y1="170" x2="120" y2="360"/>
+  <line class="fx-dim-axis" x1="120" y1="360" x2="690" y2="360"/>
+  <g class="fx-depth">
+    <rect class="fx-depth-col fx-dc-1" x="127" y="306" width="50" height="54"/>
+    <rect class="fx-depth-col fx-dc-2" x="190" y="266" width="50" height="94"/>
+    <rect class="fx-depth-col fx-dc-3" x="253" y="226" width="50" height="134"/>
+    <rect class="fx-depth-col fx-dc-4" x="316" y="186" width="50" height="174"/>
+    <rect class="fx-depth-col fx-dc-5" x="379" y="186" width="50" height="174"/>
+    <rect class="fx-depth-col fx-dc-6" x="442" y="186" width="50" height="174"/>
+    <rect class="fx-depth-col fx-dc-7" x="505" y="186" width="50" height="174"/>
+    <rect class="fx-depth-col fx-dc-8" x="568" y="266" width="50" height="94"/>
+    <rect class="fx-depth-col fx-dc-9" x="631" y="266" width="50" height="94"/>
+  </g>
+  <g class="fx-users">
+    <g class="fx-user fx-ub-1">
+      <rect class="fx-user-band" x="127" y="325" width="554" height="30" rx="3"/>
+      <text class="fx-user-addr" x="137" y="345">0x4f2a…b1</text>
+    </g>
+    <g class="fx-user fx-ub-2">
+      <rect class="fx-user-band" x="190" y="285" width="491" height="30" rx="3"/>
+      <text class="fx-user-addr" x="200" y="305">0x9c07…3d</text>
+    </g>
+    <g class="fx-user fx-ub-3">
+      <rect class="fx-user-band" x="253" y="245" width="302" height="30" rx="3"/>
+      <text class="fx-user-addr" x="263" y="265">0x1be4…7a</text>
+    </g>
+    <g class="fx-user fx-ub-4">
+      <rect class="fx-user-band" x="316" y="205" width="239" height="30" rx="3"/>
+      <text class="fx-user-addr fx-addr-dim" x="326" y="225">0xa3d8…0c</text>
+    </g>
+  </g>
+  <g class="fx-fill">
+    <rect class="fx-fill-col fx-fc-1" x="127" y="306" width="50" height="54"/>
+    <rect class="fx-fill-col fx-fc-2" x="190" y="266" width="50" height="94"/>
+    <rect class="fx-fill-col fx-fc-3" x="253" y="226" width="50" height="134"/>
+  </g>
+  <line class="fx-fill-front" x1="308" y1="176" x2="308" y2="360"/>
+  <text class="fx-fill-front-label" x="316" y="184">fill stops here</text>
+  <line class="fx-taker-arrow" x1="138" y1="150" x2="296" y2="150" marker-end="url(#fx-fill-arrow)"/>
+  <text class="fx-taker-label" x="138" y="140">TAKER BUY — eats depth from the touch</text>
+  <g class="fx-checks">
+    <text class="fx-maker-check fx-mc-1" x="232" y="345">✓</text>
+    <text class="fx-maker-check fx-mc-2" x="295" y="305">✓</text>
+    <text class="fx-maker-check fx-mc-3" x="358" y="265">✓</text>
   </g>
   <g class="fx-tick-labels">
     <text class="fx-tick-px" x="152" y="378" text-anchor="middle">.00</text>

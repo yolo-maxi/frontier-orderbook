@@ -1939,3 +1939,87 @@ p {
 }
 
 .fx-dc-9 { animation-delay: 600ms; }
+
+/* --- Fill explainer: taker consumes aggregate depth from the touch --- */
+.fx-legend-red { fill: rgba(255, 99, 99, 0.30); stroke: rgba(255, 99, 99, 0.95); }
+
+.fx-addr-dim { opacity: 0; }
+.explainer-card.is-visible .fx-addr-dim,
+.explainer-card.is-replaying .fx-addr-dim { animation: fadeDim 360ms ease 1420ms forwards; }
+@keyframes fadeDim { to { opacity: 0.5; } }
+
+.fx-fill-col {
+  fill: rgba(255, 99, 99, 0.34);
+  stroke: rgba(255, 99, 99, 0.95);
+  stroke-width: 1.5;
+  transform-box: fill-box;
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+.explainer-card.is-visible .fx-fill-col,
+.explainer-card.is-replaying .fx-fill-col { animation: growBar 520ms ease forwards; }
+.fx-fc-1 { animation-delay: 1300ms; }
+.fx-fc-2 { animation-delay: 1460ms; }
+.fx-fc-3 { animation-delay: 1620ms; }
+
+.fx-fill-front {
+  stroke: rgba(255, 99, 99, 0.85);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 4;
+  opacity: 0;
+}
+.explainer-card.is-visible .fx-fill-front,
+.explainer-card.is-replaying .fx-fill-front { animation: fadeIn 360ms ease 1750ms forwards; }
+
+.fx-fill-front-label {
+  fill: #ff8a8a;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  opacity: 0;
+}
+.explainer-card.is-visible .fx-fill-front-label,
+.explainer-card.is-replaying .fx-fill-front-label { animation: fadeIn 360ms ease 1850ms forwards; }
+
+.fx-taker-arrow {
+  fill: none;
+  stroke: #ff6363;
+  stroke-width: 2.5;
+  stroke-dasharray: 200;
+  stroke-dashoffset: 200;
+}
+.explainer-card.is-visible .fx-taker-arrow,
+.explainer-card.is-replaying .fx-taker-arrow { animation: drawPath 700ms ease 1100ms forwards; }
+
+.fx-taker-label {
+  fill: #ff8a8a;
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 800;
+  opacity: 0;
+}
+.explainer-card.is-visible .fx-taker-label,
+.explainer-card.is-replaying .fx-taker-label { animation: fadeIn 360ms ease 1000ms forwards; }
+
+.fx-maker-check {
+  fill: #ff6363;
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 800;
+  opacity: 0;
+}
+.explainer-card.is-visible .fx-maker-check,
+.explainer-card.is-replaying .fx-maker-check { animation: fadeIn 320ms ease forwards; }
+.fx-mc-1 { animation-delay: 1500ms; }
+.fx-mc-2 { animation-delay: 1660ms; }
+.fx-mc-3 { animation-delay: 1820ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  .explainer-card .fx-fill-col { transform: scaleX(1); }
+  .explainer-card .fx-taker-arrow { stroke-dashoffset: 0; }
+  .explainer-card .fx-fill-front,
+  .explainer-card .fx-fill-front-label,
+  .explainer-card .fx-taker-label,
+  .explainer-card .fx-maker-check { opacity: 1; }
+  .explainer-card .fx-addr-dim { opacity: 0.5; }
+}
