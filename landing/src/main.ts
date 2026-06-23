@@ -25,6 +25,62 @@ if (!app) {
   throw new Error('Missing #app root')
 }
 
+function escapeHtml(value: string) {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+}
+
+function renderCodeCard(label: string, note: string, lines: string[]) {
+  const body = lines
+    .map((line) => {
+      const isComment = line.trimStart().startsWith('//')
+      const safe = escapeHtml(line) || '&nbsp;'
+      return `<span class="code-line${isComment ? ' code-comment' : ''}">${safe}</span>`
+    })
+    .join('')
+  return `
+    <figure class="code-card">
+      <figcaption><span class="code-label">${label}</span><span class="code-note">${note}</span></figcaption>
+      <pre><code>${body}</code></pre>
+    </figure>
+  `
+}
+
+// Real Frontier API — PermissionRegistry.grantSelectorBundle + book maker-op selectors.
+const permissionsSnippet = [
+  '// Let a bot requote your orders for 7 days — and nothing else.',
+  '// It can never withdraw your funds; cancel and claim still pay you.',
+  'bytes4[] memory allowed = new bytes4[](2);',
+  'allowed[0] = book.requote.selector;     // move your asks',
+  'allowed[1] = book.requoteBid.selector;  // move your bids',
+  '',
+  'permissions.grantSelectorBundle(',
+  '    botOperator,                       // who you trust',
+  '    address(book),                     // on which book',
+  '    allowed,                           // exactly these calls',
+  '    uint48(block.timestamp + 7 days)   // expires on its own',
+  ');',
+]
+
+// Real Frontier API — IFrontierHooks callbacks return their own selector.
+const hooksSnippet = [
+  '// A hook attaches your logic to the book itself. Here: a running',
+  '// volume oracle that updates on every fill. Revert to block an action,',
+  '// so the same pattern gives gated markets, circuit breakers, rewards…',
+  'contract VolumeOracle is IFrontierHooks {',
+  '    uint256 public totalVolume;',
+  '',
+  '    // Runs after every market order that fills the book.',
+  '    function afterSweep(address taker, int24 fromTick, int24 reached,',
+  '        uint256 paid, uint256 received) external returns (bytes4) {',
+  '        totalVolume += received > paid ? received : paid;',
+  '        return IFrontierHooks.afterSweep.selector; // ack the callback',
+  '    }',
+  '}',
+]
+
 app.innerHTML = `
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
@@ -185,6 +241,10 @@ app.innerHTML = `
             <strong>Build on the book</strong>
           </div>
         </div>
+      </div>
+      <div class="build-snippets" data-reveal>
+        ${renderCodeCard('Permissions', 'grant exactly what you choose, with an expiry', permissionsSnippet)}
+        ${renderCodeCard('Hooks', 'attach your own logic to the book', hooksSnippet)}
       </div>
     </section>
 

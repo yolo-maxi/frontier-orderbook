@@ -1054,6 +1054,72 @@ p {
   background: var(--gold);
 }
 
+.build-snippets {
+  margin-top: 28px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+@media (max-width: 880px) {
+  .build-snippets {
+    grid-template-columns: 1fr;
+  }
+}
+
+.code-card {
+  margin: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: rgba(10, 13, 17, 0.92);
+  overflow: hidden;
+}
+
+.code-card figcaption {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+  background: rgba(240, 185, 11, 0.04);
+}
+
+.code-label {
+  color: var(--gold);
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.code-note {
+  color: var(--dim);
+  font-size: 0.8rem;
+}
+
+.code-card pre {
+  margin: 0;
+  padding: 16px;
+  overflow-x: auto;
+}
+
+.code-card code {
+  display: block;
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  line-height: 1.62;
+  color: var(--bone);
+}
+
+.code-line {
+  display: block;
+  white-space: pre;
+}
+
+.code-comment {
+  color: var(--dim);
+}
+
 .closing {
   width: min(1180px, calc(100% - 32px));
   margin: 0 auto 40px;
