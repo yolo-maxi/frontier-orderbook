@@ -5,6 +5,26 @@ export default defineConfig({
   description: 'The order book is back onchain — a thin-tick CLOB with compressed settlement',
   base: '/docs/',
   appearance: 'force-dark',
+  // Concierge assistant, site-wide (same-origin proxy at /concierge/*).
+  head: [
+    [
+      'script',
+      {
+        defer: '',
+        src: '/concierge/embed.js',
+        'data-endpoint': '/concierge/chat',
+        'data-page-id': 'frontier',
+        'data-brand-name': 'Frontier',
+        'data-tagline': 'The order book, explained',
+        'data-greeting':
+          'Ask me anything about Frontier — the onchain order book, copy liquidity, gas costs, or how to try the demo.',
+        'data-suggestions':
+          'What is Frontier?|How does copy liquidity work?|What does a trade cost?|How do I try the demo?',
+        'data-accent-color': '#35d07a',
+        'data-position': 'bottom-right',
+      },
+    ],
+  ],
   themeConfig: {
     siteTitle: 'FRONTIER · DOCS',
     nav: [
