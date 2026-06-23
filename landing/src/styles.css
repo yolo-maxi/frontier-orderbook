@@ -1852,3 +1852,88 @@ p {
     opacity: 1;
   }
 }
+
+/* --- Range explainer: aggregate depth (green) + per-user range orders (gold) --- */
+.fx-legend-green { fill: rgba(46, 189, 133, 0.55); }
+.fx-legend-gold { fill: rgba(240, 185, 11, 0.45); stroke: rgba(240, 185, 11, 0.85); }
+.fx-legend-txt { fill: #8a93a0; font-family: var(--mono); font-size: 12px; font-weight: 700; }
+
+.fx-axis-x, .fx-tick-px { fill: #8a93a0; font-family: var(--mono); font-weight: 700; }
+.fx-tick-px { font-size: 12px; }
+
+.fx-depth-col {
+  fill: rgba(46, 189, 133, 0.32);
+  stroke: rgba(46, 189, 133, 0.6);
+  stroke-width: 1;
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  transform: scaleY(0);
+}
+
+.explainer-card.is-visible .fx-depth-col,
+.explainer-card.is-replaying .fx-depth-col {
+  animation: growColUp 640ms ease forwards;
+}
+
+.fx-dc-1 { animation-delay: 200ms; }
+.fx-dc-2 { animation-delay: 250ms; }
+.fx-dc-3 { animation-delay: 300ms; }
+.fx-dc-4 { animation-delay: 350ms; }
+.fx-dc-5 { animation-delay: 400ms; }
+.fx-dc-6 { animation-delay: 450ms; }
+.fx-dc-7 { animation-delay: 500ms; }
+.fx-dc-8 { animation-delay: 550ms; }
+
+.fx-user-band {
+  fill: rgba(240, 185, 11, 0.34);
+  stroke: rgba(240, 185, 11, 0.92);
+  stroke-width: 1.5;
+  transform-box: fill-box;
+  transform-origin: left center;
+  transform: scaleX(0);
+  filter: drop-shadow(0 0 6px rgba(240, 185, 11, 0.22));
+}
+
+.explainer-card.is-visible .fx-user-band,
+.explainer-card.is-replaying .fx-user-band {
+  animation: growBar 620ms ease forwards;
+}
+
+.fx-ub-1 .fx-user-band { animation-delay: 760ms; }
+.fx-ub-2 .fx-user-band { animation-delay: 900ms; }
+.fx-ub-3 .fx-user-band { animation-delay: 1040ms; }
+.fx-ub-4 .fx-user-band { animation-delay: 1180ms; }
+.fx-ub-5 .fx-user-band { animation-delay: 1320ms; }
+
+.fx-user-addr {
+  fill: #0b0e11;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  opacity: 0;
+}
+
+.explainer-card.is-visible .fx-user-addr,
+.explainer-card.is-replaying .fx-user-addr {
+  animation: fadeIn 360ms ease forwards;
+}
+
+.fx-ub-1 .fx-user-addr { animation-delay: 1000ms; }
+.fx-ub-2 .fx-user-addr { animation-delay: 1140ms; }
+.fx-ub-3 .fx-user-addr { animation-delay: 1280ms; }
+.fx-ub-4 .fx-user-addr { animation-delay: 1420ms; }
+.fx-ub-5 .fx-user-addr { animation-delay: 1560ms; }
+
+@keyframes growColUp { to { transform: scaleY(1); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .explainer-card .fx-depth-col,
+  .explainer-card .fx-user-band,
+  .explainer-card .fx-user-addr {
+    animation: none !important;
+  }
+  .fx-depth-col { transform: scaleY(1); }
+  .fx-user-band { transform: scaleX(1); }
+  .fx-user-addr { opacity: 1; }
+}

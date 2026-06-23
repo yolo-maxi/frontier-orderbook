@@ -14,15 +14,15 @@ export const frontierExplainers: FrontierExplainer[] = [
   {
     id: 'range',
     eyebrow: 'Range orders',
-    title: 'One click. A whole curve.',
+    title: 'Many range orders, one book.',
     summary:
-      'A maker drags a range once. Frontier writes the endpoints, then the book exposes every thin tick inside that range as live limit liquidity.',
+      'Every maker posts a range order across the ticks they choose, a flat size at each tick. Frontier aggregates every overlapping order into a single depth per tick, so the book stays one clean, consumable ladder.',
     caption:
-      'Pick a high and a low price. Frontier posts a resting limit order at every tick between them, in one transaction, and stores the whole position as just those two endpoints. Every tick gets the same size.',
+      'Gold bands are individual range orders, one per address, each spanning its own price range. Green is the aggregate depth at each tick, the size every taker actually consumes. Many makers in, one book out.',
     bullets: [
-      'A flat ladder across the whole range is one position.',
-      'Deposits stay O(1) at any width.',
-      'Filled prefixes accrue proceeds until the maker claims.',
+      'Each address places its own range order across any span of ticks.',
+      'Overlapping orders aggregate into one depth per tick.',
+      'Takers consume the aggregate, never individual orders.',
     ],
     svg: `
 <svg class="fx-visual fx-visual--range" viewBox="0 0 760 440" role="img" aria-labelledby="fx-range-title fx-range-desc">
@@ -36,42 +36,58 @@ export const frontierExplainers: FrontierExplainer[] = [
     </linearGradient>
   </defs>
   <rect class="fx-screen" x="1" y="1" width="758" height="438" rx="8"/>
-  <text class="fx-dim-title" x="394" y="42" text-anchor="middle">ONE RANGE ORDER = A PRICE BAND × ONE FLAT SIZE</text>
-  <text class="fx-axis-label" x="40" y="220" transform="rotate(-90 40 220)" text-anchor="middle">PRICE</text>
-  <line class="fx-dim-axis" x1="156" y1="84" x2="156" y2="356"/>
-  <g class="fx-price-ticks">
-    <text class="fx-row-price" x="146" y="106" text-anchor="end">4000.60</text>
-    <text class="fx-row-price" x="146" y="162" text-anchor="end">4000.45</text>
-    <text class="fx-row-price" x="146" y="226" text-anchor="end">4000.30</text>
-    <text class="fx-row-price" x="146" y="290" text-anchor="end">4000.15</text>
-    <text class="fx-row-price" x="146" y="346" text-anchor="end">4000.00</text>
+  <text class="fx-dim-title" x="394" y="34" text-anchor="middle">MANY RANGE ORDERS → ONE CONSUMABLE BOOK</text>
+  <g class="fx-legend">
+    <rect class="fx-legend-green" x="120" y="52" width="16" height="12" rx="2"/>
+    <text class="fx-legend-txt" x="144" y="62">aggregate depth — what takers consume</text>
+    <rect class="fx-legend-gold" x="430" y="52" width="16" height="12" rx="2"/>
+    <text class="fx-legend-txt" x="454" y="62">each address = one user's range order</text>
   </g>
-  <rect class="fx-order-block" x="172" y="100" width="296" height="240" rx="4"/>
-  <g class="fx-order-ticks">
-    <line x1="172" y1="134" x2="468" y2="134"/>
-    <line x1="172" y1="168" x2="468" y2="168"/>
-    <line x1="172" y1="202" x2="468" y2="202"/>
-    <line x1="172" y1="236" x2="468" y2="236"/>
-    <line x1="172" y1="270" x2="468" y2="270"/>
-    <line x1="172" y1="304" x2="468" y2="304"/>
+  <text class="fx-axis-label" x="40" y="240" transform="rotate(-90 40 240)" text-anchor="middle">DEPTH</text>
+  <line class="fx-dim-axis" x1="120" y1="120" x2="120" y2="362"/>
+  <line class="fx-dim-axis" x1="120" y1="362" x2="690" y2="362"/>
+  <g class="fx-depth">
+    <rect class="fx-depth-col fx-dc-1" x="133" y="320" width="44" height="42"/>
+    <rect class="fx-depth-col fx-dc-2" x="203" y="278" width="44" height="84"/>
+    <rect class="fx-depth-col fx-dc-3" x="273" y="236" width="44" height="126"/>
+    <rect class="fx-depth-col fx-dc-4" x="343" y="152" width="44" height="210"/>
+    <rect class="fx-depth-col fx-dc-5" x="413" y="194" width="44" height="168"/>
+    <rect class="fx-depth-col fx-dc-6" x="483" y="278" width="44" height="84"/>
+    <rect class="fx-depth-col fx-dc-7" x="553" y="278" width="44" height="84"/>
+    <rect class="fx-depth-col fx-dc-8" x="623" y="320" width="44" height="42"/>
   </g>
-  <g class="fx-ob-ends">
-    <line class="fx-end-edge" x1="172" y1="100" x2="468" y2="100"/>
-    <line class="fx-end-edge" x1="172" y1="340" x2="468" y2="340"/>
-    <circle class="fx-handle fx-handle-b" cx="172" cy="100" r="6"/>
-    <circle class="fx-handle fx-handle-a" cx="172" cy="340" r="6"/>
-    <text class="fx-end-tag" x="486" y="105">▲ high endpoint</text>
-    <text class="fx-end-tag" x="486" y="345">▼ low endpoint</text>
+  <g class="fx-users">
+    <g class="fx-user fx-ub-1">
+      <rect class="fx-user-band" x="133" y="330" width="324" height="20" rx="3"/>
+      <text class="fx-user-addr" x="141" y="344">0x4f2a…b1</text>
+    </g>
+    <g class="fx-user fx-ub-2">
+      <rect class="fx-user-band" x="203" y="302" width="184" height="20" rx="3"/>
+      <text class="fx-user-addr" x="211" y="316">0x1be4…7a</text>
+    </g>
+    <g class="fx-user fx-ub-3">
+      <rect class="fx-user-band" x="273" y="274" width="394" height="20" rx="3"/>
+      <text class="fx-user-addr" x="281" y="288">0x9c07…3d</text>
+    </g>
+    <g class="fx-user fx-ub-4">
+      <rect class="fx-user-band" x="343" y="232" width="254" height="20" rx="3"/>
+      <text class="fx-user-addr" x="351" y="246">0xa3d8…0c</text>
+    </g>
+    <g class="fx-user fx-ub-5">
+      <rect class="fx-user-band" x="343" y="204" width="114" height="20" rx="3"/>
+      <text class="fx-user-addr" x="351" y="218">0x77c1…e2</text>
+    </g>
   </g>
-  <g class="fx-dim fx-dim-v">
-    <line class="fx-dim-line" x1="628" y1="100" x2="628" y2="340"/>
-    <path class="fx-dim-cap" d="M622 100H634M622 340H634"/>
-    <text class="fx-dim-label" x="650" y="220" transform="rotate(-90 650 220)" text-anchor="middle">your price band</text>
-  </g>
-  <g class="fx-dim fx-dim-h">
-    <line class="fx-dim-line" x1="172" y1="372" x2="468" y2="372"/>
-    <path class="fx-dim-cap" d="M172 366V378M468 366V378"/>
-    <text class="fx-dim-label" x="320" y="396" text-anchor="middle">size — same at every tick (flat)</text>
+  <g class="fx-tick-labels">
+    <text class="fx-tick-px" x="155" y="380" text-anchor="middle">.00</text>
+    <text class="fx-tick-px" x="225" y="380" text-anchor="middle">.01</text>
+    <text class="fx-tick-px" x="295" y="380" text-anchor="middle">.02</text>
+    <text class="fx-tick-px" x="365" y="380" text-anchor="middle">.03</text>
+    <text class="fx-tick-px" x="435" y="380" text-anchor="middle">.04</text>
+    <text class="fx-tick-px" x="505" y="380" text-anchor="middle">.05</text>
+    <text class="fx-tick-px" x="575" y="380" text-anchor="middle">.06</text>
+    <text class="fx-tick-px" x="645" y="380" text-anchor="middle">.07</text>
+    <text class="fx-axis-label fx-axis-x" x="404" y="404" text-anchor="middle">PRICE  (4000.00 → 4000.07)</text>
   </g>
 </svg>`,
   },
