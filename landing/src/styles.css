@@ -1937,3 +1937,5 @@ p {
   .fx-user-band { transform: scaleX(1); }
   .fx-user-addr { opacity: 1; }
 }
+
+.fx-dc-9 { animation-delay: 600ms; }

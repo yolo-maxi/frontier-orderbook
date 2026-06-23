@@ -43,51 +43,49 @@ export const frontierExplainers: FrontierExplainer[] = [
     <rect class="fx-legend-gold" x="430" y="52" width="16" height="12" rx="2"/>
     <text class="fx-legend-txt" x="454" y="62">each address = one user's range order</text>
   </g>
-  <text class="fx-axis-label" x="40" y="240" transform="rotate(-90 40 240)" text-anchor="middle">DEPTH</text>
-  <line class="fx-dim-axis" x1="120" y1="120" x2="120" y2="362"/>
-  <line class="fx-dim-axis" x1="120" y1="362" x2="690" y2="362"/>
+  <text class="fx-axis-label" x="40" y="270" transform="rotate(-90 40 270)" text-anchor="middle">DEPTH</text>
+  <line class="fx-dim-axis" x1="120" y1="184" x2="120" y2="360"/>
+  <line class="fx-dim-axis" x1="120" y1="360" x2="690" y2="360"/>
   <g class="fx-depth">
-    <rect class="fx-depth-col fx-dc-1" x="133" y="320" width="44" height="42"/>
-    <rect class="fx-depth-col fx-dc-2" x="203" y="278" width="44" height="84"/>
-    <rect class="fx-depth-col fx-dc-3" x="273" y="236" width="44" height="126"/>
-    <rect class="fx-depth-col fx-dc-4" x="343" y="152" width="44" height="210"/>
-    <rect class="fx-depth-col fx-dc-5" x="413" y="194" width="44" height="168"/>
-    <rect class="fx-depth-col fx-dc-6" x="483" y="278" width="44" height="84"/>
-    <rect class="fx-depth-col fx-dc-7" x="553" y="278" width="44" height="84"/>
-    <rect class="fx-depth-col fx-dc-8" x="623" y="320" width="44" height="42"/>
+    <rect class="fx-depth-col fx-dc-1" x="127" y="320" width="50" height="40"/>
+    <rect class="fx-depth-col fx-dc-2" x="190" y="280" width="50" height="80"/>
+    <rect class="fx-depth-col fx-dc-3" x="253" y="240" width="50" height="120"/>
+    <rect class="fx-depth-col fx-dc-4" x="316" y="200" width="50" height="160"/>
+    <rect class="fx-depth-col fx-dc-5" x="379" y="200" width="50" height="160"/>
+    <rect class="fx-depth-col fx-dc-6" x="442" y="200" width="50" height="160"/>
+    <rect class="fx-depth-col fx-dc-7" x="505" y="240" width="50" height="120"/>
+    <rect class="fx-depth-col fx-dc-8" x="568" y="280" width="50" height="80"/>
+    <rect class="fx-depth-col fx-dc-9" x="631" y="320" width="50" height="40"/>
   </g>
   <g class="fx-users">
     <g class="fx-user fx-ub-1">
-      <rect class="fx-user-band" x="133" y="330" width="324" height="20" rx="3"/>
-      <text class="fx-user-addr" x="141" y="344">0x4f2a…b1</text>
+      <rect class="fx-user-band" x="127" y="325" width="554" height="30" rx="3"/>
+      <text class="fx-user-addr" x="137" y="345">0x4f2a…b1</text>
     </g>
     <g class="fx-user fx-ub-2">
-      <rect class="fx-user-band" x="203" y="302" width="184" height="20" rx="3"/>
-      <text class="fx-user-addr" x="211" y="316">0x1be4…7a</text>
+      <rect class="fx-user-band" x="190" y="285" width="428" height="30" rx="3"/>
+      <text class="fx-user-addr" x="200" y="305">0x9c07…3d</text>
     </g>
     <g class="fx-user fx-ub-3">
-      <rect class="fx-user-band" x="273" y="274" width="394" height="20" rx="3"/>
-      <text class="fx-user-addr" x="281" y="288">0x9c07…3d</text>
+      <rect class="fx-user-band" x="253" y="245" width="302" height="30" rx="3"/>
+      <text class="fx-user-addr" x="263" y="265">0x1be4…7a</text>
     </g>
     <g class="fx-user fx-ub-4">
-      <rect class="fx-user-band" x="343" y="232" width="254" height="20" rx="3"/>
-      <text class="fx-user-addr" x="351" y="246">0xa3d8…0c</text>
-    </g>
-    <g class="fx-user fx-ub-5">
-      <rect class="fx-user-band" x="343" y="204" width="114" height="20" rx="3"/>
-      <text class="fx-user-addr" x="351" y="218">0x77c1…e2</text>
+      <rect class="fx-user-band" x="316" y="205" width="176" height="30" rx="3"/>
+      <text class="fx-user-addr" x="326" y="225">0xa3d8…0c</text>
     </g>
   </g>
   <g class="fx-tick-labels">
-    <text class="fx-tick-px" x="155" y="380" text-anchor="middle">.00</text>
-    <text class="fx-tick-px" x="225" y="380" text-anchor="middle">.01</text>
-    <text class="fx-tick-px" x="295" y="380" text-anchor="middle">.02</text>
-    <text class="fx-tick-px" x="365" y="380" text-anchor="middle">.03</text>
-    <text class="fx-tick-px" x="435" y="380" text-anchor="middle">.04</text>
-    <text class="fx-tick-px" x="505" y="380" text-anchor="middle">.05</text>
-    <text class="fx-tick-px" x="575" y="380" text-anchor="middle">.06</text>
-    <text class="fx-tick-px" x="645" y="380" text-anchor="middle">.07</text>
-    <text class="fx-axis-label fx-axis-x" x="404" y="404" text-anchor="middle">PRICE  (4000.00 → 4000.07)</text>
+    <text class="fx-tick-px" x="152" y="378" text-anchor="middle">.00</text>
+    <text class="fx-tick-px" x="215" y="378" text-anchor="middle">.01</text>
+    <text class="fx-tick-px" x="278" y="378" text-anchor="middle">.02</text>
+    <text class="fx-tick-px" x="341" y="378" text-anchor="middle">.03</text>
+    <text class="fx-tick-px" x="404" y="378" text-anchor="middle">.04</text>
+    <text class="fx-tick-px" x="467" y="378" text-anchor="middle">.05</text>
+    <text class="fx-tick-px" x="530" y="378" text-anchor="middle">.06</text>
+    <text class="fx-tick-px" x="593" y="378" text-anchor="middle">.07</text>
+    <text class="fx-tick-px" x="656" y="378" text-anchor="middle">.08</text>
+    <text class="fx-axis-label fx-axis-x" x="404" y="402" text-anchor="middle">PRICE  (4000.00 → 4000.08)</text>
   </g>
 </svg>`,
   },
