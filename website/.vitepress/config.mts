@@ -21,6 +21,9 @@ export default defineConfig({
         'data-suggestions':
           'What is Frontier?|How does copy liquidity work?|What does a trade cost?|How do I try the demo?',
         'data-accent-color': '#35d07a',
+        'data-accent-color2': '#62e6a6',
+        'data-launcher': 'pill',
+        'data-launcher-label': 'Ask Frontier',
         'data-position': 'bottom-right',
       },
     ],
