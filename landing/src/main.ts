@@ -244,14 +244,7 @@ function renderExplainerSection(explainer: FrontierExplainer) {
         ? 'copy-liquidity'
         : 'frontier-sweep'
   const reversed = explainer.id === 'copy' ? ' feature-section--reverse' : ''
-  const controls =
-    explainer.id === 'range'
-      ? `
-      <div class="visual-controls" aria-label="Range order view">
-        <button type="button" class="active" data-range-mode="weighted">Weighted</button>
-        <button type="button" data-range-mode="flat">Flat</button>
-      </div>`
-      : `<button class="replay-button" type="button" data-replay="${explainer.id}">Replay</button>`
+  const controls = `<button class="replay-button" type="button" data-replay="${explainer.id}">Replay</button>`
 
   return `
     <section id="${id}" class="section feature-section${reversed}" aria-labelledby="${id}-title">
@@ -263,7 +256,7 @@ function renderExplainerSection(explainer: FrontierExplainer) {
           ${explainer.bullets.map((item) => `<li>${item}</li>`).join('')}
         </ul>
       </div>
-      <div class="explainer-card" data-explainer="${explainer.id}" data-mode="weighted" data-reveal>
+      <div class="explainer-card" data-explainer="${explainer.id}" data-reveal>
         <div class="explainer-toolbar">
           <span>${explainer.eyebrow}</span>
           ${controls}
@@ -341,20 +334,6 @@ function formatCompact(value: number) {
   if (value >= 1_000_000) return `${(value / 1_000_000).toFixed(1)}M`
   if (value >= 1_000) return `${Math.round(value).toLocaleString('en-US')}`
   return `${Math.round(value)}`
-}
-
-function initRangeControls() {
-  document.querySelectorAll<HTMLButtonElement>('[data-range-mode]').forEach((button) => {
-    button.addEventListener('click', () => {
-      const mode = button.dataset.rangeMode ?? 'weighted'
-      const card = button.closest<HTMLElement>('.explainer-card')
-      if (!card) return
-      card.dataset.mode = mode
-      card.querySelectorAll<HTMLButtonElement>('[data-range-mode]').forEach((peer) => {
-        peer.classList.toggle('active', peer === button)
-      })
-    })
-  })
 }
 
 function initReplayButtons() {
@@ -512,7 +491,6 @@ function initCanvas() {
 
 initReveal()
 initCounters()
-initRangeControls()
 initReplayButtons()
 initHeaderState()
 initCanvas()

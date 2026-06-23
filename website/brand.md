@@ -37,7 +37,7 @@ numbers are the product.
 
 <div class="fr-type">
   <div class="label">Body — system sans, sentence case, max ~65ch</div>
-  <div class="spec-body">Quote a whole price range in one transaction — flat, or weighted toward the touch. When the market trades through your prices, the proceeds are simply yours.</div>
+  <div class="spec-body">Quote a whole price range in one transaction — a flat ladder across every tick. When the market trades through your prices, the proceeds are simply yours.</div>
 </div>
 
 <div class="fr-type">

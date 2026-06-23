@@ -20,7 +20,7 @@ features:
     link: /guide/gas
     linkText: See the numbers
   - title: Ladders, not orders
-    details: Quote a whole price range in one transaction — flat or weighted toward the touch. One click. One position. A market maker's whole curve, placed like a single order.
+    details: Quote a whole price range in one transaction — a flat ladder across every tick. One click. One position. A market maker's whole curve, placed like a single order.
   - title: Your fills wait for you
     details: When the market trades through your prices, the proceeds are yours — onchain, accruing, claimable whenever. Nothing expires. Nothing needs a keeper. Claim a month later if you like.
   - title: Bots without custody

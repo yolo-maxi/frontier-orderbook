@@ -18,9 +18,9 @@ export const frontierExplainers: FrontierExplainer[] = [
     summary:
       'A maker drags a range once. Frontier writes the endpoints, then the book exposes every thin tick inside that range as live limit liquidity.',
     caption:
-      'Pick a high and a low price. Frontier posts a resting limit order at every tick between them, in one transaction, and stores the whole position as just those two endpoints. Size can be flat or weighted toward the touch.',
+      'Pick a high and a low price. Frontier posts a resting limit order at every tick between them, in one transaction, and stores the whole position as just those two endpoints. Every tick gets the same size.',
     bullets: [
-      'Flat or front-weighted ladders are one position.',
+      'A flat ladder across the whole range is one position.',
       'Deposits stay O(1) at any width.',
       'Filled prefixes accrue proceeds until the maker claims.',
     ],
@@ -49,13 +49,13 @@ export const frontierExplainers: FrontierExplainer[] = [
     <text class="fx-empty-tick" x="146" y="376">— no order below your range</text>
   </g>
   <g class="fx-ladder">
-    <rect class="fx-bar fx-bar-7" x="140" y="110" width="150" height="20" rx="3"/>
-    <rect class="fx-bar fx-bar-6" x="140" y="146" width="198" height="20" rx="3"/>
-    <rect class="fx-bar fx-bar-5" x="140" y="182" width="252" height="20" rx="3"/>
-    <rect class="fx-bar fx-bar-4" x="140" y="218" width="312" height="20" rx="3"/>
-    <rect class="fx-bar fx-bar-3" x="140" y="254" width="378" height="20" rx="3"/>
-    <rect class="fx-bar fx-bar-2" x="140" y="290" width="450" height="20" rx="3"/>
-    <rect class="fx-bar fx-bar-1" x="140" y="326" width="528" height="20" rx="3"/>
+    <rect class="fx-bar fx-bar-7" x="140" y="110" width="300" height="20" rx="3"/>
+    <rect class="fx-bar fx-bar-6" x="140" y="146" width="300" height="20" rx="3"/>
+    <rect class="fx-bar fx-bar-5" x="140" y="182" width="300" height="20" rx="3"/>
+    <rect class="fx-bar fx-bar-4" x="140" y="218" width="300" height="20" rx="3"/>
+    <rect class="fx-bar fx-bar-3" x="140" y="254" width="300" height="20" rx="3"/>
+    <rect class="fx-bar fx-bar-2" x="140" y="290" width="300" height="20" rx="3"/>
+    <rect class="fx-bar fx-bar-1" x="140" y="326" width="300" height="20" rx="3"/>
   </g>
   <g class="fx-range-pick">
     <line class="fx-range-stem" x1="132" y1="120" x2="132" y2="336"/>
