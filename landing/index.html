@@ -14,5 +14,19 @@
     <canvas id="market-field" aria-hidden="true"></canvas>
     <div id="app"></div>
     <script type="module" src="/src/main.ts"></script>
+    <!-- Concierge: powerless landing-page assistant. Served same-origin by the
+         concierge proxy (Hetzner) via Caddy at /concierge/*. -->
+    <script
+      defer
+      src="/concierge/embed.js"
+      data-endpoint="/concierge/chat"
+      data-page-id="frontier"
+      data-brand-name="Frontier"
+      data-tagline="The order book, explained"
+      data-greeting="Ask me anything about Frontier — the onchain order book, copy liquidity, gas costs, or how to try the demo."
+      data-suggestions="What is Frontier?|How does copy liquidity work?|What does a trade cost?|How do I try the demo?"
+      data-accent-color="#35d07a"
+      data-position="bottom-right"
+    ></script>
   </body>
 </html>
