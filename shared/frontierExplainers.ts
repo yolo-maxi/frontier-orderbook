@@ -13,16 +13,16 @@ export type FrontierExplainer = {
 export const frontierExplainers: FrontierExplainer[] = [
   {
     id: 'range',
-    eyebrow: 'Range orders',
-    title: 'Many range orders, one book.',
+    eyebrow: 'Ladder orders',
+    title: "Many makers' orders, one clean book.",
     summary:
-      'Every maker posts a range order across the ticks they choose, a flat size at each tick. Frontier aggregates every overlapping order into a single depth per tick, so the book stays one clean, consumable ladder.',
+      'Each maker posts a ladder — limit orders spread across the prices they pick. Frontier stacks every overlapping order into one depth per price, so takers see a single, clean book.',
     caption:
-      'Gold bands are individual range orders, one per address, each spanning its own price range. Green is the aggregate depth at each tick, the size every taker actually consumes. Many makers in, one book out.',
+      "Gold bands are individual ladders, one per address, each spanning its own price range. Green is the combined depth at each price — the size every taker actually fills against. Many makers in, one book out.",
     bullets: [
-      'Each address places its own range order across any span of ticks.',
-      'Overlapping orders aggregate into one depth per tick.',
-      'Takers consume the aggregate, never individual orders.',
+      'Each address posts its own ladder across any range of prices.',
+      'Overlapping orders combine into one depth per price.',
+      'Takers fill against the combined depth, never individual orders.',
     ],
     svg: `
 <svg class="fx-visual fx-visual--range" viewBox="0 0 760 440" role="img" aria-labelledby="fx-range-title fx-range-desc">
@@ -36,12 +36,12 @@ export const frontierExplainers: FrontierExplainer[] = [
     </linearGradient>
   </defs>
   <rect class="fx-screen" x="1" y="1" width="758" height="438" rx="8"/>
-  <text class="fx-dim-title" x="394" y="34" text-anchor="middle">MANY RANGE ORDERS → ONE CONSUMABLE BOOK</text>
+  <text class="fx-dim-title" x="394" y="34" text-anchor="middle">MANY LADDERS → ONE CLEAN BOOK</text>
   <g class="fx-legend">
     <rect class="fx-legend-green" x="120" y="52" width="16" height="12" rx="2"/>
-    <text class="fx-legend-txt" x="144" y="62">aggregate depth — what takers consume</text>
+    <text class="fx-legend-txt" x="144" y="62">combined depth — what takers fill against</text>
     <rect class="fx-legend-gold" x="430" y="52" width="16" height="12" rx="2"/>
-    <text class="fx-legend-txt" x="454" y="62">each address = one user's range order</text>
+    <text class="fx-legend-txt" x="454" y="62">each address = one maker's ladder</text>
   </g>
   <text class="fx-axis-label" x="40" y="270" transform="rotate(-90 40 270)" text-anchor="middle">DEPTH</text>
   <line class="fx-dim-axis" x1="120" y1="184" x2="120" y2="360"/>
@@ -91,16 +91,16 @@ export const frontierExplainers: FrontierExplainer[] = [
   },
   {
     id: 'fill',
-    eyebrow: 'Taking',
-    title: 'One taker fill, many makers paid.',
+    eyebrow: 'Getting filled',
+    title: 'One market order, every maker in its path paid.',
     summary:
-      'A market order walks the book from the touch inward, consuming aggregate depth tick by tick. Because that depth is the sum of many makers’ range orders, a single fill draws from every maker in its path — pro-rata, in one trade.',
+      'A market order fills from the best price inward, taking depth price by price until your size runs out. Because that depth is many makers stacked together, one fill pays every maker it crosses — in a single trade.',
     caption:
-      'Red is the depth a taker consumes, eaten from the touch inward, stopping mid-book where the order is filled. Every maker whose range covers those ticks is filled at once (✓); makers above the fill front are untouched.',
+      'Red is the depth your market order takes, filled from the best price inward and stopping where your size runs out. Every maker whose orders sit in that range is paid at once (✓); makers beyond the fill are untouched.',
     bullets: [
-      'Takers consume the aggregate depth, never individual orders.',
-      'One fill draws from every maker in its price path, pro-rata.',
-      'The fill stops at the tick where the order’s size runs out.',
+      'Takers fill against the combined depth, never individual orders.',
+      'One fill pays every maker in its price path, pro-rata.',
+      'The fill stops at the price where your size runs out.',
     ],
     svg: `
 <svg class="fx-visual fx-visual--range" viewBox="0 0 760 440" role="img" aria-labelledby="fx-fill-title fx-fill-desc">
@@ -112,12 +112,12 @@ export const frontierExplainers: FrontierExplainer[] = [
     </marker>
   </defs>
   <rect class="fx-screen" x="1" y="1" width="758" height="438" rx="8"/>
-  <text class="fx-dim-title" x="394" y="34" text-anchor="middle">ONE TAKER FILL → MANY MAKERS PAID</text>
+  <text class="fx-dim-title" x="394" y="34" text-anchor="middle">ONE MARKET ORDER → MANY MAKERS PAID</text>
   <g class="fx-legend">
     <rect class="fx-legend-green" x="96" y="52" width="16" height="12" rx="2"/>
     <text class="fx-legend-txt" x="120" y="62">resting depth</text>
     <rect class="fx-legend-red" x="250" y="52" width="16" height="12" rx="2"/>
-    <text class="fx-legend-txt" x="274" y="62">consumed by the taker</text>
+    <text class="fx-legend-txt" x="274" y="62">filled by the order</text>
     <rect class="fx-legend-gold" x="470" y="52" width="16" height="12" rx="2"/>
     <text class="fx-legend-txt" x="494" y="62">each address = a maker</text>
   </g>
@@ -161,7 +161,7 @@ export const frontierExplainers: FrontierExplainer[] = [
   <line class="fx-fill-front" x1="308" y1="176" x2="308" y2="360"/>
   <text class="fx-fill-front-label" x="316" y="184">fill stops here</text>
   <line class="fx-taker-arrow" x1="138" y1="150" x2="296" y2="150" marker-end="url(#fx-fill-arrow)"/>
-  <text class="fx-taker-label" x="138" y="140">TAKER BUY — eats depth from the touch</text>
+  <text class="fx-taker-label" x="138" y="140">MARKET BUY — fills from the best price in</text>
   <g class="fx-checks">
     <text class="fx-maker-check fx-mc-1" x="232" y="345">✓</text>
     <text class="fx-maker-check fx-mc-2" x="295" y="305">✓</text>
@@ -184,15 +184,15 @@ export const frontierExplainers: FrontierExplainer[] = [
   {
     id: 'copy',
     eyebrow: 'Copy liquidity',
-    title: 'Mirror a quoting curve without re-quoting it.',
+    title: 'Back the book without managing orders.',
     summary:
-      'Active red and green depth stays visible. Copy liquidity is an additive gold segment beside each bar, backed by an off-book reserve and activated only where the source curve is live.',
+      'Your active bid and ask depth stays visible. Copy liquidity adds extra depth beside it in gold — backed by funds you set aside, and only where the maker you follow is quoting.',
     caption:
-      'Gold does not cover resting depth. It adds beside it, up to 100% more size, so the copied intent is visible and the native book remains legible.',
+      'Gold never covers your resting depth. It adds beside it — up to 100% more size — so the copied depth is visible and the real book stays easy to read.',
     bullets: [
-      'Copy reserves remain off-book until matching active depth exists.',
-      'The mirror can add depth beside both bid and ask bars.',
-      'A maker follows a curve without running a requote loop.',
+      "Your set-aside funds stay off the book until there's matching depth to mirror.",
+      'It can add depth beside both your bids and your asks.',
+      "You follow a maker's prices without running a bot.",
     ],
     svg: `
 <svg class="fx-visual fx-visual--copy" viewBox="0 0 760 440" role="img" aria-labelledby="fx-copy-title fx-copy-desc">
@@ -211,7 +211,7 @@ export const frontierExplainers: FrontierExplainer[] = [
   <rect class="fx-screen" x="1" y="1" width="758" height="438" rx="8"/>
   <g class="fx-axis">
     <text x="70" y="38">ACTIVE RESTING DEPTH</text>
-    <text x="506" y="38">OFF-BOOK COPY</text>
+    <text x="506" y="38">COPY FUNDS</text>
     <text x="374" y="406" text-anchor="middle">COPY ADDS BESIDE DEPTH; IT NEVER PAINTS OVER IT</text>
   </g>
   <g class="fx-book-lines">
@@ -238,8 +238,8 @@ export const frontierExplainers: FrontierExplainer[] = [
   </g>
   <g class="fx-reserve">
     <rect x="516" y="88" width="176" height="216" rx="8"/>
-    <text x="604" y="118" text-anchor="middle">OFF-BOOK COPY</text>
-    <text x="604" y="140" text-anchor="middle">RESERVE</text>
+    <text x="604" y="118" text-anchor="middle">COPY FUNDS</text>
+    <text x="604" y="140" text-anchor="middle">SET ASIDE</text>
     <path class="fx-reserve-flow" d="M604 176C556 176 534 126 486 126"/>
     <path class="fx-reserve-flow fx-reserve-flow-b" d="M604 226C540 226 508 288 444 288"/>
     <rect class="fx-reserve-fill" x="548" y="252" width="112" height="24" rx="6"/>
@@ -249,15 +249,15 @@ export const frontierExplainers: FrontierExplainer[] = [
   },
   {
     id: 'sweep',
-    eyebrow: 'Frontier sweep',
-    title: 'A taker crosses the live edge, not a pile of orders.',
+    eyebrow: 'Settlement',
+    title: 'Fill thousands of orders. Everyone gets paid at once.',
     summary:
-      'Liquidity is range positions stacked from many owners into one continuous book. A taker sweeps the live edge straight through the stack, and every position it crosses settles together in a single fill.',
+      'Liquidity is orders stacked from many owners into one book. A market order fills straight up through the stack, and every order it crosses settles together in a single trade.',
     caption:
-      'Each owner keeps a claimable fill at their own address — no keeper, no expiry. Crossing three ranges or three thousand settles the same way.',
+      "Each owner's proceeds wait at their own address — no bot, no expiry. Filling three orders or three thousand settles the same way.",
     bullets: [
-      'Stacked ranges from independent owners form one continuous book.',
-      'A sweep crosses every position it touches in a single atomic fill.',
+      'Stacked orders from independent owners form one book.',
+      'One market order fills everything it touches in a single trade.',
       "Proceeds wait at each owner's address until they claim.",
     ],
     svg: `
@@ -266,9 +266,9 @@ export const frontierExplainers: FrontierExplainer[] = [
   <desc id="fx-sweep-desc">A taker sweeps the live edge up through range positions stacked from different owners; each owner keeps a claimable fill at their own address, all settled in one update.</desc>
   <rect class="fx-screen" x="1" y="1" width="758" height="438" rx="8"/>
   <g class="fx-axis">
-    <text x="70" y="34">STACKED RANGE POSITIONS</text>
+    <text x="70" y="34">STACKED ORDERS</text>
     <text x="500" y="34">CLAIMABLE TO OWNER</text>
-    <text x="380" y="414" text-anchor="middle">ONE SWEEP CROSSES EVERY OWNER — SETTLED AS A SINGLE FILL</text>
+    <text x="380" y="414" text-anchor="middle">ONE MARKET ORDER FILLS EVERY OWNER — SETTLED IN ONE TRADE</text>
   </g>
   <line class="fx-price-axis" x1="70" y1="60" x2="70" y2="356"/>
   <g class="fx-stack">
@@ -293,7 +293,7 @@ export const frontierExplainers: FrontierExplainer[] = [
     <line class="fx-sweep-edge" x1="72" y1="0" x2="304" y2="0"/>
     <circle class="fx-sweep-dot" cx="72" cy="0" r="8"/>
   </g>
-  <text class="fx-sweep-caption" x="188" y="376" text-anchor="middle">TAKER LIFTS THE LIVE EDGE</text>
+  <text class="fx-sweep-caption" x="188" y="376" text-anchor="middle">MARKET ORDER FILLS UP THE BOOK</text>
   <line class="fx-settle-bus" x1="402" y1="92" x2="402" y2="324"/>
   <text class="fx-settle-tag" x="402" y="78" text-anchor="middle">ONE FILL</text>
   <g class="fx-links">

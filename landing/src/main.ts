@@ -16,7 +16,7 @@ const routes = [
   ['Ladders', '#range-orders'],
   ['Copy', '#copy-liquidity'],
   ['Markets', '#markets'],
-  ['Custody', '#custody'],
+  ['Build', '#build'],
 ]
 
 const app = document.querySelector<HTMLDivElement>('#app')
@@ -44,18 +44,18 @@ app.innerHTML = `
   <main id="main">
     <section id="top" class="hero" aria-labelledby="hero-title">
       <div class="hero-copy" data-reveal>
-        <p class="eyebrow">Onchain CLOB exchange</p>
+        <p class="eyebrow">Onchain order-book exchange</p>
         <h1 id="hero-title">FRONTIER</h1>
-        <p class="hero-line">The order book is back onchain.</p>
+        <p class="hero-line">A real order book. Onchain. At any size.</p>
         <p class="hero-text">
-          Thin ticks. One-transaction ladders. Sweeps settle in closed form. Fills wait onchain until you claim.
+          Post limit orders, hit the book with market orders, get filled. A large market order pays the same low fee whether it crosses five orders or five thousand — about 214k gas, flat.
         </p>
         <p class="hero-edge">
-          The frontier is the live edge of the book: the exact tick where the last trade stopped and the next one starts.
+          No bonding curve, no AMM math. Just a book, a spread, and your fill.
         </p>
         <div class="hero-actions" aria-label="Frontier actions">
-          <a class="button button--primary" href="https://clob.repo.box">Trade at the edge</a>
-          <a class="button button--secondary" href="#mechanism">How it works</a>
+          <a class="button button--primary" href="https://clob.repo.box">Open the app</a>
+          <a class="button button--secondary" href="#mechanism">See how it works</a>
         </div>
       </div>
 
@@ -75,44 +75,45 @@ app.innerHTML = `
       </div>
 
       <div class="hero-stats" data-reveal>
-        ${renderStat('214,805', 'gas to cross a 5,000-level sweep', '214805')}
-        ${renderStat('O(1)', 'settlement cost at any sweep depth')}
-        ${renderStat('O(1)', 'maker ladder deposit at any width')}
+        ${renderStat('214,805', 'gas to fill any market order', '214805')}
+        ${renderStat('Same fee', 'across 5 or 5,000 prices filled')}
+        ${renderStat('1/10¢', 'the smallest price step')}
       </div>
     </section>
 
     <section id="mechanism" class="section section--dense" aria-labelledby="mechanism-title">
-      <div class="section-kicker" data-reveal>Why this is possible now</div>
+      <div class="section-kicker" data-reveal>Why nobody could do this before</div>
       <div class="split">
         <div data-reveal>
-          <h2 id="mechanism-title">The AMM-era trade-off is gone.</h2>
+          <h2 id="mechanism-title">Onchain order books broke the moment they got busy.</h2>
           <p>
-            Onchain books used to die at the exact moment they became useful: a taker crossing thousands
-            of price levels paid for every one. Frontier settles between endpoints with a single
-            closed-form sum, so a sweep costs the same whether it crosses five levels or five thousand.
+            Every other onchain book charges the taker for every price level a market order passes
+            through — cross a thousand prices, pay for a thousand. So real books never worked onchain,
+            and everyone settled for AMMs instead.
           </p>
           <p>
-            That makes tick fineness free. Prices step in tenths of a cent, ladders span thousands of
-            levels, and a market order still settles in one cheap, atomic fill — around 214,805 gas, flat.
+            Frontier fills any market order in one flat step — about 214,805 gas — no matter how many
+            orders or prices it crosses. Five or five thousand: same cost. And because filling is cheap,
+            prices step in tenths of a cent and makers post across thousands of prices at once.
           </p>
         </div>
         <div class="compression-panel" data-reveal>
           <div class="comparison comparison--frontier">
-            <span>Sweep 50 levels</span>
+            <span>Fill across 50 prices</span>
             <strong class="mono up" data-count="214805">0</strong>
-            <small>gas, one closed-form fill</small>
+            <small>gas, one flat fill</small>
           </div>
           <div class="comparison comparison--frontier">
-            <span>Sweep 5,000 levels</span>
+            <span>Fill across 5,000 prices</span>
             <strong class="mono up" data-count="214805">0</strong>
-            <small>gas, the same closed-form fill</small>
+            <small>gas, the same flat fill</small>
           </div>
           <div class="compression-line" aria-hidden="true">
             <span></span>
             <span></span>
             <span></span>
           </div>
-          <p class="panel-note">Cost is flat with depth. A taker crosses the live edge; makers are not touched during execution.</p>
+          <p class="panel-note">Cost stays flat as the book gets deep. Takers fill against the best price; resting orders aren't touched until they fill.</p>
         </div>
       </div>
     </section>
@@ -122,51 +123,53 @@ app.innerHTML = `
     <section id="markets" class="section markets" aria-labelledby="markets-title">
       <div class="section-kicker" data-reveal>Trade anything onchain</div>
       <div class="section-heading" data-reveal>
-        <h2 id="markets-title">A real book is the right primitive when the asset has a real market.</h2>
+        <h2 id="markets-title">A real book beats a curve whenever an asset has a real market.</h2>
         <p>
-          Spot pairs, compliant stock wrappers, RWAs, and prediction markets all need visible depth,
-          deterministic fills, tight quoting, and maker control. An AMM curve is not a substitute for a venue.
+          Spot pairs, tokenized stocks and assets, and prediction markets all need visible depth,
+          predictable fills, and tight spreads. An AMM curve can't give you that — a real venue can.
         </p>
       </div>
       <div class="market-grid">
         <article data-reveal>
           <span class="market-index">01</span>
           <h3>Spot pairs</h3>
-          <p>Any token pair can get its own book. Markets are cheap and parallel, so flow can choose the venue it wants.</p>
+          <p>Any token pair gets its own book. Markets are cheap, so flow picks where it trades.</p>
         </article>
         <article data-reveal>
           <span class="market-index">02</span>
-          <h3>Stocks / RWAs</h3>
-          <p>B20-style compliant tokens can enforce issuer policy and account freezes while maker positions are quarantined out of live liquidity for the rightful owner path.</p>
+          <h3>Stocks &amp; tokenized assets</h3>
+          <p>Compliant tokens keep issuer rules and account freezes, while maker positions stay protected for the rightful owner.</p>
         </article>
         <article data-reveal>
           <span class="market-index">03</span>
           <h3>Prediction markets</h3>
-          <p>Linked YES/NO books expose probabilities as prices and depth as conviction. The live app already ships this workflow at clob.repo.box.</p>
+          <p>Linked YES/NO books show probability as price and conviction as depth. Live now at clob.repo.box.</p>
         </article>
       </div>
     </section>
 
-    <section id="custody" class="section custody" aria-labelledby="custody-title">
-      <div class="section-kicker" data-reveal>Make markets without custody</div>
+    <section id="build" class="section custody" aria-labelledby="build-title">
+      <div class="section-kicker" data-reveal>Programmable, without giving up custody</div>
       <div class="custody-layout">
         <div data-reveal>
-          <h2 id="custody-title">Bots get your quotes. Never your coins.</h2>
+          <h2 id="build-title">Bots get your quotes. Builders get hooks. Nobody gets your coins.</h2>
           <p>
-            Frontier owner gates use selector-scoped, expirable grants. A bot can requote, rebalance, or recycle exactly
-            what you approve. Claim and cancel payouts still resolve to the position owner.
+            Frontier runs on a granular permission system. Hand a market-making bot exactly the powers you
+            choose — requote, rebalance, recycle — and nothing else. It can manage your orders but never
+            withdraw your funds; fills and refunds always pay you.
           </p>
           <p>
-            That is the production shape for market making: high-frequency operator keys, bounded authority,
-            and no withdrawal path for the operator.
+            Hooks let you attach your own logic to the book itself — custom markets, fee rules, strategies,
+            entire products running on top of real onchain liquidity. A granular permission system plus hooks
+            means you can build almost anything on Frontier, and it stays safe by default.
           </p>
         </div>
-        <div class="grant-flow" data-reveal aria-label="Delegated market making flow">
+        <div class="grant-flow" data-reveal aria-label="Permissions and hooks flow">
           <div class="flow-node flow-owner">
             <span>Owner</span>
-            <strong>Your positions</strong>
+            <strong>Your funds</strong>
           </div>
-          <div class="flow-arrow">requote grant</div>
+          <div class="flow-arrow">scoped permission</div>
           <div class="flow-node flow-bot">
             <span>Operator</span>
             <strong>Quotes only</strong>
@@ -176,17 +179,22 @@ app.innerHTML = `
             <span>Settlement</span>
             <strong>Pays owner</strong>
           </div>
+          <div class="flow-arrow flow-arrow--hooks">+ hooks</div>
+          <div class="flow-node flow-hooks">
+            <span>Builders</span>
+            <strong>Build on the book</strong>
+          </div>
         </div>
       </div>
     </section>
 
     <section class="closing" aria-labelledby="closing-title">
       <div data-reveal>
-        <p class="eyebrow">The live edge is open</p>
-        <h2 id="closing-title">Bring the book back onchain.</h2>
-        <p>Trade the demo, read the mechanism, then build the market this primitive was waiting for.</p>
+        <p class="eyebrow">The book is open</p>
+        <h2 id="closing-title">Bring the order book back onchain.</h2>
+        <p>Trade the live demo, see how it works, then launch the market that's been waiting for a real book.</p>
         <div class="hero-actions">
-          <a class="button button--primary" href="https://clob.repo.box">Trade at the edge</a>
+          <a class="button button--primary" href="https://clob.repo.box">Open the app</a>
           <a class="button button--secondary" href="/docs/">Read the docs</a>
         </div>
       </div>

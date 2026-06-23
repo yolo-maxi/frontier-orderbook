@@ -1022,6 +1022,15 @@ p {
   border-color: rgba(230, 232, 234, 0.18);
 }
 
+.flow-hooks {
+  border-color: rgba(240, 185, 11, 0.5);
+  background: rgba(240, 185, 11, 0.06);
+}
+
+.flow-hooks strong {
+  color: var(--gold);
+}
+
 .flow-arrow {
   position: relative;
   padding-left: 24px;
@@ -1038,6 +1047,10 @@ p {
 }
 
 .flow-arrow--return::before {
+  background: var(--gold);
+}
+
+.flow-arrow--hooks::before {
   background: var(--gold);
 }
 
