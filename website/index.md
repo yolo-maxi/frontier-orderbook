@@ -66,4 +66,4 @@ market making that doesn't bleed against arbitrage by design.
 
 *Start with [The Mechanism](/guide/mechanism), price it in
 [Gas](/guide/gas), or read the first-class guide to
-[ladders, copy liquidity, and how fills settle](/guide/features).*
+[ladders and copy liquidity](/guide/features).*

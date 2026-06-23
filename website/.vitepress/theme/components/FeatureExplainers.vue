@@ -11,7 +11,9 @@ const props = defineProps<{
 }>()
 
 const explainers = computed<FrontierExplainer[]>(() => {
-  if (!props.focus || props.focus === 'all') return frontierExplainers
+  if (props.focus === 'all') return frontierExplainers
+  // Default (no focus): the marketing trio. 'sweep' is opt-in only (e.g. focus="sweep").
+  if (!props.focus) return frontierExplainers.filter((item) => item.id !== 'sweep')
   return frontierExplainers.filter((item) => item.id === props.focus)
 })
 </script>

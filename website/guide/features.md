@@ -1,9 +1,8 @@
-# Ladders, Copy, Settlement
+# Ladders & Copy
 
-Frontier is a book, not an AMM with book-shaped labels. Three features
-make that distinction practical onchain: one-transaction ladders, additive
-copy liquidity, and fills that settle a whole run of prices at once
-instead of matching orders one by one.
+Frontier is a book, not an AMM with book-shaped labels. Two features make
+that distinction practical onchain: one-transaction ladders and additive
+copy liquidity.
 
 <FeatureExplainers />
 
@@ -30,15 +29,3 @@ up to 100% more — wherever the maker you follow is quoting.
 Gold marks it because the copied depth is your own intent; it must never
 hide the real resting book. If active depth disappears, your copy funds
 sit off the book until there's matching depth to mirror again.
-
-## How fills settle
-
-A market order fills from the best price inward through resting depth. It
-doesn't loop over makers one at a time, and it doesn't settle every tiny
-price step as its own order.
-
-Between two prices the ladder is a straight line, so the fill settles the
-whole run in a single update. In the benchmark, filling 5,000 price levels
-the naive way costs 286.8M gas; Frontier settles the same fill at 214,805
-gas — about 1,335× less. The proceeds accrue to each maker's position and
-wait onchain until they claim.

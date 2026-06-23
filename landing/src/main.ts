@@ -118,7 +118,7 @@ app.innerHTML = `
       </div>
     </section>
 
-    ${frontierExplainers.map(renderExplainerSection).join('')}
+    ${frontierExplainers.filter((e) => e.id !== 'sweep').map(renderExplainerSection).join('')}
 
     <section id="markets" class="section markets" aria-labelledby="markets-title">
       <div class="section-kicker" data-reveal>Trade anything onchain</div>
