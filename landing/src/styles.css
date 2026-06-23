@@ -1739,3 +1739,116 @@ p {
     opacity: 1;
   }
 }
+
+/* --- Range explainer: 2D price × size block --- */
+.fx-dim-title {
+  fill: #8a93a0;
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.fx-axis-label {
+  fill: #8a93a0;
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+.fx-dim-axis {
+  stroke: rgba(230, 232, 234, 0.18);
+  stroke-width: 1;
+}
+
+.fx-order-block {
+  fill: rgba(240, 185, 11, 0.22);
+  stroke: rgba(240, 185, 11, 0.85);
+  stroke-width: 2;
+  transform-box: fill-box;
+  transform-origin: top center;
+  transform: scaleY(0);
+  filter: drop-shadow(0 0 14px rgba(240, 185, 11, 0.18));
+}
+
+.explainer-card.is-visible .fx-order-block,
+.explainer-card.is-replaying .fx-order-block {
+  animation: growBarY 800ms ease 150ms forwards;
+}
+
+.fx-order-ticks line {
+  stroke: rgba(11, 14, 17, 0.5);
+  stroke-width: 1;
+}
+
+.fx-end-edge {
+  stroke: var(--gold);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 6px rgba(240, 185, 11, 0.5));
+}
+
+.fx-dim-line {
+  stroke: rgba(240, 185, 11, 0.55);
+  stroke-width: 1.5;
+  stroke-dasharray: 300;
+  stroke-dashoffset: 300;
+}
+
+.explainer-card.is-visible .fx-dim-line,
+.explainer-card.is-replaying .fx-dim-line {
+  animation: drawPath 700ms ease 900ms forwards;
+}
+
+.fx-dim-cap {
+  fill: none;
+  stroke: rgba(240, 185, 11, 0.55);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  opacity: 0;
+}
+
+.explainer-card.is-visible .fx-dim-cap,
+.explainer-card.is-replaying .fx-dim-cap {
+  animation: fadeIn 400ms ease 1100ms forwards;
+}
+
+.fx-dim-label {
+  fill: var(--gold);
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  opacity: 0;
+}
+
+.explainer-card.is-visible .fx-dim-label,
+.explainer-card.is-replaying .fx-dim-label {
+  animation: fadeIn 400ms ease 1200ms forwards;
+}
+
+@keyframes growBarY {
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .explainer-card .fx-order-block,
+  .explainer-card .fx-dim-line,
+  .explainer-card .fx-dim-cap,
+  .explainer-card .fx-dim-label {
+    animation: none !important;
+  }
+  .fx-order-block {
+    transform: scaleY(1);
+  }
+  .fx-dim-line {
+    stroke-dashoffset: 0;
+  }
+  .fx-dim-cap,
+  .fx-dim-label {
+    opacity: 1;
+  }
+}

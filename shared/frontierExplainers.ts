@@ -36,47 +36,43 @@ export const frontierExplainers: FrontierExplainer[] = [
     </linearGradient>
   </defs>
   <rect class="fx-screen" x="1" y="1" width="758" height="438" rx="8"/>
-  <g class="fx-ob-head">
-    <text x="150" y="56" text-anchor="end">PRICE</text>
-    <text x="430" y="56" text-anchor="middle">YOUR RANGE ORDER · ONE TRANSACTION</text>
-    <text x="700" y="56" text-anchor="end">SIZE</text>
+  <text class="fx-dim-title" x="394" y="42" text-anchor="middle">ONE RANGE ORDER = A PRICE BAND × ONE FLAT SIZE</text>
+  <text class="fx-axis-label" x="40" y="220" transform="rotate(-90 40 220)" text-anchor="middle">PRICE</text>
+  <line class="fx-dim-axis" x1="156" y1="84" x2="156" y2="356"/>
+  <g class="fx-price-ticks">
+    <text class="fx-row-price" x="146" y="106" text-anchor="end">4000.60</text>
+    <text class="fx-row-price" x="146" y="162" text-anchor="end">4000.45</text>
+    <text class="fx-row-price" x="146" y="226" text-anchor="end">4000.30</text>
+    <text class="fx-row-price" x="146" y="290" text-anchor="end">4000.15</text>
+    <text class="fx-row-price" x="146" y="346" text-anchor="end">4000.00</text>
   </g>
-  <g class="fx-ob-bracket">
-    <path class="fx-bracket-line" d="M48 100H32V364H48"/>
-    <text class="fx-bracket-label" x="24" y="232" transform="rotate(-90 24 232)" text-anchor="middle">ONE RANGE ORDER</text>
-  </g>
-  <g class="fx-ob-rows">
-    <rect class="fx-bar fx-bar-1" x="170" y="100" width="360" height="24" rx="3"/>
-    <rect class="fx-bar fx-bar-2" x="170" y="140" width="360" height="24" rx="3"/>
-    <rect class="fx-bar fx-bar-3" x="170" y="180" width="360" height="24" rx="3"/>
-    <rect class="fx-bar fx-bar-4" x="170" y="220" width="360" height="24" rx="3"/>
-    <rect class="fx-bar fx-bar-5" x="170" y="260" width="360" height="24" rx="3"/>
-    <rect class="fx-bar fx-bar-6" x="170" y="300" width="360" height="24" rx="3"/>
-    <rect class="fx-bar fx-bar-7" x="170" y="340" width="360" height="24" rx="3"/>
-  </g>
-  <g class="fx-ob-text">
-    <text class="fx-row-price" x="150" y="117" text-anchor="end">4000.60</text>
-    <text class="fx-row-price" x="150" y="157" text-anchor="end">4000.50</text>
-    <text class="fx-row-price" x="150" y="197" text-anchor="end">4000.40</text>
-    <text class="fx-row-price" x="150" y="237" text-anchor="end">4000.30</text>
-    <text class="fx-row-price" x="150" y="277" text-anchor="end">4000.20</text>
-    <text class="fx-row-price" x="150" y="317" text-anchor="end">4000.10</text>
-    <text class="fx-row-price" x="150" y="357" text-anchor="end">4000.00</text>
-    <text class="fx-row-size" x="700" y="117" text-anchor="end">250</text>
-    <text class="fx-row-size" x="700" y="157" text-anchor="end">250</text>
-    <text class="fx-row-size" x="700" y="197" text-anchor="end">250</text>
-    <text class="fx-row-size" x="700" y="237" text-anchor="end">250</text>
-    <text class="fx-row-size" x="700" y="277" text-anchor="end">250</text>
-    <text class="fx-row-size" x="700" y="317" text-anchor="end">250</text>
-    <text class="fx-row-size" x="700" y="357" text-anchor="end">250</text>
+  <rect class="fx-order-block" x="172" y="100" width="296" height="240" rx="4"/>
+  <g class="fx-order-ticks">
+    <line x1="172" y1="134" x2="468" y2="134"/>
+    <line x1="172" y1="168" x2="468" y2="168"/>
+    <line x1="172" y1="202" x2="468" y2="202"/>
+    <line x1="172" y1="236" x2="468" y2="236"/>
+    <line x1="172" y1="270" x2="468" y2="270"/>
+    <line x1="172" y1="304" x2="468" y2="304"/>
   </g>
   <g class="fx-ob-ends">
-    <circle class="fx-handle fx-handle-b" cx="160" cy="112" r="6"/>
-    <circle class="fx-handle fx-handle-a" cx="160" cy="352" r="6"/>
-    <text class="fx-end-tag" x="544" y="117">▲ high endpoint</text>
-    <text class="fx-end-tag" x="544" y="357">▼ low endpoint</text>
+    <line class="fx-end-edge" x1="172" y1="100" x2="468" y2="100"/>
+    <line class="fx-end-edge" x1="172" y1="340" x2="468" y2="340"/>
+    <circle class="fx-handle fx-handle-b" cx="172" cy="100" r="6"/>
+    <circle class="fx-handle fx-handle-a" cx="172" cy="340" r="6"/>
+    <text class="fx-end-tag" x="486" y="105">▲ high endpoint</text>
+    <text class="fx-end-tag" x="486" y="345">▼ low endpoint</text>
   </g>
-  <text class="fx-ob-note" x="430" y="398" text-anchor="middle">Stored onchain as 2 endpoints — not 7 separate orders</text>
+  <g class="fx-dim fx-dim-v">
+    <line class="fx-dim-line" x1="628" y1="100" x2="628" y2="340"/>
+    <path class="fx-dim-cap" d="M622 100H634M622 340H634"/>
+    <text class="fx-dim-label" x="650" y="220" transform="rotate(-90 650 220)" text-anchor="middle">your price band</text>
+  </g>
+  <g class="fx-dim fx-dim-h">
+    <line class="fx-dim-line" x1="172" y1="372" x2="468" y2="372"/>
+    <path class="fx-dim-cap" d="M172 366V378M468 366V378"/>
+    <text class="fx-dim-label" x="320" y="396" text-anchor="middle">size — same at every tick (flat)</text>
+  </g>
 </svg>`,
   },
   {
