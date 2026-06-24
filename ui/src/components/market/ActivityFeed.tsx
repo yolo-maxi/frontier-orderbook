@@ -68,7 +68,7 @@ export function ActivityFeed() {
       <div className="dbx-activity-body">
         {items.length === 0 && (
           <div className="dbx-activity-empty">
-            No on-chain activity in range yet. Run the DarkBox demo bots to populate the tape.
+            No on-chain activity in range yet. Run the Frontier demo bots to populate the tape.
           </div>
         )}
         {items.map((it) => (

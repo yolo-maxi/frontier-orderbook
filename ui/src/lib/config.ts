@@ -48,7 +48,7 @@ export interface DeploymentConfig {
 
 export const marketQuestion = (cfg: DeploymentConfig) => cfg.darkbox?.market?.question ?? cfg.name;
 export const baseSymbol = (cfg: DeploymentConfig) => cfg.tokens?.base ?? "YES";
-export const quoteSymbol = (cfg: DeploymentConfig) => cfg.tokens?.quote ?? "sUSDC";
+export const quoteSymbol = (cfg: DeploymentConfig) => cfg.tokens?.quote ?? "USDC";
 export const baseDecimals = (cfg: DeploymentConfig) => cfg.tokens?.baseDecimals ?? 6;
 export const quoteDecimals = (cfg: DeploymentConfig) => cfg.tokens?.quoteDecimals ?? 6;
 

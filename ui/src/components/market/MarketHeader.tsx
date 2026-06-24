@@ -18,7 +18,7 @@ export function MarketHeader() {
     { label: live ? "● Live" : "○ Connecting", cls: live ? "live" : "" },
     { label: cfg.darkbox?.network ? cfg.darkbox.network.replace(/-/g, " ") : `chain #${cfg.chainId}`, cls: "" },
     { label: "Binary · YES / NO", cls: "" },
-    { label: "Resolves on ARC decision", cls: "" },
+    { label: "Resolves Dec 31, 2026", cls: "" },
   ];
 
   return (

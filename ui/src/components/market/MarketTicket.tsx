@@ -625,7 +625,7 @@ export function MarketTicket({
           {side === "sell" && canMerge && (
             <>
               {" "}
-              You hold YES + NO, so you can <strong>Merge</strong> the pair back to {quoteSym} in the DarkBox Liquidity
+              You hold YES + NO, so you can <strong>Merge</strong> the pair back to {quoteSym} in the Frontier Liquidity
               card below.
             </>
           )}
@@ -636,7 +636,7 @@ export function MarketTicket({
       {renderCta()}
 
       <div className="dbx-terms">
-        By trading you accept this is experimental ARC market software. <span className="dim">Funds move on-chain.</span>
+        By trading you accept this is experimental testnet market software. <span className="dim">Funds move on-chain.</span>
       </div>
         </>
       )}

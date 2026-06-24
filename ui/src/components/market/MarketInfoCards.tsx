@@ -28,7 +28,7 @@ export function MarketInfoCards() {
       <details open>
         <summary>Resolution</summary>
         <p className="dim">
-          This market resolves <strong>YES</strong> if DarkBox wins a grant from ARC, and <strong>NO</strong> otherwise.
+          This market resolves <strong>YES</strong> if ETH closes above $5,000 at the end of 2026, and <strong>NO</strong> otherwise.
           Source: {marketResolutionSource(cfg)}. On resolution, the winning outcome token redeems 1:1 for {quoteSym} and
           the loser goes to zero; a void splits collateral evenly.
         </p>
@@ -42,7 +42,7 @@ export function MarketInfoCards() {
         </p>
       </details>
       <details>
-        <summary>Contracts (ARC testnet)</summary>
+        <summary>Contracts (Frontier testnet)</summary>
         <div className="dbx-info-grid num">
           {marketId && (
             <div className="dbx-info-kv">

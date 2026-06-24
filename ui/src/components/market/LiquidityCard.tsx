@@ -109,7 +109,7 @@ export function LiquidityCard() {
   return (
     <section className="dbx-liq panel">
       <div className="dbx-liq-head">
-        <span className="dbx-panel-title">◳ DarkBox Liquidity</span>
+        <span className="dbx-panel-title">◳ Frontier Liquidity</span>
         <span className={`dbx-liq-status ${isResolved ? "resolved" : "active"}`}>
           {status !== null ? MARKET_STATUS[status] ?? "—" : "—"}
         </span>

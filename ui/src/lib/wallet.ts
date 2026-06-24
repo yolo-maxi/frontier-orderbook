@@ -38,7 +38,7 @@ export async function connectInjected(cfg: DeploymentConfig): Promise<InjectedCo
         params: [
           {
             chainId: hexChain,
-            chainName: cfg.name || "ARC Testnet",
+            chainName: cfg.name || "Frontier Testnet",
             nativeCurrency: { name: "Ether", symbol: "ETH", decimals: 18 },
             rpcUrls: [cfg.rpcUrl],
           },

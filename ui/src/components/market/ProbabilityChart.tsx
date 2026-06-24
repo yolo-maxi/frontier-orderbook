@@ -75,7 +75,7 @@ export function ProbabilityChart({ yes }: { yes: PredictionBook }) {
             </span>
           )}
         </div>
-        <div className="dbx-chart-brand">◢ DarkBox</div>
+        <div className="dbx-chart-brand">◢ Frontier</div>
       </div>
 
       <div className="dbx-chart-plot">

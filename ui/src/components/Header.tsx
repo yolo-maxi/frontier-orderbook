@@ -102,7 +102,7 @@ export function Header() {
             className="btn btn-ghost btn-faucet"
             onClick={onFaucet}
             disabled={fauceting || busy !== null}
-            title={`Mint demo ${quote} to the active wallet (ARC testnet)`}
+            title={`Mint demo ${quote} to the active wallet (Frontier testnet)`}
           >
             {fauceting ? "Minting…" : `Get ${quote}`}
           </button>
@@ -116,7 +116,7 @@ export function Header() {
             className="btn btn-connect"
             onClick={onConnect}
             disabled={connecting}
-            title={connErr ?? "Connect a browser wallet (MetaMask, Rabby, …) on ARC testnet"}
+            title={connErr ?? "Connect a browser wallet (MetaMask, Rabby, …) on Frontier testnet"}
           >
             {connecting ? "Connecting…" : "Connect Wallet"}
           </button>

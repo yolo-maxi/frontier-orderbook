@@ -26,13 +26,13 @@
   --accent-dim: rgba(240, 185, 11, 0.12);
   --ring: rgba(240, 185, 11, 0.3);
   --warn: #f0b90b;
-  /* DarkBox identity — electric teal primary + a violet micro-accent. Distinct
+  /* Frontier identity — signal green primary + a gold micro-accent (sacred user-intent). 
      from Polymarket blue and from the Frontier amber it's built on. */
-  --db-accent: #23e0c8;
-  --db-accent-2: #12b39f;
-  --db-accent-dim: rgba(35, 224, 200, 0.13);
-  --db-violet: #7c5cff;
-  --db-violet-dim: rgba(124, 92, 255, 0.16);
+  --db-accent: #2ebd85;
+  --db-accent-2: #1ea06d;
+  --db-accent-dim: rgba(46, 189, 133, 0.13);
+  --db-violet: #f0b90b;
+  --db-violet-dim: rgba(240, 185, 11, 0.16);
   --r-sm: 8px;
   --r-lg: 12px;
   --mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
@@ -52,7 +52,7 @@ body,
 
 body {
   background:
-    radial-gradient(1100px 700px at 78% -12%, rgba(76, 96, 178, 0.075), transparent 62%),
+    radial-gradient(1100px 700px at 78% -12%, rgba(46, 189, 133, 0.07), transparent 62%),
     radial-gradient(900px 650px at -8% 112%, rgba(24, 128, 116, 0.06), transparent 60%),
     var(--bg);
   background-attachment: fixed;
@@ -2492,7 +2492,7 @@ body {
 }
 .dbx-cta.liq {
   color: #1a0f2e;
-  background: linear-gradient(180deg, #9d83ff, var(--db-violet));
+  background: linear-gradient(180deg, #f8d34a, var(--db-violet));
 }
 .dbx-terms {
   font-size: 11px;
