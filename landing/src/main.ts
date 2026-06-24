@@ -286,7 +286,7 @@ app.innerHTML = `
       </div>
 
       <div class="hero-stats" data-reveal>
-        ${renderStat('214,805', 'gas to fill any market order', '214805', undefined, '≈ a cent on Base · a few $ on Ethereum')}
+        ${renderStat('214,805', 'gas to fill any market order', '214805')}
         ${renderStat('Same fee', 'across 5 or 5,000 prices filled')}
         ${renderStat('1/10¢', 'the smallest price step')}
       </div>
