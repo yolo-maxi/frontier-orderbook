@@ -259,7 +259,7 @@ export const frontierExplainers: FrontierExplainer[] = [
         <animate attributeName="height" begin="1s" dur="9s" repeatCount="indefinite" keyTimes="0;0.1;0.26;0.42;0.47;0.58;0.66;0.74;0.79;0.82;1" values="0;0;0;0;40;40;40;40;0;0;0" calcMode="spline" keySplines="0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1"/>
         <animate attributeName="y" begin="1s" dur="9s" repeatCount="indefinite" keyTimes="0;0.1;0.26;0.42;0.47;0.58;0.66;0.74;0.79;0.82;1" values="360;360;360;360;320;320;320;320;360;360;360" calcMode="spline" keySplines="0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1"/>
       </rect>
-    <rect x="446" y="360" width="20" height="0" rx="4" fill="url(#cl-ask)">
+    <rect x="446" y="320" width="20" height="40" rx="4" fill="url(#cl-ask)">
         <animate attributeName="height" begin="1s" dur="9s" repeatCount="indefinite" keyTimes="0;0.1;0.26;0.31;0.42;0.58;0.66;0.74;0.82;0.87;1" values="40;40;40;0;0;0;0;0;0;40;40" calcMode="spline" keySplines="0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1"/>
         <animate attributeName="y" begin="1s" dur="9s" repeatCount="indefinite" keyTimes="0;0.1;0.26;0.31;0.42;0.58;0.66;0.74;0.82;0.87;1" values="320;320;320;360;360;360;360;360;360;320;320" calcMode="spline" keySplines="0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1"/>
       </rect>
@@ -267,7 +267,7 @@ export const frontierExplainers: FrontierExplainer[] = [
         <animate attributeName="height" begin="1s" dur="9s" repeatCount="indefinite" keyTimes="0;0.1;0.26;0.42;0.58;0.63;0.66;0.71;0.74;0.82;1" values="0;0;0;0;0;58;58;0;0;0;0" calcMode="spline" keySplines="0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1"/>
         <animate attributeName="y" begin="1s" dur="9s" repeatCount="indefinite" keyTimes="0;0.1;0.26;0.42;0.58;0.63;0.66;0.71;0.74;0.82;1" values="360;360;360;360;360;302;302;360;360;360;360" calcMode="spline" keySplines="0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1"/>
       </rect>
-    <rect x="472" y="360" width="20" height="0" rx="4" fill="url(#cl-ask)">
+    <rect x="472" y="302" width="20" height="58" rx="4" fill="url(#cl-ask)">
         <animate attributeName="height" begin="1s" dur="9s" repeatCount="indefinite" keyTimes="0;0.1;0.26;0.42;0.47;0.58;0.66;0.74;0.79;0.82;1" values="58;58;58;58;0;0;0;0;58;58;58" calcMode="spline" keySplines="0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1"/>
         <animate attributeName="y" begin="1s" dur="9s" repeatCount="indefinite" keyTimes="0;0.1;0.26;0.42;0.47;0.58;0.66;0.74;0.79;0.82;1" values="302;302;302;302;360;360;360;360;302;302;302" calcMode="spline" keySplines="0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1"/>
       </rect>
@@ -275,40 +275,43 @@ export const frontierExplainers: FrontierExplainer[] = [
         <animate attributeName="height" begin="1s" dur="9s" repeatCount="indefinite" keyTimes="0;0.1;0.26;0.42;0.58;0.66;0.74;0.82;1" values="0;0;0;0;0;0;0;0;0" calcMode="spline" keySplines="0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1"/>
         <animate attributeName="y" begin="1s" dur="9s" repeatCount="indefinite" keyTimes="0;0.1;0.26;0.42;0.58;0.66;0.74;0.82;1" values="360;360;360;360;360;360;360;360;360" calcMode="spline" keySplines="0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1"/>
       </rect>
-    <rect x="498" y="360" width="20" height="0" rx="4" fill="url(#cl-ask)">
+    <rect x="498" y="280" width="20" height="80" rx="4" fill="url(#cl-ask)">
         <animate attributeName="height" begin="1s" dur="9s" repeatCount="indefinite" keyTimes="0;0.1;0.26;0.42;0.58;0.63;0.66;0.71;0.74;0.82;1" values="80;80;80;80;80;0;0;80;80;80;80" calcMode="spline" keySplines="0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1"/>
         <animate attributeName="y" begin="1s" dur="9s" repeatCount="indefinite" keyTimes="0;0.1;0.26;0.42;0.58;0.63;0.66;0.71;0.74;0.82;1" values="280;280;280;280;280;360;360;280;280;280;280" calcMode="spline" keySplines="0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1"/>
       </rect>
   </g>
   
     <g class="fx-cl-copy">
-      <animateTransform attributeName="transform" type="translate" begin="1s" dur="9s" repeatCount="indefinite" keyTimes="0;0.1;0.26;0.31;0.42;0.47;0.58;0.63;0.66;0.71;0.74;0.79;0.82;0.87;1" values="0 0;0 0;0 0;26 0;26 0;52 0;52 0;78 0;78 0;52 0;52 0;26 0;26 0;0 0;0 0" calcMode="spline" keySplines="0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1"/>
-      
-      <rect x="394" y="360" width="20" height="0" rx="4" fill="url(#cl-gold)" stroke="rgba(240,185,11,0.45)">
-        <animate attributeName="height" begin="1s" dur="9s" repeatCount="indefinite" keyTimes="0;0.1;0.26;0.31;0.42;0.47;0.58;0.63;0.66;0.71;0.74;0.79;0.82;0.87;1" values="40;40;40;26;26;40;40;58;58;40;40;26;26;40;40" calcMode="spline" keySplines="0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1"/>
-        <animate attributeName="y" begin="1s" dur="9s" repeatCount="indefinite" keyTimes="0;0.1;0.26;0.31;0.42;0.47;0.58;0.63;0.66;0.71;0.74;0.79;0.82;0.87;1" values="280;280;280;308;308;280;280;244;244;280;280;308;308;280;280" calcMode="spline" keySplines="0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1"/>
+      <rect x="342" y="200" width="20" height="80" rx="4" fill="url(#cl-gold)" stroke="rgba(240,185,11,0.45)">
+        <animate attributeName="x" begin="1s" dur="9s" repeatCount="indefinite" keyTimes="0;0.1;0.26;0.42;0.58;0.66;0.74;0.82;1" values="342;342;342;342;342;342;342;342;342" calcMode="spline" keySplines="0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1"/>
+        <animate attributeName="height" begin="1s" dur="9s" repeatCount="indefinite" keyTimes="0;0.1;0.26;0.42;0.58;0.66;0.74;0.82;1" values="80;80;80;80;80;80;80;80;80" calcMode="spline" keySplines="0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1"/>
+        <animate attributeName="y" begin="1s" dur="9s" repeatCount="indefinite" keyTimes="0;0.1;0.26;0.42;0.58;0.66;0.74;0.82;1" values="200;200;200;200;200;200;200;200;200" calcMode="spline" keySplines="0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1"/>
       </rect>
-      <rect x="368" y="360" width="20" height="0" rx="4" fill="url(#cl-gold)" stroke="rgba(240,185,11,0.45)">
-        <animate attributeName="height" begin="1s" dur="9s" repeatCount="indefinite" keyTimes="0;0.1;0.26;0.31;0.42;0.47;0.58;0.63;0.66;0.71;0.74;0.79;0.82;0.87;1" values="58;58;58;40;40;26;26;40;40;26;26;40;40;58;58" calcMode="spline" keySplines="0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1"/>
-        <animate attributeName="y" begin="1s" dur="9s" repeatCount="indefinite" keyTimes="0;0.1;0.26;0.31;0.42;0.47;0.58;0.63;0.66;0.71;0.74;0.79;0.82;0.87;1" values="244;244;244;280;280;308;308;280;280;308;308;280;280;244;244" calcMode="spline" keySplines="0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1"/>
+      <rect x="368" y="244" width="20" height="58" rx="4" fill="url(#cl-gold)" stroke="rgba(240,185,11,0.45)">
+        <animate attributeName="x" begin="1s" dur="9s" repeatCount="indefinite" keyTimes="0;0.1;0.26;0.42;0.58;0.66;0.74;0.82;1" values="368;368;368;368;368;368;368;368;368" calcMode="spline" keySplines="0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1"/>
+        <animate attributeName="height" begin="1s" dur="9s" repeatCount="indefinite" keyTimes="0;0.1;0.26;0.42;0.58;0.66;0.74;0.82;1" values="58;58;58;58;58;58;58;58;58" calcMode="spline" keySplines="0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1"/>
+        <animate attributeName="y" begin="1s" dur="9s" repeatCount="indefinite" keyTimes="0;0.1;0.26;0.42;0.58;0.66;0.74;0.82;1" values="244;244;244;244;244;244;244;244;244" calcMode="spline" keySplines="0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1"/>
       </rect>
-      <rect x="342" y="360" width="20" height="0" rx="4" fill="url(#cl-gold)" stroke="rgba(240,185,11,0.45)">
-        <animate attributeName="height" begin="1s" dur="9s" repeatCount="indefinite" keyTimes="0;0.1;0.26;0.31;0.42;0.47;0.58;0.63;0.66;0.71;0.74;0.79;0.82;0.87;1" values="80;80;80;58;58;40;40;26;26;40;40;58;58;80;80" calcMode="spline" keySplines="0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1"/>
-        <animate attributeName="y" begin="1s" dur="9s" repeatCount="indefinite" keyTimes="0;0.1;0.26;0.31;0.42;0.47;0.58;0.63;0.66;0.71;0.74;0.79;0.82;0.87;1" values="200;200;200;244;244;280;280;308;308;280;280;244;244;200;200" calcMode="spline" keySplines="0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1"/>
+      <rect x="394" y="280" width="20" height="40" rx="4" fill="url(#cl-gold)" stroke="rgba(240,185,11,0.45)">
+        <animate attributeName="x" begin="1s" dur="9s" repeatCount="indefinite" keyTimes="0;0.1;0.26;0.42;0.58;0.66;0.74;0.82;1" values="394;394;394;394;394;394;394;394;394" calcMode="spline" keySplines="0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1"/>
+        <animate attributeName="height" begin="1s" dur="9s" repeatCount="indefinite" keyTimes="0;0.1;0.26;0.42;0.58;0.66;0.74;0.82;1" values="40;40;40;40;40;40;40;40;40" calcMode="spline" keySplines="0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1"/>
+        <animate attributeName="y" begin="1s" dur="9s" repeatCount="indefinite" keyTimes="0;0.1;0.26;0.42;0.58;0.66;0.74;0.82;1" values="280;280;280;280;280;280;280;280;280" calcMode="spline" keySplines="0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1"/>
       </rect>
-      <rect x="446" y="360" width="20" height="0" rx="4" fill="url(#cl-gold)" stroke="rgba(240,185,11,0.45)">
-        <animate attributeName="height" begin="1s" dur="9s" repeatCount="indefinite" keyTimes="0;0.1;0.26;0.31;0.42;0.47;0.58;0.63;0.66;0.71;0.74;0.79;0.82;0.87;1" values="40;40;40;58;58;80;80;100;100;80;80;58;58;40;40" calcMode="spline" keySplines="0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1"/>
-        <animate attributeName="y" begin="1s" dur="9s" repeatCount="indefinite" keyTimes="0;0.1;0.26;0.31;0.42;0.47;0.58;0.63;0.66;0.71;0.74;0.79;0.82;0.87;1" values="280;280;280;244;244;200;200;160;160;200;200;244;244;280;280" calcMode="spline" keySplines="0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1"/>
+      <rect x="446" y="280" width="20" height="40" rx="4" fill="url(#cl-gold)" stroke="rgba(240,185,11,0.45)">
+        <animate attributeName="x" begin="1s" dur="9s" repeatCount="indefinite" keyTimes="0;0.1;0.26;0.31;0.42;0.58;0.66;0.74;0.82;0.87;1" values="446;446;446;420;420;420;420;420;420;446;446" calcMode="spline" keySplines="0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1"/>
+        <animate attributeName="height" begin="1s" dur="9s" repeatCount="indefinite" keyTimes="0;0.1;0.26;0.31;0.42;0.58;0.66;0.74;0.82;0.87;1" values="40;40;40;26;26;26;26;26;26;40;40" calcMode="spline" keySplines="0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1"/>
+        <animate attributeName="y" begin="1s" dur="9s" repeatCount="indefinite" keyTimes="0;0.1;0.26;0.31;0.42;0.58;0.66;0.74;0.82;0.87;1" values="280;280;280;308;308;308;308;308;308;280;280" calcMode="spline" keySplines="0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1"/>
       </rect>
-      <rect x="472" y="360" width="20" height="0" rx="4" fill="url(#cl-gold)" stroke="rgba(240,185,11,0.45)">
-        <animate attributeName="height" begin="1s" dur="9s" repeatCount="indefinite" keyTimes="0;0.1;0.26;0.31;0.42;0.47;0.58;0.63;0.66;0.71;0.74;0.79;0.82;0.87;1" values="58;58;58;80;80;100;100;113;113;100;100;80;80;58;58" calcMode="spline" keySplines="0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1"/>
-        <animate attributeName="y" begin="1s" dur="9s" repeatCount="indefinite" keyTimes="0;0.1;0.26;0.31;0.42;0.47;0.58;0.63;0.66;0.71;0.74;0.79;0.82;0.87;1" values="244;244;244;200;200;160;160;134;134;160;160;200;200;244;244" calcMode="spline" keySplines="0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1"/>
+      <rect x="472" y="244" width="20" height="58" rx="4" fill="url(#cl-gold)" stroke="rgba(240,185,11,0.45)">
+        <animate attributeName="x" begin="1s" dur="9s" repeatCount="indefinite" keyTimes="0;0.1;0.26;0.42;0.47;0.58;0.66;0.74;0.79;0.82;1" values="472;472;472;472;446;446;446;446;472;472;472" calcMode="spline" keySplines="0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1"/>
+        <animate attributeName="height" begin="1s" dur="9s" repeatCount="indefinite" keyTimes="0;0.1;0.26;0.42;0.47;0.58;0.66;0.74;0.79;0.82;1" values="58;58;58;58;40;40;40;40;58;58;58" calcMode="spline" keySplines="0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1"/>
+        <animate attributeName="y" begin="1s" dur="9s" repeatCount="indefinite" keyTimes="0;0.1;0.26;0.42;0.47;0.58;0.66;0.74;0.79;0.82;1" values="244;244;244;244;280;280;280;280;244;244;244" calcMode="spline" keySplines="0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1"/>
       </rect>
-      <rect x="498" y="360" width="20" height="0" rx="4" fill="url(#cl-gold)" stroke="rgba(240,185,11,0.45)">
-        <animate attributeName="height" begin="1s" dur="9s" repeatCount="indefinite" keyTimes="0;0.1;0.26;0.31;0.42;0.47;0.58;0.63;0.66;0.71;0.74;0.79;0.82;0.87;1" values="80;80;80;100;100;113;113;118;118;113;113;100;100;80;80" calcMode="spline" keySplines="0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1"/>
-        <animate attributeName="y" begin="1s" dur="9s" repeatCount="indefinite" keyTimes="0;0.1;0.26;0.31;0.42;0.47;0.58;0.63;0.66;0.71;0.74;0.79;0.82;0.87;1" values="200;200;200;160;160;134;134;124;124;134;134;160;160;200;200" calcMode="spline" keySplines="0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1"/>
-      </rect>
-    </g>
+      <rect x="498" y="200" width="20" height="80" rx="4" fill="url(#cl-gold)" stroke="rgba(240,185,11,0.45)">
+        <animate attributeName="x" begin="1s" dur="9s" repeatCount="indefinite" keyTimes="0;0.1;0.26;0.42;0.58;0.63;0.66;0.71;0.74;0.82;1" values="498;498;498;498;498;472;472;498;498;498;498" calcMode="spline" keySplines="0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1"/>
+        <animate attributeName="height" begin="1s" dur="9s" repeatCount="indefinite" keyTimes="0;0.1;0.26;0.42;0.58;0.63;0.66;0.71;0.74;0.82;1" values="80;80;80;80;80;58;58;80;80;80;80" calcMode="spline" keySplines="0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1"/>
+        <animate attributeName="y" begin="1s" dur="9s" repeatCount="indefinite" keyTimes="0;0.1;0.26;0.42;0.58;0.63;0.66;0.71;0.74;0.82;1" values="200;200;200;200;200;244;244;200;200;200;200" calcMode="spline" keySplines="0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1;0.3 0 0.2 1"/>
+      </rect></g>
   
     <g class="fx-cl-price">
       <line y1="96" y2="368" stroke="#f0b90b" stroke-width="2" stroke-opacity="0.9">
@@ -330,7 +333,7 @@ export const frontierExplainers: FrontierExplainer[] = [
     <text x="70" y="392">37¢</text>
     <text x="700" y="392" text-anchor="end">48¢</text>
   </g>
-  <text x="385" y="420" text-anchor="middle" fill="#8a93a0" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="13">trades step the price · bids grow in to follow · copy liquidity flows with them</text>
+  <text x="385" y="420" text-anchor="middle" fill="#8a93a0" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="13">when a trade consumes one side, the copy liquidity rebalances to the other</text>
 </svg>
 `,
   },
