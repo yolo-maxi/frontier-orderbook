@@ -20,14 +20,10 @@ import {GeoTickMath} from "./curve/GeoTickMath.sol";
 /// telescope exactly against ceil-rounded deposits:
 /// floor(x) + floor(y) <= floor(x+y) — no rounding leak by construction.
 ///
-/// Uniform-only by construction: this mixin sits on top of the uniform-curve
-/// book/ops (UniformFrontierBook / UniformMakerOps), which carry no shaped
-/// ladder (slope) machinery at all. The arithmetico-geometric value sums of a
-/// sloped ladder do not telescope cleanly under this curve, so shapes never
-/// belonged here; the deployed geometric runtime therefore links no slope
-/// arithmetic, no second-order frontierSlope roll, no _positionSlope, and
-/// exposes no depositShaped / requoteShaped surface. Approximate a shape with
-/// a few uniform ladders instead.
+/// Uniform-only by construction: the arithmetico-geometric value sums of a
+/// sloped ladder do not telescope cleanly under this curve, so the geometric
+/// book rejects shaped entrypoints even on this experiment branch. Approximate
+/// a shape with a few uniform ladders instead.
 ///
 /// A mixin (not a concrete book) so the EIP-170 pair — the deployed book
 /// and its delegatecalled maker-ops companion — share one implementation of
@@ -129,6 +125,28 @@ contract GeometricFrontierBook is UniformFrontierBook, GeometricCurve {
         )
         GeometricCurve(_tickSpacing)
     {}
+
+    /// @dev Shaped ladders do not telescope under the geometric curve, so the
+    /// geometric book carries no shaped surface — approximate a shape with a
+    /// few uniform ladders instead. Reverting here keeps the inherited slope
+    /// accumulator at zero, so every sweep run stays on the `_askRun` path.
+    function depositShaped(int24, int24, uint128, int128) public pure override returns (uint256) {
+        revert("shaped unsupported");
+    }
+
+    /// @dev No shaped re-quote either — closes the only other path that could
+    /// mint a sloped position on a geometric book.
+    function requoteShaped(uint256, int24, int24, uint128, int128) external pure override {
+        revert("shaped unsupported");
+    }
+
+    function depositBidShaped(int24, int24, uint128, int128) public pure override returns (uint256) {
+        revert("shaped unsupported");
+    }
+
+    function requoteBidShaped(uint256, int24, int24, uint128, int128) external pure override {
+        revert("shaped unsupported");
+    }
 
     // solc 6480 diamond-join boilerplate; every body dispatches to
     // GeometricCurve via super.
