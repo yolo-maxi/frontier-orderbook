@@ -342,19 +342,50 @@ app.innerHTML = `
       </div>
       <div class="market-grid">
         <article data-reveal>
-          <span class="market-index">01</span>
+          <span class="market-num" aria-hidden="true">01</span>
+          <span class="market-glyph" aria-hidden="true">
+            <svg viewBox="0 0 48 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="11" y="3" width="12" height="5" rx="1" fill="#2ebd85"/>
+              <rect x="6" y="11" width="17" height="5" rx="1" fill="#2ebd85"/>
+              <rect x="13" y="19" width="10" height="5" rx="1" fill="#2ebd85"/>
+              <rect x="9" y="27" width="14" height="5" rx="1" fill="#2ebd85"/>
+              <rect x="25" y="3" width="14" height="5" rx="1" fill="#f6465d"/>
+              <rect x="25" y="11" width="9" height="5" rx="1" fill="#f6465d"/>
+              <rect x="25" y="19" width="17" height="5" rx="1" fill="#f6465d"/>
+              <rect x="25" y="27" width="11" height="5" rx="1" fill="#f6465d"/>
+              <line x1="24" y1="1" x2="24" y2="34" stroke="#e6e8ea" stroke-opacity="0.4"/>
+            </svg>
+          </span>
           <h3>Spot pairs</h3>
           <p>Any token pair gets its own book. Markets are cheap, so flow picks where it trades.</p>
         </article>
         <article data-reveal>
-          <span class="market-index">02</span>
+          <span class="market-num" aria-hidden="true">02</span>
+          <span class="market-glyph" aria-hidden="true">
+            <svg viewBox="0 0 48 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <line x1="10" y1="4" x2="10" y2="32" stroke="#2ebd85" stroke-width="1.5"/>
+              <rect x="6" y="11" width="8" height="13" rx="1" fill="#2ebd85"/>
+              <line x1="24" y1="6" x2="24" y2="33" stroke="#f6465d" stroke-width="1.5"/>
+              <rect x="20" y="14" width="8" height="12" rx="1" fill="#f6465d"/>
+              <line x1="38" y1="3" x2="38" y2="28" stroke="#2ebd85" stroke-width="1.5"/>
+              <rect x="34" y="9" width="8" height="12" rx="1" fill="#2ebd85"/>
+            </svg>
+          </span>
           <h3>Stocks &amp; tokenized assets</h3>
           <p>Compliant tokens keep issuer rules and account freezes, while maker positions stay protected for the rightful owner.</p>
         </article>
         <article data-reveal>
-          <span class="market-index">03</span>
-          <h3>Prediction markets</h3>
-          <p>Linked YES/NO books show probability as price and conviction as depth. Live now at clob.repo.box.</p>
+          <span class="market-num" aria-hidden="true">03</span>
+          <span class="market-glyph" aria-hidden="true">
+            <svg viewBox="0 0 48 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="4" y="14" width="25" height="8" rx="2" fill="#2ebd85"/>
+              <rect x="29" y="14" width="15" height="8" rx="2" fill="#f6465d"/>
+              <line x1="29" y1="10" x2="29" y2="26" stroke="#f0b90b" stroke-width="2"/>
+              <rect x="4" y="14" width="40" height="8" rx="2" stroke="#e6e8ea" stroke-opacity="0.18"/>
+            </svg>
+          </span>
+          <h3>Prediction markets <span class="market-pill">Live</span></h3>
+          <p>Linked YES/NO books show probability as price and conviction as depth. Live now at <a href="https://clob.repo.box">clob.repo.box</a>.</p>
         </article>
       </div>
     </section>
