@@ -286,7 +286,7 @@ app.innerHTML = `
       </div>
 
       <div class="hero-stats" data-reveal>
-        ${renderStat('214,805', 'gas to fill any market order', '214805')}
+        ${renderStat('214,805', 'gas to fill any market order', '214805', undefined, '≈ a cent on Base · a few $ on Ethereum')}
         ${renderStat('Same fee', 'across 5 or 5,000 prices filled')}
         ${renderStat('1/10¢', 'the smallest price step')}
       </div>
@@ -424,12 +424,13 @@ function renderBookRows(side: 'ask' | 'bid') {
     .join('')
 }
 
-function renderStat(value: string, label: string, count?: string, suffix?: string) {
+function renderStat(value: string, label: string, count?: string, suffix?: string, note?: string) {
   const data = count ? `data-count="${count}"${suffix ? ` data-suffix="${suffix}"` : ''}` : ''
   return `
     <div class="stat">
       <strong class="mono" ${data}>${count ? '0' : value}</strong>
       <span>${label}</span>
+      ${note ? `<span class="stat-note">${note}</span>` : ''}
     </div>
   `
 }
