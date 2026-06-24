@@ -197,7 +197,7 @@ export const frontierExplainers: FrontierExplainer[] = [
     svg: `
 <svg class="fx-visual fx-visual--copy" viewBox="0 0 760 440" role="img" aria-labelledby="fx-copy-title fx-copy-desc">
   <title id="fx-copy-title">Copy liquidity on the depth book</title>
-  <desc id="fx-copy-desc">Green resting bids and red resting asks. A fixed amount of gold copy liquidity always sits on the innermost orders at the price, and slides along the book with the price as it moves, never leaving. Loops continuously.</desc>
+  <desc id="fx-copy-desc">Resting bids (green) and asks (red). The price steps level by level as discrete trades fill orders; a fixed pool of gold copy liquidity flows algorithmically to follow, always on the innermost orders at the price. Loops continuously.</desc>
   <defs>
     <linearGradient id="cl-bid" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#3ddc97" stop-opacity="1"/>
@@ -212,10 +212,10 @@ export const frontierExplainers: FrontierExplainer[] = [
       <path d="M0 0V8" stroke="#f0b90b" stroke-width="3" stroke-opacity=".9"/>
     </pattern>
     <clipPath id="cl-clip-green">
-      <rect x="0" y="0" height="440" width="430"><animate attributeName="width" begin="1s" dur="9s" repeatCount="indefinite" keyTimes="0;0.1;0.34;0.55;0.78;1" values="430;430;508;508;430;430" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1"/></rect>
+      <rect x="0" y="0" height="440" width="430"><animate attributeName="width" begin="1s" dur="9s" repeatCount="indefinite" keyTimes="0;0.10;0.26;0.42;0.58;0.66;0.74;0.82;1" values="430;430;456;482;508;482;456;430;430" calcMode="discrete"/></rect>
     </clipPath>
     <clipPath id="cl-clip-red">
-      <rect x="430" y="0" height="440" width="760"><animate attributeName="x" begin="1s" dur="9s" repeatCount="indefinite" keyTimes="0;0.1;0.34;0.55;0.78;1" values="430;430;508;508;430;430" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1"/></rect>
+      <rect x="430" y="0" height="440" width="760"><animate attributeName="x" begin="1s" dur="9s" repeatCount="indefinite" keyTimes="0;0.10;0.26;0.42;0.58;0.66;0.74;0.82;1" values="430;430;456;482;508;482;456;430;430" calcMode="discrete"/></rect>
     </clipPath>
   </defs>
   <rect class="fx-screen" x="1" y="1" width="758" height="438" rx="8"/>
@@ -281,54 +281,55 @@ export const frontierExplainers: FrontierExplainer[] = [
   </g>
   
     <g class="fx-cl-copy">
-      <animateTransform attributeName="transform" type="translate" begin="1s" dur="9s" repeatCount="indefinite" keyTimes="0;0.1;0.34;0.55;0.78;1" values="0 0;0 0;78 0;78 0;0 0;0 0" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1"/>
+      <animateTransform attributeName="transform" type="translate" begin="1s" dur="9s" repeatCount="indefinite" keyTimes="0;0.13;0.29;0.45;0.61;0.69;0.77;0.85;1" values="0 0;0 0;26 0;52 0;78 0;52 0;26 0;0 0;0 0" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1"/>
       
       <rect x="407" y="68" width="20" height="0" rx="4" fill="url(#cl-gold)" stroke="rgba(240,185,11,0.45)">
         <animate attributeName="height" begin="0s" dur="1s" values="0;92" fill="freeze" calcMode="spline" keySplines="0.4 0 0.2 1"/>
         <animate attributeName="y" begin="0s" dur="1s" values="160;68" fill="freeze" calcMode="spline" keySplines="0.4 0 0.2 1"/>
-        <animate attributeName="y" begin="1s" dur="9s" repeatCount="indefinite" keyTimes="0;0.1;0.34;0.55;0.78;1" values="68;68;103;103;68;68" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1"/>
+        <animate attributeName="y" begin="1s" dur="9s" repeatCount="indefinite" keyTimes="0;0.13;0.29;0.45;0.61;0.69;0.77;0.85;1" values="68;68;68;83;103;83;68;68;68" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1"/>
       </rect>
       <rect x="381" y="46" width="20" height="0" rx="4" fill="url(#cl-gold)" stroke="rgba(240,185,11,0.45)">
         <animate attributeName="height" begin="0s" dur="1s" values="0;92" fill="freeze" calcMode="spline" keySplines="0.4 0 0.2 1"/>
         <animate attributeName="y" begin="0s" dur="1s" values="138;46" fill="freeze" calcMode="spline" keySplines="0.4 0 0.2 1"/>
-        <animate attributeName="y" begin="1s" dur="9s" repeatCount="indefinite" keyTimes="0;0.1;0.34;0.55;0.78;1" values="46;46;83;83;46;46" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1"/>
+        <animate attributeName="y" begin="1s" dur="9s" repeatCount="indefinite" keyTimes="0;0.13;0.29;0.45;0.61;0.69;0.77;0.85;1" values="46;46;68;68;83;68;68;46;46" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1"/>
       </rect>
       <rect x="355" y="66" width="20" height="0" rx="4" fill="url(#cl-gold)" stroke="rgba(240,185,11,0.45)">
         <animate attributeName="height" begin="0s" dur="1s" values="0;64" fill="freeze" calcMode="spline" keySplines="0.4 0 0.2 1"/>
         <animate attributeName="y" begin="0s" dur="1s" values="130;66" fill="freeze" calcMode="spline" keySplines="0.4 0 0.2 1"/>
-        <animate attributeName="y" begin="1s" dur="9s" repeatCount="indefinite" keyTimes="0;0.1;0.34;0.55;0.78;1" values="66;66;96;96;66;66" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1"/>
+        <animate attributeName="y" begin="1s" dur="9s" repeatCount="indefinite" keyTimes="0;0.13;0.29;0.45;0.61;0.69;0.77;0.85;1" values="66;66;74;96;96;96;74;66;66" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1"/>
       </rect>
       <rect x="433" y="68" width="20" height="0" rx="4" fill="url(#cl-gold)" stroke="rgba(240,185,11,0.45)">
         <animate attributeName="height" begin="0s" dur="1s" values="0;92" fill="freeze" calcMode="spline" keySplines="0.4 0 0.2 1"/>
         <animate attributeName="y" begin="0s" dur="1s" values="160;68" fill="freeze" calcMode="spline" keySplines="0.4 0 0.2 1"/>
-        <animate attributeName="y" begin="1s" dur="9s" repeatCount="indefinite" keyTimes="0;0.1;0.34;0.55;0.78;1" values="68;68;123;123;68;68" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1"/>
+        <animate attributeName="y" begin="1s" dur="9s" repeatCount="indefinite" keyTimes="0;0.13;0.29;0.45;0.61;0.69;0.77;0.85;1" values="68;68;83;103;123;103;83;68;68" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1"/>
       </rect>
       <rect x="459" y="83" width="20" height="0" rx="4" fill="url(#cl-gold)" stroke="rgba(240,185,11,0.45)">
         <animate attributeName="height" begin="0s" dur="1s" values="0;92" fill="freeze" calcMode="spline" keySplines="0.4 0 0.2 1"/>
         <animate attributeName="y" begin="0s" dur="1s" values="175;83" fill="freeze" calcMode="spline" keySplines="0.4 0 0.2 1"/>
-        <animate attributeName="y" begin="1s" dur="9s" repeatCount="indefinite" keyTimes="0;0.1;0.34;0.55;0.78;1" values="83;83;143;143;83;83" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1"/>
+        <animate attributeName="y" begin="1s" dur="9s" repeatCount="indefinite" keyTimes="0;0.13;0.29;0.45;0.61;0.69;0.77;0.85;1" values="83;83;103;123;143;123;103;83;83" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1"/>
       </rect>
       <rect x="485" y="131" width="20" height="0" rx="4" fill="url(#cl-gold)" stroke="rgba(240,185,11,0.45)">
         <animate attributeName="height" begin="0s" dur="1s" values="0;64" fill="freeze" calcMode="spline" keySplines="0.4 0 0.2 1"/>
         <animate attributeName="y" begin="0s" dur="1s" values="195;131" fill="freeze" calcMode="spline" keySplines="0.4 0 0.2 1"/>
-        <animate attributeName="y" begin="1s" dur="9s" repeatCount="indefinite" keyTimes="0;0.1;0.34;0.55;0.78;1" values="131;131;189;189;131;131" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1"/>
+        <animate attributeName="y" begin="1s" dur="9s" repeatCount="indefinite" keyTimes="0;0.13;0.29;0.45;0.61;0.69;0.77;0.85;1" values="131;131;151;171;189;171;151;131;131" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1"/>
       </rect>
     </g>
   
     <g class="fx-cl-price">
       <line y1="100" y2="360" stroke="#f0b90b" stroke-width="2" stroke-opacity="0">
-        <animate attributeName="x1" begin="1s" dur="9s" repeatCount="indefinite" keyTimes="0;0.1;0.34;0.55;0.78;1" values="430;430;508;508;430;430" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1"/>
-        <animate attributeName="x2" begin="1s" dur="9s" repeatCount="indefinite" keyTimes="0;0.1;0.34;0.55;0.78;1" values="430;430;508;508;430;430" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1"/>
+        <animate attributeName="x1" begin="1s" dur="9s" repeatCount="indefinite" keyTimes="0;0.10;0.26;0.42;0.58;0.66;0.74;0.82;1" values="430;430;456;482;508;482;456;430;430" calcMode="discrete"/>
+        <animate attributeName="x2" begin="1s" dur="9s" repeatCount="indefinite" keyTimes="0;0.10;0.26;0.42;0.58;0.66;0.74;0.82;1" values="430;430;456;482;508;482;456;430;430" calcMode="discrete"/>
         <animate attributeName="stroke-opacity" begin="1s" dur="9s" repeatCount="indefinite" keyTimes="0;0.06;0.1;0.86;0.92;1" values="0;0;0.85;0.85;0;0"/>
       </line>
       <g font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="15" font-weight="700" text-anchor="middle">
-        <animateTransform attributeName="transform" type="translate" begin="1s" dur="9s" repeatCount="indefinite" keyTimes="0;0.1;0.34;0.55;0.78;1" values="0 0;0 0;78 0;78 0;0 0;0 0" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1"/>
+        <animateTransform attributeName="transform" type="translate" begin="1s" dur="9s" repeatCount="indefinite" keyTimes="0;0.10;0.26;0.42;0.58;0.66;0.74;0.82;1" values="0 0;0 0;26 0;52 0;78 0;52 0;26 0;0 0;0 0" calcMode="discrete"/>
         <rect x="408" y="78" width="44" height="22" rx="5" fill="#0b0e11" stroke="rgba(240,185,11,0.5)">
           <animate attributeName="opacity" begin="1s" dur="9s" repeatCount="indefinite" keyTimes="0;0.06;0.1;0.86;0.92;1" values="0;0;1;1;0;0"/>
         </rect>
-        <text x="430" y="94" fill="#f0b90b"><animate attributeName="opacity" begin="1s" dur="9s" repeatCount="indefinite" keyTimes="0;0.14;0.16;0.73;0.75;1" values="1;1;0;0;1;1"/>43¢</text>
-        <text x="430" y="94" fill="#f0b90b"><animate attributeName="opacity" begin="1s" dur="9s" repeatCount="indefinite" keyTimes="0;0.17;0.19;0.28;0.30;0.59;0.61;0.70;0.72;1" values="0;0;1;1;0;0;1;1;0;0"/>44¢</text>
-        <text x="430" y="94" fill="#f0b90b"><animate attributeName="opacity" begin="1s" dur="9s" repeatCount="indefinite" keyTimes="0;0.30;0.32;0.59;0.61;1" values="0;0;1;1;0;0"/>45¢</text>
+        <text x="430" y="94" fill="#f0b90b"><animate attributeName="opacity" begin="1s" dur="9s" repeatCount="indefinite" keyTimes="0;0.10;0.26;0.82;1" values="1;1;0;1;1" calcMode="discrete"/>43¢</text>
+        <text x="430" y="94" fill="#f0b90b"><animate attributeName="opacity" begin="1s" dur="9s" repeatCount="indefinite" keyTimes="0;0.10;0.26;0.42;0.66;0.74;0.82;1" values="0;0;1;0;1;0;0;0" calcMode="discrete"/>44¢</text>
+        <text x="430" y="94" fill="#f0b90b"><animate attributeName="opacity" begin="1s" dur="9s" repeatCount="indefinite" keyTimes="0;0.26;0.42;0.58;0.66;0.74;1" values="0;0;1;0;1;0;0" calcMode="discrete"/>45¢</text>
+        <text x="430" y="94" fill="#f0b90b"><animate attributeName="opacity" begin="1s" dur="9s" repeatCount="indefinite" keyTimes="0;0.42;0.58;0.66;1" values="0;0;1;0;0" calcMode="discrete"/>46¢</text>
       </g>
     </g>
 
@@ -337,7 +338,7 @@ export const frontierExplainers: FrontierExplainer[] = [
     <text x="70" y="386">37¢</text>
     <text x="700" y="386" text-anchor="end">48¢</text>
   </g>
-  <text x="385" y="416" text-anchor="middle" fill="#8a93a0" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="13">a fixed pool of gold copy liquidity always sits on the orders at the price</text>
+  <text x="385" y="416" text-anchor="middle" fill="#8a93a0" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="13">orders step trade by trade — copy liquidity flows to follow, always at the price</text>
 </svg>
 `,
   },
