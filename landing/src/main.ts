@@ -384,8 +384,8 @@ app.innerHTML = `
               <rect x="4" y="14" width="40" height="8" rx="2" stroke="#e6e8ea" stroke-opacity="0.18"/>
             </svg>
           </span>
-          <h3>Prediction markets <span class="market-pill">Live</span></h3>
-          <p>Linked YES/NO books show probability as price and conviction as depth. Live now at <a href="https://clob.repo.box">clob.repo.box</a>.</p>
+          <h3>Prediction markets</h3>
+          <p>Linked YES/NO books show probability as price and conviction as depth.</p>
         </article>
       </div>
     </section>
