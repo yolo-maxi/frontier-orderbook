@@ -32,54 +32,135 @@ function escapeHtml(value: string) {
     .replace(/>/g, '&gt;')
 }
 
-function renderCodeCard(label: string, note: string, lines: string[]) {
-  const body = lines
-    .map((line) => {
-      const isComment = line.trimStart().startsWith('//')
-      const safe = escapeHtml(line) || '&nbsp;'
-      return `<span class="code-line${isComment ? ' code-comment' : ''}">${safe}</span>`
+// Tabbed code window for the Build section. Every snippet is grounded in the real
+// Frontier contracts (PermissionRegistry, IFrontierHooks, the maker-op selectors).
+type CodeTab = { id: string; label: string; group: 'permissions' | 'hooks'; lines: string[] }
+const codeTabs: CodeTab[] = [
+  {
+    id: 'perm-grant',
+    label: 'Grant',
+    group: 'permissions',
+    lines: [
+      '// Let a market-making bot move your quotes for 7 days — nothing else.',
+      '// It can requote, but it can never withdraw your funds.',
+      'bytes4[] memory allowed = new bytes4[](2);',
+      'allowed[0] = book.requote.selector;     // move your asks',
+      'allowed[1] = book.requoteBid.selector;  // move your bids',
+      '',
+      'permissions.grantSelectorBundle(',
+      '    botOperator,                       // who you trust',
+      '    address(book),                     // on which book',
+      '    allowed,                           // exactly these calls',
+      '    uint48(block.timestamp + 7 days)   // auto-expires',
+      ');',
+    ],
+  },
+  {
+    id: 'perm-revoke',
+    label: 'Revoke',
+    group: 'permissions',
+    lines: [
+      '// Cut a bot off instantly — every selector, in one call.',
+      'permissions.revokeAll(botOperator, address(book));',
+      '',
+      '// …or narrow it down to a single power:',
+      'permissions.revoke(',
+      '    botOperator,',
+      '    address(book),',
+      '    book.requoteBid.selector   // can no longer touch your bids',
+      ');',
+    ],
+  },
+  {
+    id: 'hook-oracle',
+    label: 'Volume oracle',
+    group: 'hooks',
+    lines: [
+      '// A hook attaches your own logic to the book. This one keeps a',
+      '// running volume oracle, updated on every fill — no keeper needed.',
+      'contract VolumeOracle is IFrontierHooks {',
+      '    uint256 public totalVolume;',
+      '',
+      '    function afterSweep(address taker, int24 fromTick, int24 reached,',
+      '        uint256 paid, uint256 received) external returns (bytes4) {',
+      '        totalVolume += received > paid ? received : paid;',
+      '        return IFrontierHooks.afterSweep.selector;',
+      '    }',
+      '}',
+    ],
+  },
+  {
+    id: 'hook-allow',
+    label: 'Maker allowlist',
+    group: 'hooks',
+    lines: [
+      '// Gate who may post liquidity — revert in beforeDeposit to block a',
+      '// maker. Same shape gives KYC’d venues, whitelists, compliance.',
+      'contract MakerAllowlist is IFrontierHooks {',
+      '    mapping(address => bool) public allowed;',
+      '',
+      '    function beforeDeposit(address maker, int24, int24, uint128, int128, bool)',
+      '        external view returns (bytes4) {',
+      '        require(allowed[maker], "maker not allowed");',
+      '        return IFrontierHooks.beforeDeposit.selector;',
+      '    }',
+      '}',
+    ],
+  },
+  {
+    id: 'hook-breaker',
+    label: 'Circuit breaker',
+    group: 'hooks',
+    lines: [
+      '// Stop a violent move before it lands: revert in beforeSweep if one',
+      '// order would push the price past your guardrail.',
+      'contract CircuitBreaker is IFrontierHooks {',
+      '    int24 public maxMove;',
+      '',
+      '    function beforeSweep(address taker, int24 fromTick, int24 target)',
+      '        external view returns (bytes4) {',
+      '        int24 move = target > fromTick ? target - fromTick : fromTick - target;',
+      '        require(move <= maxMove, "circuit breaker tripped");',
+      '        return IFrontierHooks.beforeSweep.selector;',
+      '    }',
+      '}',
+    ],
+  },
+]
+
+function renderCodeWindow(tabs: CodeTab[]) {
+  let lastGroup = ''
+  const tabBar = tabs
+    .map((t, i) => {
+      const sep = lastGroup && lastGroup !== t.group ? '<span class="cw-sep" aria-hidden="true"></span>' : ''
+      lastGroup = t.group
+      const groupLabel = `<span class="cw-tab-group">${t.group === 'permissions' ? 'PERMISSIONS' : 'HOOKS'}</span>`
+      const showGroup = i === 0 || tabs[i - 1].group !== t.group
+      return `${sep}<button class="cw-tab${i === 0 ? ' is-active' : ''}" type="button" role="tab" data-cw-tab="${t.id}">${showGroup ? groupLabel : ''}${t.label}</button>`
+    })
+    .join('')
+  const panes = tabs
+    .map((t, i) => {
+      const body = t.lines
+        .map((line) => {
+          const isComment = line.trimStart().startsWith('//')
+          const safe = escapeHtml(line) || '&nbsp;'
+          return `<span class="code-line${isComment ? ' code-comment' : ''}">${safe}</span>`
+        })
+        .join('')
+      return `<pre class="cw-pane${i === 0 ? ' is-active' : ''}" data-cw-pane="${t.id}"><code>${body}</code></pre>`
     })
     .join('')
   return `
-    <figure class="code-card">
-      <figcaption><span class="code-label">${label}</span><span class="code-note">${note}</span></figcaption>
-      <pre><code>${body}</code></pre>
-    </figure>
+    <div class="code-window" data-reveal>
+      <div class="cw-bar">
+        <span class="cw-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <div class="cw-tabs" role="tablist" aria-label="Permissions and hooks examples">${tabBar}</div>
+      </div>
+      <div class="cw-body">${panes}</div>
+    </div>
   `
 }
-
-// Real Frontier API — PermissionRegistry.grantSelectorBundle + book maker-op selectors.
-const permissionsSnippet = [
-  '// Let a bot requote your orders for 7 days — and nothing else.',
-  '// It can never withdraw your funds; cancel and claim still pay you.',
-  'bytes4[] memory allowed = new bytes4[](2);',
-  'allowed[0] = book.requote.selector;     // move your asks',
-  'allowed[1] = book.requoteBid.selector;  // move your bids',
-  '',
-  'permissions.grantSelectorBundle(',
-  '    botOperator,                       // who you trust',
-  '    address(book),                     // on which book',
-  '    allowed,                           // exactly these calls',
-  '    uint48(block.timestamp + 7 days)   // expires on its own',
-  ');',
-]
-
-// Real Frontier API — IFrontierHooks callbacks return their own selector.
-const hooksSnippet = [
-  '// A hook attaches your logic to the book itself. Here: a running',
-  '// volume oracle that updates on every fill. Revert to block an action,',
-  '// so the same pattern gives gated markets, circuit breakers, rewards…',
-  'contract VolumeOracle is IFrontierHooks {',
-  '    uint256 public totalVolume;',
-  '',
-  '    // Runs after every market order that fills the book.',
-  '    function afterSweep(address taker, int24 fromTick, int24 reached,',
-  '        uint256 paid, uint256 received) external returns (bytes4) {',
-  '        totalVolume += received > paid ? received : paid;',
-  '        return IFrontierHooks.afterSweep.selector; // ack the callback',
-  '    }',
-  '}',
-]
 
 app.innerHTML = `
   <a class="skip-link" href="#main">Skip to content</a>
@@ -206,46 +287,19 @@ app.innerHTML = `
 
     <section id="build" class="section custody" aria-labelledby="build-title">
       <div class="section-kicker" data-reveal>Programmable, without giving up custody</div>
-      <div class="custody-layout">
-        <div data-reveal>
-          <h2 id="build-title">Bots get your quotes. Builders get hooks. Nobody gets your coins.</h2>
-          <p>
-            Frontier runs on a granular permission system. Hand a market-making bot exactly the powers you
-            choose — requote, rebalance, recycle — and nothing else. It can manage your orders but never
-            withdraw your funds; fills and refunds always pay you.
-          </p>
-          <p>
-            Hooks let you attach your own logic to the book itself — custom markets, fee rules, strategies,
-            entire products running on top of real onchain liquidity. A granular permission system plus hooks
-            means you can build almost anything on Frontier, and it stays safe by default.
-          </p>
-        </div>
-        <div class="grant-flow" data-reveal aria-label="Permissions and hooks flow">
-          <div class="flow-node flow-owner">
-            <span>Owner</span>
-            <strong>Your funds</strong>
-          </div>
-          <div class="flow-arrow">scoped permission</div>
-          <div class="flow-node flow-bot">
-            <span>Operator</span>
-            <strong>Quotes only</strong>
-          </div>
-          <div class="flow-arrow flow-arrow--return">fills + refunds</div>
-          <div class="flow-node flow-payout">
-            <span>Settlement</span>
-            <strong>Pays owner</strong>
-          </div>
-          <div class="flow-arrow flow-arrow--hooks">+ hooks</div>
-          <div class="flow-node flow-hooks">
-            <span>Builders</span>
-            <strong>Build on the book</strong>
-          </div>
-        </div>
+      <div class="build-head" data-reveal>
+        <h2 id="build-title">Bots get your quotes. Builders get hooks. Nobody gets your coins.</h2>
+        <p>
+          Frontier runs on a granular permission system. Hand a market-making bot exactly the powers you
+          choose — requote, rebalance, recycle — and nothing else. It can manage your orders but never
+          withdraw your funds; fills and refunds always pay you.
+        </p>
+        <p>
+          Hooks let you attach your own logic to the book itself — custom markets, fee rules, strategies,
+          entire products running on top of real onchain liquidity. Click through the tabs below.
+        </p>
       </div>
-      <div class="build-snippets" data-reveal>
-        ${renderCodeCard('Permissions', 'grant exactly what you choose, with an expiry', permissionsSnippet)}
-        ${renderCodeCard('Hooks', 'attach your own logic to the book', hooksSnippet)}
-      </div>
+      ${renderCodeWindow(codeTabs)}
     </section>
 
     <section class="closing" aria-labelledby="closing-title">
@@ -422,6 +476,20 @@ function initReplayButtons() {
   })
 }
 
+function initCodeTabs() {
+  document.querySelectorAll<HTMLButtonElement>('[data-cw-tab]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const id = button.getAttribute('data-cw-tab')
+      const win = button.closest<HTMLElement>('.code-window')
+      if (!win || !id) return
+      win.querySelectorAll<HTMLElement>('[data-cw-tab]').forEach((b) => b.classList.toggle('is-active', b === button))
+      win.querySelectorAll<HTMLElement>('[data-cw-pane]').forEach((p) =>
+        p.classList.toggle('is-active', p.getAttribute('data-cw-pane') === id),
+      )
+    })
+  })
+}
+
 function initHeaderState() {
   const header = document.querySelector<HTMLElement>('.site-header')
   if (!header) return
@@ -565,5 +633,6 @@ function initCanvas() {
 initReveal()
 initCounters()
 initReplayButtons()
+initCodeTabs()
 initHeaderState()
 initCanvas()
