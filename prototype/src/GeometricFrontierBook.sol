@@ -130,6 +130,28 @@ contract GeometricFrontierBook is UniformFrontierBook, GeometricCurve {
         GeometricCurve(_tickSpacing)
     {}
 
+    /// @dev Shaped ladders do not telescope under the geometric curve, so the
+    /// geometric book carries no shaped surface — approximate a shape with a
+    /// few uniform ladders instead. Reverting here keeps the inherited slope
+    /// accumulator at zero, so every sweep run stays on the `_askRun` path.
+    function depositShaped(int24, int24, uint128, int128) public pure override returns (uint256) {
+        revert("shaped unsupported");
+    }
+
+    /// @dev No shaped re-quote either — closes the only other path that could
+    /// mint a sloped position on a geometric book.
+    function requoteShaped(uint256, int24, int24, uint128, int128) external pure override {
+        revert("shaped unsupported");
+    }
+
+    function depositBidShaped(int24, int24, uint128, int128) public pure override returns (uint256) {
+        revert("shaped unsupported");
+    }
+
+    function requoteBidShaped(uint256, int24, int24, uint128, int128) external pure override {
+        revert("shaped unsupported");
+    }
+
     // solc 6480 diamond-join boilerplate; every body dispatches to
     // GeometricCurve via super.
     function _rate(int24 t) internal pure override(FrontierBookBase, GeometricCurve) returns (uint256) {

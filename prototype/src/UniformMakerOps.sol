@@ -43,31 +43,46 @@ contract UniformMakerOps is FrontierBookBase {
     }
 
     /// @notice O(1) re-price (and optionally re-size) of a completely UNFILLED
-    /// uniform order; tokens settle difference-only, clock refreshes.
+    /// order; tokens settle difference-only, clock refreshes. Flat
+    /// specialization of `requoteShaped`.
     function requote(uint256 positionId, int24 newLower, int24 newUpper, uint128 newLiquidity) external {
+        requoteShaped(positionId, newLower, newUpper, newLiquidity, 0);
+    }
+
+    /// @notice O(1) re-price (and optionally re-shape/re-size) of a completely
+    /// UNFILLED ask order; tokens settle difference-only, clock refreshes.
+    /// Linear curve only (the geometric book reverts its shaped forwarders).
+    function requoteShaped(uint256 positionId, int24 newLower, int24 newUpper, uint128 newLiquidity, int128 newSlope)
+        public
+    {
         Position storage p = _positions[positionId];
         require(p.live, "not live");
         require(!p.isBid, "use bid methods");
         _authOwner(p.owner);
-        require(newLiquidity > 0, "zero liquidity");
         // completely unfilled <=> first interval not filled since deposit
         // (prefix-contiguity: nothing above it can have filled either)
         require(_highSince(p.depositClock) < p.lower + tickSpacing, "partially filled");
         _checkRange(newLower, newUpper);
+        _checkShape(newLower, newUpper, newLiquidity, newSlope);
+        int128 oldSlope = _positionSlope[positionId];
 
         // remove old endpoint entries (order unfilled: frontier == lower),
-        // place new ones
-        _removeFlatOrderAt(p.lower, p.upper, p.liquidity);
-        _addFlatOrder(newLower, newUpper, newLiquidity);
+        // place new ones. Flat orders (slope == 0) ride the cheaper ledger.
+        if (oldSlope == 0) _removeFlatOrderAt(p.lower, p.upper, p.liquidity);
+        else _removeOrderAt(p.lower, p.lower, p.upper, p.liquidity, oldSlope);
+        if (newSlope == 0) _addFlatOrder(newLower, newUpper, newLiquidity);
+        else _addOrder(newLower, newUpper, newLiquidity, newSlope);
 
-        uint256 oldAmount0 = uint256(p.liquidity) * uint256(_levels(p.lower, p.upper));
-        uint256 newAmount0 = uint256(newLiquidity) * uint256(_levels(newLower, newUpper));
+        uint256 oldAmount0 = _principalSpan(p.liquidity, oldSlope, 0, _levels(p.lower, p.upper));
+        uint256 newAmount0 = _principalSpan(newLiquidity, newSlope, 0, _levels(newLower, newUpper));
 
         p.lower = newLower;
         p.upper = newUpper;
         p.liquidity = newLiquidity;
         p.depositClock = fillClock;
         p.claimedUpper = newLower;
+        if (newSlope == 0) delete _positionSlope[positionId];
+        else _positionSlope[positionId] = newSlope;
 
         if (newAmount0 > oldAmount0) {
             _pull0(msg.sender, newAmount0 - oldAmount0);
@@ -80,6 +95,7 @@ contract UniformMakerOps is FrontierBookBase {
     /// @notice O(1) re-price of a completely unfilled bid; token1 settles
     /// difference-only.
     function requoteBid(uint256 positionId, int24 newLower, int24 newUpper, uint128 newLiquidity) external {
+        require(_positionSlope[positionId] == 0, "shaped: use requoteBidShaped");
         Position storage p = _positions[positionId];
         require(p.live, "not live");
         require(p.isBid, "not a bid");
@@ -112,6 +128,56 @@ contract UniformMakerOps is FrontierBookBase {
         emit Requote(positionId, newLower, newUpper, newLiquidity);
     }
 
+    /// @notice O(1) re-price (and optionally re-shape/re-size) of a completely
+    /// unfilled bid; token1 settles difference-only. Linear curve only.
+    function requoteBidShaped(uint256 positionId, int24 newLower, int24 newUpper, uint128 newLiquidity, int128 newSlope)
+        public
+    {
+        Position storage p = _positions[positionId];
+        require(p.live, "not live");
+        require(p.isBid, "not a bid");
+        _authOwner(p.owner);
+        // completely unfilled <=> topmost level not filled since deposit
+        require(_lowSince(p.depositClock) > p.upper - tickSpacing, "partially filled");
+        require(newLower < newUpper, "empty range");
+        require(newLower % tickSpacing == 0 && newUpper % tickSpacing == 0, "unaligned");
+        require(newUpper <= _currentTick, "range not below price");
+        _checkShape(newLower, newUpper, newLiquidity, newSlope);
+        int128 oldSlope = _positionSlope[positionId];
+
+        // remove old (fully unfilled => frontier == p.upper), place new
+        if (oldSlope == 0) {
+            _writeBidDelta(p.upper - tickSpacing, bidDelta[p.upper - tickSpacing] - int256(uint256(p.liquidity)));
+            _writeBidDelta(p.lower - tickSpacing, bidDelta[p.lower - tickSpacing] + int256(uint256(p.liquidity)));
+        } else {
+            _removeBidShaped(p.upper, p.lower, p.upper, p.liquidity, oldSlope);
+        }
+        if (newSlope == 0) _addBid(newLower, newUpper, newLiquidity);
+        else _addBidShaped(newLower, newUpper, newLiquidity, newSlope);
+
+        uint256 oldAmount1 = oldSlope == 0
+            ? _uniformSpanValue(p.lower, p.upper, p.liquidity, true)
+            : _shapedSpanValue(p.lower, p.lower, p.upper, p.liquidity, oldSlope, true);
+        uint256 newAmount1 = newSlope == 0
+            ? _uniformSpanValue(newLower, newUpper, newLiquidity, true)
+            : _shapedSpanValue(newLower, newLower, newUpper, newLiquidity, newSlope, true);
+
+        p.lower = newLower;
+        p.upper = newUpper;
+        p.liquidity = newLiquidity;
+        p.depositClock = fillClock;
+        p.claimedUpper = newUpper;
+        if (newSlope == 0) delete _positionSlope[positionId];
+        else _positionSlope[positionId] = newSlope;
+
+        if (newAmount1 > oldAmount1) {
+            _pull1(msg.sender, newAmount1 - oldAmount1);
+        } else if (oldAmount1 > newAmount1) {
+            require(token1.transfer(msg.sender, oldAmount1 - newAmount1), "transfer out failed");
+        }
+        emit Requote(positionId, newLower, newUpper, newLiquidity);
+    }
+
     /// @notice O(1) cancel against a maximal-frontier witness: pays unclaimed
     /// filled proceeds, returns the unfilled suffix principal, removes the
     /// order's endpoint deltas, retires the position.
@@ -133,17 +199,26 @@ contract UniformMakerOps is FrontierBookBase {
             require(hw < frontier + tickSpacing, "frontier not maximal");
         }
 
+        int128 slope = _positionSlope[positionId];
         if (frontier > p.claimedUpper) {
-            (proceeds1,) = _chargeMakerFee(token1, positionId, _askSpan(p, p.claimedUpper, frontier));
+            uint256 gross =
+                slope == 0 ? _askSpan(p, p.claimedUpper, frontier) : _spanAmt1(p, slope, p.claimedUpper, frontier);
+            (proceeds1,) = _chargeMakerFee(token1, positionId, gross);
             p.claimedUpper = frontier;
         }
         if (frontier < p.upper) {
-            _removeFlatOrderAt(frontier, p.upper, p.liquidity);
-            principal0 = uint256(p.liquidity) * uint256(_levels(p.lower, p.upper) - _levelOf(p, frontier));
+            if (slope == 0) {
+                _removeFlatOrderAt(frontier, p.upper, p.liquidity);
+                principal0 = uint256(p.liquidity) * uint256(_levels(p.lower, p.upper) - _levelOf(p, frontier));
+            } else {
+                _removeOrderAt(frontier, p.lower, p.upper, p.liquidity, slope);
+                principal0 = _principalSpan(p.liquidity, slope, _levelOf(p, frontier), _levels(p.lower, p.upper));
+            }
         }
         // if frontier == upper the order fully consumed: its +L already rolled
         // into upper and self-cancelled against its -L; nothing to remove.
         p.live = false;
+        if (slope != 0) delete _positionSlope[positionId];
 
         if (proceeds1 > 0) require(token1.transfer(p.owner, proceeds1), "transfer out failed");
         if (principal0 > 0) require(token0.transfer(p.owner, principal0), "transfer out failed");
@@ -181,20 +256,31 @@ contract UniformMakerOps is FrontierBookBase {
             require(lw > frontier - tickSpacing, "frontier not maximal");
         }
 
+        int128 slope = _positionSlope[positionId];
         if (frontier < p.claimedUpper) {
-            (proceeds0,) = _chargeMakerFee(
-                token0,
-                positionId,
-                uint256(p.liquidity) * (uint256(uint24(p.claimedUpper - frontier)) / uint256(uint24(tickSpacing)))
-            );
+            uint256 gross0 = slope == 0
+                ? uint256(p.liquidity) * (uint256(uint24(p.claimedUpper - frontier)) / uint256(uint24(tickSpacing)))
+                : _principalSpan(
+                    p.liquidity,
+                    slope,
+                    uint24(frontier - p.lower) / uint24(tickSpacing),
+                    uint24(p.claimedUpper - p.lower) / uint24(tickSpacing)
+                );
+            (proceeds0,) = _chargeMakerFee(token0, positionId, gross0);
             p.claimedUpper = frontier;
         }
         if (frontier > p.lower) {
-            _writeBidDelta(frontier - tickSpacing, bidDelta[frontier - tickSpacing] - int256(uint256(p.liquidity)));
-            _writeBidDelta(p.lower - tickSpacing, bidDelta[p.lower - tickSpacing] + int256(uint256(p.liquidity)));
-            refund1 = _uniformSpanValue(p.lower, frontier, p.liquidity, false);
+            if (slope == 0) {
+                _writeBidDelta(frontier - tickSpacing, bidDelta[frontier - tickSpacing] - int256(uint256(p.liquidity)));
+                _writeBidDelta(p.lower - tickSpacing, bidDelta[p.lower - tickSpacing] + int256(uint256(p.liquidity)));
+                refund1 = _uniformSpanValue(p.lower, frontier, p.liquidity, false);
+            } else {
+                _removeBidShaped(frontier, p.lower, p.upper, p.liquidity, slope);
+                refund1 = _shapedSpanValue(p.lower, p.lower, frontier, p.liquidity, slope, false);
+            }
         }
         p.live = false;
+        if (slope != 0) delete _positionSlope[positionId];
 
         if (proceeds0 > 0) require(token0.transfer(p.owner, proceeds0), "transfer out failed");
         if (refund1 > 0) require(token1.transfer(p.owner, refund1), "transfer out failed");

@@ -82,6 +82,12 @@ abstract contract FrontierBookBase {
     // clocks are keyed by the interval's LOWER boundary. Uniform sizes only
     // (shapes mirror mechanically; kept ask-side for now).
     mapping(int24 => int256) public bidDelta; // +B at bid frontiers (interval lower), -B at lower-s
+    // SECOND-ORDER bid deltas for shaped bids — the DOWNWARD mirror of
+    // frontierSlope. A bid ladder anchored at `lower` with size l0 + m*j (j up
+    // from lower) presents, to the top-down sweep, an affine profile in the
+    // downward index k: base = top size, slope = -m. bidSlope carries that
+    // downward per-level increment; uniform bids never touch it.
+    mapping(int24 => int256) public bidSlope;
     mapping(int16 => uint256) public bidBitmap;
 
     // Mirror of the high-water stack for DOWN-sweeps: one record per
@@ -453,6 +459,9 @@ abstract contract FrontierBookBase {
         bool touchB = oldB == 0 || newB == 0;
         if (!touchA && !touchB) return;
 
+        // combined occupancy: a slope-only endpoint must keep its bit set
+        bool setA = newA != 0 || bidSlope[a] != 0;
+        bool setB = newB != 0 || bidSlope[b] != 0;
         int24 cA = a / tickSpacing;
         int16 wordA = int16(cA >> 8);
         uint256 maskA = uint256(1) << uint8(uint24(cA));
@@ -462,16 +471,16 @@ abstract contract FrontierBookBase {
             uint256 maskB = uint256(1) << uint8(uint24(cB));
             if (wordA == wordB) {
                 uint256 word = bidBitmap[wordA];
-                if (touchA) word = newA != 0 ? word | maskA : word & ~maskA;
-                word = newB != 0 ? word | maskB : word & ~maskB;
+                if (touchA) word = setA ? word | maskA : word & ~maskA;
+                word = setB ? word | maskB : word & ~maskB;
                 bidBitmap[wordA] = word;
                 return;
             }
-            if (touchA) _syncBidBit(wordA, maskA, newA != 0);
-            _syncBidBit(wordB, maskB, newB != 0);
+            if (touchA) _syncBidBit(wordA, maskA, setA);
+            _syncBidBit(wordB, maskB, setB);
             return;
         }
-        _syncBidBit(wordA, maskA, newA != 0);
+        _syncBidBit(wordA, maskA, setA);
     }
 
     function _syncBidBit(int16 wordPos, uint256 mask, bool set) internal {
@@ -483,18 +492,79 @@ abstract contract FrontierBookBase {
         }
     }
 
-    /// @dev Bid mirror of _writeDelta, maintaining the bid bitmap.
+    /// @dev Bid mirror of _writeDelta, maintaining the bid bitmap. A bit is set
+    /// iff bidDelta != 0 OR bidSlope != 0, so a slope-only endpoint stays
+    /// visible to the down-sweep (which telescopes between set bits).
     function _writeBidDelta(int24 t, int256 newVal) internal {
         int256 old = bidDelta[t];
         if (old == newVal) return;
         bidDelta[t] = newVal;
-        if (old == 0 || newVal == 0) {
-            int24 c = t / tickSpacing;
-            int16 wordPos = int16(c >> 8);
-            uint8 bitPos = uint8(uint24(c));
-            if (newVal != 0) bidBitmap[wordPos] |= (uint256(1) << bitPos);
-            else bidBitmap[wordPos] &= ~(uint256(1) << bitPos);
+        if (old == 0 || newVal == 0) _syncBidBitCombined(t);
+    }
+
+    /// @dev Bid mirror of _writeSlope.
+    function _writeBidSlope(int24 t, int256 newVal) internal {
+        int256 old = bidSlope[t];
+        if (old == newVal) return;
+        bidSlope[t] = newVal;
+        if (old == 0 || newVal == 0) _syncBidBitCombined(t);
+    }
+
+    /// @dev Set the bid bit iff bidDelta[t] != 0 OR bidSlope[t] != 0.
+    function _syncBidBitCombined(int24 t) internal {
+        bool set = bidDelta[t] != 0 || bidSlope[t] != 0;
+        int24 c = t / tickSpacing;
+        int16 wordPos = int16(c >> 8);
+        uint256 mask = uint256(1) << uint8(uint24(c));
+        uint256 word = bidBitmap[wordPos];
+        if (set) {
+            if (word & mask == 0) bidBitmap[wordPos] = word | mask;
+        } else {
+            if (word & mask != 0) bidBitmap[wordPos] = word & ~mask;
         }
+    }
+
+    /// @dev SHAPED bid endpoints: the downward mirror of `_addOrder`. The
+    /// top-down sweep sees the ladder as base `topSize` at `upper-s` decreasing
+    /// by `m` each level down to `l0` at `lower`. Endpoints are keyed at
+    /// `tick-s` like the rest of the bid ledger; the downward slope is `-m`,
+    /// kicking in one level below the top and ending one below the bottom.
+    function _addBidShaped(int24 lower, int24 upper, uint128 l0, int128 m) internal {
+        uint24 n = _levels(lower, upper);
+        int256 topSize = _sizeAt(l0, m, n - 1);
+        int256 downSlope = -int256(m);
+        _writeBidDelta(upper - tickSpacing, bidDelta[upper - tickSpacing] + topSize);
+        _writeBidDelta(lower - tickSpacing, bidDelta[lower - tickSpacing] - int256(uint256(l0)));
+        if (m != 0) {
+            // single-level orders: the two slope writes hit the same slot, net 0
+            _writeBidSlope(upper - 2 * tickSpacing, bidSlope[upper - 2 * tickSpacing] + downSlope);
+            _writeBidSlope(lower - tickSpacing, bidSlope[lower - tickSpacing] - downSlope);
+        }
+    }
+
+    /// @dev Remove the UNFILLED bid tail [lower, frontier). Mirror of
+    /// `_removeOrderAt`: an untouched bid (frontier == upper) still carries its
+    /// original top endpoint; a rolled-into one has its survivor base/slope
+    /// parked at `frontier-s`. The bottom endpoint at `lower-s` is never
+    /// consumed (fills come from the top), so it is always undone directly.
+    function _removeBidShaped(int24 frontier, int24 lower, int24 upper, uint128 l0, int128 m) internal {
+        uint24 jR = uint24(frontier - lower) / uint24(tickSpacing);
+        uint24 n = _levels(lower, upper);
+        int256 downSlope = -int256(m);
+        if (frontier == upper) {
+            _writeBidDelta(upper - tickSpacing, bidDelta[upper - tickSpacing] - _sizeAt(l0, m, n - 1));
+            if (m != 0) {
+                _writeBidSlope(upper - 2 * tickSpacing, bidSlope[upper - 2 * tickSpacing] - downSlope);
+            }
+        } else {
+            // bid frontier is the LAST FILLED level (j == jR); the survivor base
+            // parked at frontier-s is that level's size, and its slope rolls it
+            // down to the top of the unfilled tail. Subtract the stored base.
+            _writeBidDelta(frontier - tickSpacing, bidDelta[frontier - tickSpacing] - _sizeAt(l0, m, jR));
+            if (m != 0) _writeBidSlope(frontier - tickSpacing, bidSlope[frontier - tickSpacing] - downSlope);
+        }
+        _writeBidDelta(lower - tickSpacing, bidDelta[lower - tickSpacing] + int256(uint256(l0)));
+        if (m != 0) _writeBidSlope(lower - tickSpacing, bidSlope[lower - tickSpacing] + downSlope);
     }
 
     /// @dev Largest spacing-aligned t in [minT, fromT] with nonzero bidDelta,
@@ -623,6 +693,56 @@ abstract contract FrontierBookBase {
         require(tot0 >= 0 && val >= 0, "negative run");
         in0 = uint256(tot0);
         out1 = uint256(val) / PRICE_SCALE;
+    }
+
+    /// @dev token0 collected and token1 paid out (floor, contract-favorable)
+    /// for an affine DESCENDING run of `n` levels starting at level `e` with
+    /// start size `a0` and per-(downward-)level slope `slope`. Levels descend
+    /// e, e-s, ...: size(k) = a0 + slope*k, rate(k) = c0 - c1*k, so the value
+    /// is a quadratic series. Linear curve only.
+    function _bidRunAmounts(int24 e, int256 a0, int256 slope, uint256 n)
+        internal
+        view
+        virtual
+        returns (uint256 in0, uint256 out1)
+    {
+        int256 ni = int256(n);
+        int256 sumK = (ni * (ni - 1)) / 2;
+        int256 sumK2 = ((ni - 1) * ni * (2 * ni - 1)) / 6;
+        int256 tot0 = a0 * ni + slope * sumK;
+        int256 c0 = int256(PRICE_SCALE) + int256(e) * 1e15;
+        int256 c1 = int256(tickSpacing) * 1e15;
+        // sum_k (a0 + slope k)(c0 - c1 k)
+        int256 val = a0 * c0 * ni + (slope * c0 - a0 * c1) * sumK - slope * c1 * sumK2;
+        require(tot0 >= 0 && val >= 0, "negative bid run");
+        in0 = uint256(tot0);
+        out1 = uint256(val) / PRICE_SCALE;
+    }
+
+    /// @dev token1 value of a shaped span: sum over levels j in
+    /// [(a-lower)/s, (b-lower)/s) of size(j)*rate(tick(j)), size(j)=l0+m*j.
+    /// `roundUp` = book-favorable for bid deposits (pull ceil); floor for
+    /// refunds. Linear curve only — the slope==0 path stays on the virtual
+    /// `_uniformSpanValue`/`_askSpan`. Generalizes `_spanAmt1` with rounding.
+    function _shapedSpanValue(int24 lower, int24 a, int24 b, uint128 l0, int128 m, bool roundUp)
+        internal
+        view
+        virtual
+        returns (uint256)
+    {
+        int256 sp = int256(tickSpacing);
+        int256 ja = (int256(a) - int256(lower)) / sp;
+        int256 nn = (int256(b) - int256(a)) / sp;
+        int256 jb = ja + nn; // exclusive
+        int256 sj = ((ja + jb - 1) * nn) / 2;
+        int256 sj2 = ((jb - 1) * jb * (2 * jb - 1) - (ja - 1) * ja * (2 * ja - 1)) / 6;
+        int256 L0 = int256(uint256(l0));
+        int256 M = int256(m);
+        int256 c0 = int256(PRICE_SCALE) + int256(lower) * 1e15;
+        int256 c1 = sp * 1e15;
+        int256 total = L0 * c0 * nn + (L0 * c1 + M * c0) * sj + M * c1 * sj2;
+        require(total >= 0, "rate underflow");
+        return roundUp ? (uint256(total) + PRICE_SCALE - 1) / PRICE_SCALE : uint256(total) / PRICE_SCALE;
     }
 
     function _pull0(address payer, uint256 amount) internal {
