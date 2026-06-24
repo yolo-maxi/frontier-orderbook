@@ -128,6 +128,84 @@ const codeTabs: CodeTab[] = [
   },
 ]
 
+const SOL_KEYWORDS = new Set([
+  'contract', 'is', 'function', 'external', 'public', 'private', 'internal',
+  'view', 'pure', 'payable', 'returns', 'return', 'memory', 'storage', 'calldata',
+  'require', 'new', 'emit', 'mapping', 'if', 'else', 'for', 'while', 'using',
+  'override', 'virtual', 'constant', 'immutable',
+])
+const SOL_TYPE = /^(?:u?int\d*|address|bool|bytes\d*|string)\b/
+const SOL_KW = /^[A-Za-z_$][\w$]*/
+
+function highlightSolidity(line: string): string {
+  let s = line
+  let prevNonWs = ''
+  let out = ''
+  const push = (cls: string, text: string) => {
+    const safe = escapeHtml(text)
+    out += cls ? `<span class="tok-${cls}">${safe}</span>` : safe
+  }
+  while (s.length) {
+    // line comment — rest of the line
+    if (s.startsWith('//')) {
+      push('comment', s)
+      break
+    }
+    // string literal
+    const str = /^"(?:[^"\\]|\\.)*"/.exec(s)
+    if (str) {
+      push('str', str[0])
+      s = s.slice(str[0].length)
+      prevNonWs = '"'
+      continue
+    }
+    // type names
+    const ty = SOL_TYPE.exec(s)
+    if (ty) {
+      push('type', ty[0])
+      s = s.slice(ty[0].length)
+      prevNonWs = ty[0].slice(-1)
+      continue
+    }
+    // identifier / keyword
+    const id = SOL_KW.exec(s)
+    if (id) {
+      const word = id[0]
+      const rest = s.slice(word.length)
+      let cls = ''
+      if (SOL_KEYWORDS.has(word)) cls = 'kw'
+      else if (word === 'true' || word === 'false') cls = 'num'
+      else if (prevNonWs === '.') cls = 'prop'
+      else if (/^\s*\(/.test(rest)) cls = 'fn'
+      push(cls, word)
+      s = rest
+      prevNonWs = word.slice(-1)
+      continue
+    }
+    // number
+    const num = /^\d[\w]*/.exec(s)
+    if (num) {
+      push('num', num[0])
+      s = s.slice(num[0].length)
+      prevNonWs = num[0].slice(-1)
+      continue
+    }
+    // whitespace
+    const ws = /^\s+/.exec(s)
+    if (ws) {
+      out += ws[0]
+      s = s.slice(ws[0].length)
+      continue
+    }
+    // single punctuation / other char
+    const ch = s[0]
+    push('punct', ch)
+    s = s.slice(1)
+    prevNonWs = ch
+  }
+  return out || '&nbsp;'
+}
+
 function renderCodeWindow(tabs: CodeTab[]) {
   let lastGroup = ''
   const tabBar = tabs
@@ -142,11 +220,7 @@ function renderCodeWindow(tabs: CodeTab[]) {
   const panes = tabs
     .map((t, i) => {
       const body = t.lines
-        .map((line) => {
-          const isComment = line.trimStart().startsWith('//')
-          const safe = escapeHtml(line) || '&nbsp;'
-          return `<span class="code-line${isComment ? ' code-comment' : ''}">${safe}</span>`
-        })
+        .map((line) => `<span class="code-line">${highlightSolidity(line)}</span>`)
         .join('')
       return `<pre class="cw-pane${i === 0 ? ' is-active' : ''}" data-cw-pane="${t.id}"><code>${body}</code></pre>`
     })
@@ -287,19 +361,21 @@ app.innerHTML = `
 
     <section id="build" class="section custody" aria-labelledby="build-title">
       <div class="section-kicker" data-reveal>Programmable, without giving up custody</div>
-      <div class="build-head" data-reveal>
-        <h2 id="build-title">Bots get your quotes. Builders get hooks. Nobody gets your coins.</h2>
-        <p>
-          Frontier runs on a granular permission system. Hand a market-making bot exactly the powers you
-          choose — requote, rebalance, recycle — and nothing else. It can manage your orders but never
-          withdraw your funds; fills and refunds always pay you.
-        </p>
-        <p>
-          Hooks let you attach your own logic to the book itself — custom markets, fee rules, strategies,
-          entire products running on top of real onchain liquidity. Click through the tabs below.
-        </p>
+      <div class="build-layout">
+        <div class="build-head" data-reveal>
+          <h2 id="build-title">Bots get your quotes. Builders get hooks. Nobody gets your coins.</h2>
+          <p>
+            Frontier runs on a granular permission system. Hand a market-making bot exactly the powers you
+            choose — requote, rebalance, recycle — and nothing else. It can manage your orders but never
+            withdraw your funds; fills and refunds always pay you.
+          </p>
+          <p>
+            Hooks let you attach your own logic to the book itself — custom markets, fee rules, strategies,
+            entire products running on top of real onchain liquidity. Click through the tabs.
+          </p>
+        </div>
+        ${renderCodeWindow(codeTabs)}
       </div>
-      ${renderCodeWindow(codeTabs)}
     </section>
 
     <section class="closing" aria-labelledby="closing-title">
