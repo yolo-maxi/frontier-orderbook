@@ -363,7 +363,7 @@ app.innerHTML = `
       <div class="section-kicker" data-reveal>Programmable, without giving up custody</div>
       <div class="build-layout">
         <div class="build-head" data-reveal>
-          <h2 id="build-title">Nobody gets your coins.</h2>
+          <h2 id="build-title">Programmable, never custodial.</h2>
           <p>
             Frontier runs on a granular permission system. Hand a market-making bot exactly the powers you
             choose — requote, rebalance, recycle — and nothing else. It can manage your orders but never
