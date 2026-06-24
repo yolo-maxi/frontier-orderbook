@@ -196,8 +196,8 @@ export const frontierExplainers: FrontierExplainer[] = [
     ],
     svg: `
 <svg class="fx-visual fx-visual--copy" viewBox="0 0 760 440" role="img" aria-labelledby="fx-copy-title fx-copy-desc">
-  <title id="fx-copy-title">Copy liquidity rebalances across the spread</title>
-  <desc id="fx-copy-desc">A valley order book. A trade consumes the best ask; the freed copy liquidity (a conserved unit) reappears on the far side, a new bid grows in near the spread, and the gold migrates onto it. The mirror happens when a bid is consumed. Loops continuously.</desc>
+  <title id="fx-copy-title">Copy liquidity crosses the spread with each trade</title>
+  <desc id="fx-copy-desc">A valley order book with a one-column spread at the price. A buy consumes the best ask; the copy-liquidity unit crosses the spread onto the new best bid. A sell does the mirror. Loops continuously.</desc>
   <defs>
     <linearGradient id="cl-bid" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#3ddc97" stop-opacity="1"/>
@@ -208,8 +208,8 @@ export const frontierExplainers: FrontierExplainer[] = [
       <stop offset="1" stop-color="#f6465d" stop-opacity=".25"/>
     </linearGradient>
     <pattern id="cl-gold" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(135)">
-      <rect width="8" height="8" fill="#f0b90b" fill-opacity=".16"/>
-      <path d="M0 0V8" stroke="#f0b90b" stroke-width="3" stroke-opacity=".9"/>
+      <rect width="8" height="8" fill="#f0b90b" fill-opacity=".18"/>
+      <path d="M0 0V8" stroke="#f0b90b" stroke-width="3" stroke-opacity=".95"/>
     </pattern>
   </defs>
   <rect class="fx-screen" x="1" y="1" width="758" height="438" rx="8"/>
@@ -250,29 +250,29 @@ export const frontierExplainers: FrontierExplainer[] = [
     <rect x="706" y="294" width="20" height="66" rx="4" fill="url(#cl-ask)"/>
     <rect x="732" y="312" width="20" height="48" rx="4" fill="url(#cl-ask)"/>
     <rect x="446" y="294" width="20" height="66" rx="4" fill="url(#cl-ask)">
-        <animate attributeName="height" begin="1s" dur="9s" repeatCount="indefinite" keyTimes="0;0.06;0.14;0.66;0.74;1" values="66;66;0;0;66;66" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1"/>
-        <animate attributeName="y" begin="1s" dur="9s" repeatCount="indefinite" keyTimes="0;0.06;0.14;0.66;0.74;1" values="294;294;360;360;294;294" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1"/>
+        <animate attributeName="height" begin="1s" dur="9s" repeatCount="indefinite" keyTimes="0;0.08;0.18;0.54;0.66;1" values="66;66;0;0;66;66" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1"/>
+        <animate attributeName="y" begin="1s" dur="9s" repeatCount="indefinite" keyTimes="0;0.08;0.18;0.54;0.66;1" values="294;294;360;360;294;294" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1"/>
       </rect>
     <rect x="420" y="360" width="20" height="0" rx="4" fill="url(#cl-bid)">
-        <animate attributeName="height" begin="1s" dur="9s" repeatCount="indefinite" keyTimes="0;0.24;0.32;0.48;0.56;1" values="0;0;48;48;0;0" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1"/>
-        <animate attributeName="y" begin="1s" dur="9s" repeatCount="indefinite" keyTimes="0;0.24;0.32;0.48;0.56;1" values="360;360;312;312;360;360" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1"/>
+        <animate attributeName="height" begin="1s" dur="9s" repeatCount="indefinite" keyTimes="0;0.12;0.24;0.5;0.6;1" values="0;0;48;48;0;0" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1"/>
+        <animate attributeName="y" begin="1s" dur="9s" repeatCount="indefinite" keyTimes="0;0.12;0.24;0.5;0.6;1" values="360;360;312;312;360;360" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1"/>
       </rect>
   </g>
-  <g class="fx-cl-copy">
-    <rect x="342" y="201" width="20" height="55" rx="4" fill="url(#cl-gold)" stroke="rgba(240,185,11,0.45)"></rect><rect x="498" y="201" width="20" height="55" rx="4" fill="url(#cl-gold)" stroke="rgba(240,185,11,0.45)"></rect>
-    <rect x="446" y="239" width="20" height="55" rx="4" fill="url(#cl-gold)" stroke="rgba(240,185,11,0.45)"><animate attributeName="x" begin="1s" dur="9s" repeatCount="indefinite" keyTimes="0;0.14;0.24;0.32;0.42;0.56;0.66;0.74;0.84;1" values="446;446;264;264;420;420;576;576;446;446" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1"/><animate attributeName="y" begin="1s" dur="9s" repeatCount="indefinite" keyTimes="0;0.14;0.24;0.32;0.42;0.56;0.66;0.74;0.84;1" values="239;239;181;181;257;257;181;181;239;239" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1"/></rect>
-  </g>
+  <g class="fx-cl-copy"><rect x="446" y="239" width="20" height="55" rx="4" fill="url(#cl-gold)" stroke="rgba(240,185,11,0.5)">
+        <animate attributeName="x" begin="1s" dur="9s" repeatCount="indefinite" keyTimes="0;0.1;0.24;0.52;0.66;1" values="446;446;420;420;446;446" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1"/>
+        <animate attributeName="y" begin="1s" dur="9s" repeatCount="indefinite" keyTimes="0;0.1;0.24;0.52;0.66;1" values="239;239;257;257;239;239" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1"/>
+      </rect></g>
   
     <g class="fx-cl-price">
       <line y1="96" y2="368" stroke="#f0b90b" stroke-width="2" stroke-opacity="0.9">
-        <animate attributeName="x1" begin="1s" dur="9s" repeatCount="indefinite" keyTimes="0;0.1;0.5;1" values="430;456;430;430" calcMode="discrete"/>
-        <animate attributeName="x2" begin="1s" dur="9s" repeatCount="indefinite" keyTimes="0;0.1;0.5;1" values="430;456;430;430" calcMode="discrete"/>
+        <animate attributeName="x1" begin="1s" dur="9s" repeatCount="indefinite" keyTimes="0;0.08;0.5;1" values="430;456;430;430" calcMode="discrete"/>
+        <animate attributeName="x2" begin="1s" dur="9s" repeatCount="indefinite" keyTimes="0;0.08;0.5;1" values="430;456;430;430" calcMode="discrete"/>
       </line>
       <g font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="15" font-weight="700" text-anchor="middle">
-        <animateTransform attributeName="transform" type="translate" begin="1s" dur="9s" repeatCount="indefinite" keyTimes="0;0.1;0.5;1" values="0 0;26 0;0 0;0 0" calcMode="discrete"/>
+        <animateTransform attributeName="transform" type="translate" begin="1s" dur="9s" repeatCount="indefinite" keyTimes="0;0.08;0.5;1" values="0 0;26 0;0 0;0 0" calcMode="discrete"/>
         <rect x="408" y="376" width="44" height="22" rx="5" fill="#0b0e11" stroke="rgba(240,185,11,0.5)"/>
-        <text x="430" y="392" fill="#f0b90b"><animate attributeName="opacity" begin="1s" dur="9s" repeatCount="indefinite" keyTimes="0;0.1;0.5;1" values="1;0;1;1" calcMode="discrete"/>43¢</text>
-        <text x="430" y="392" fill="#f0b90b"><animate attributeName="opacity" begin="1s" dur="9s" repeatCount="indefinite" keyTimes="0;0.1;0.5;1" values="0;1;0;0" calcMode="discrete"/>44¢</text>
+        <text x="430" y="392" fill="#f0b90b"><animate attributeName="opacity" begin="1s" dur="9s" repeatCount="indefinite" keyTimes="0;0.08;0.5;1" values="1;0;1;1" calcMode="discrete"/>43¢</text>
+        <text x="430" y="392" fill="#f0b90b"><animate attributeName="opacity" begin="1s" dur="9s" repeatCount="indefinite" keyTimes="0;0.08;0.5;1" values="0;1;0;0" calcMode="discrete"/>44¢</text>
       </g>
     </g>
 
@@ -281,7 +281,7 @@ export const frontierExplainers: FrontierExplainer[] = [
     <text x="70" y="392">37¢</text>
     <text x="700" y="392" text-anchor="end">48¢</text>
   </g>
-  <text x="385" y="420" text-anchor="middle" fill="#8a93a0" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="13">a conserved unit of copy liquidity redeploys to the side that needs it</text>
+  <text x="385" y="420" text-anchor="middle" fill="#8a93a0" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="13">copy liquidity stays at the price — it crosses the spread to back each new order</text>
 </svg>
 `,
   },
