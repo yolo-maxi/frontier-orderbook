@@ -1,12 +1,20 @@
 import { formatUnits } from "viem";
 import type { BookSummary, DepthLevel, PositionRow } from "../state/app";
-import { clampProb, tickToPrice } from "./format";
+import { alignTick, clampProb, tickToPrice } from "./format";
 
 export type Outcome = "YES" | "NO";
 
 export interface PredictionLevel {
+  /** Lower boundary of the rendered depth bucket. */
   probability: number;
+  /** Upper probability boundary of the rendered depth bucket. */
+  upperProbability: number;
+  /** Lower tick boundary of the rendered depth bucket. */
   tick: number;
+  /** Upper tick boundary of the rendered depth bucket. */
+  upperTick: number;
+  /** Width of this rendered bucket in book ticks. */
+  bucketTicks: number;
   size: number;
   cum: number;
 }
@@ -16,6 +24,8 @@ export interface PredictionBook {
   source: "live" | "synthetic";
   /** Book tick spacing; every resting order endpoint must align to this grid. */
   tickSpacing: number;
+  /** Rendered depth bucket width, always a whole multiple of tickSpacing. */
+  depthBucketTicks: number;
   /** True when the book has at least one resting order on either side. */
   hasMarket: boolean;
   bestBid: number | null;
@@ -94,18 +104,21 @@ function bookFromSide(
       ? (bestBid + bestAsk) / 2
       : bestBid ?? bestAsk ?? null;
   const hasMarket = bestBid !== null || bestAsk !== null;
+  const tickSpacing = summary?.tickSpacing && summary.tickSpacing > 0 ? summary.tickSpacing : defaultTickSpacing;
+  const depthBucketTicks = chooseDepthBucketTicks(depth, baseDecimals, tickSpacing);
   return {
     outcome,
     source: "live",
-    tickSpacing: summary?.tickSpacing && summary.tickSpacing > 0 ? summary.tickSpacing : defaultTickSpacing,
+    tickSpacing,
+    depthBucketTicks,
     hasMarket,
     bestBid,
     bestAsk,
     prob: mid ?? last,
     last,
     spread: bestBid !== null && bestAsk !== null ? Math.max(0, bestAsk - bestBid) : null,
-    bidDepth: makeDepth(depth, "bid", baseDecimals),
-    askDepth: makeDepth(depth, "ask", baseDecimals),
+    bidDepth: makeDepth(depth, "bid", baseDecimals, depthBucketTicks),
+    askDepth: makeDepth(depth, "ask", baseDecimals, depthBucketTicks),
   };
 }
 
@@ -137,6 +150,7 @@ export function buildPredictionBooks(
     outcome: "NO",
     source: "synthetic",
     tickSpacing: live?.tickSpacing ?? yes.tickSpacing,
+    depthBucketTicks: live?.depthBucketTicks ?? yes.depthBucketTicks,
     hasMarket: yes.hasMarket,
     bestBid: noBid,
     bestAsk: noAsk,
@@ -176,13 +190,31 @@ export function exposureFromPositions(positions: PositionRow[], baseDecimals = 6
   };
 }
 
-const BUCKET_TICKS = 25; // ~0.25¢ per depth bucket
 const MAX_BUCKETS = 13;
+const TARGET_BUCKETS = 10;
 
-/** Aggregate the per-tick ladder into price buckets, nearest-touch first, so the
- * depth view spans a meaningful range (~3¢/side) instead of 14 adjacent ticks. */
-function makeDepth(depth: DepthLevel[], side: "ask" | "bid", baseDecimals: number): PredictionLevel[] {
-  const raw = depth
+type RawDepthLevel = {
+  tick: number;
+  px: number;
+  size: number;
+};
+
+function normalizedTickSpacing(tickSpacing: number): number {
+  return Number.isFinite(tickSpacing) && tickSpacing > 0 ? Math.max(1, Math.trunc(tickSpacing)) : 1;
+}
+
+function bucketLowerTick(tick: number, bucketTicks: number): number {
+  return alignTick(tick, bucketTicks, false);
+}
+
+function bucketIndex(side: "ask" | "bid", startBucket: number, bucketLo: number, bucketTicks: number): number {
+  return side === "ask"
+    ? Math.floor((bucketLo - startBucket) / bucketTicks)
+    : Math.floor((startBucket - bucketLo) / bucketTicks);
+}
+
+function rawDepth(depth: DepthLevel[], side: "ask" | "bid", baseDecimals: number): RawDepthLevel[] {
+  return depth
     .map((d) => ({
       tick: d.tick,
       px: tickToPrice(d.tick),
@@ -190,29 +222,93 @@ function makeDepth(depth: DepthLevel[], side: "ask" | "bid", baseDecimals: numbe
     }))
     .filter((d) => d.size > 0 && inBand(d.px))
     .sort((a, b) => (side === "ask" ? a.tick - b.tick : b.tick - a.tick)); // nearest touch first
+}
+
+function sideBucketCount(raw: RawDepthLevel[], side: "ask" | "bid", bucketTicks: number): number {
+  if (raw.length === 0) return 0;
+  const startBucket = bucketLowerTick(raw[0].tick, bucketTicks);
+  const buckets = new Set<number>();
+  for (const r of raw) {
+    const bucketLo = bucketLowerTick(r.tick, bucketTicks);
+    const idx = bucketIndex(side, startBucket, bucketLo, bucketTicks);
+    if (idx >= 0) buckets.add(idx);
+  }
+  return buckets.size;
+}
+
+function chooseDepthBucketTicks(depth: DepthLevel[], baseDecimals: number, tickSpacing: number): number {
+  const spacing = normalizedTickSpacing(tickSpacing);
+  const askRaw = rawDepth(depth, "ask", baseDecimals);
+  const bidRaw = rawDepth(depth, "bid", baseDecimals);
+  if (askRaw.length === 0 && bidRaw.length === 0) return spacing;
+
+  // Grow only as much as needed for the denser side to land in the target
+  // 8-14-ish bucket range.
+  const minK = 1;
+  let bestK = minK;
+  let bestScore = Number.POSITIVE_INFINITY;
+  const maxK = Math.max(minK, 512);
+  for (let k = minK; k <= maxK; k += 1) {
+    const bucketTicks = spacing * k;
+    const count = Math.max(sideBucketCount(askRaw, "ask", bucketTicks), sideBucketCount(bidRaw, "bid", bucketTicks));
+    const score = count > MAX_BUCKETS ? count - MAX_BUCKETS : Math.abs(TARGET_BUCKETS - count) / 100;
+    if (score < bestScore) {
+      bestScore = score;
+      bestK = k;
+    }
+    if (count <= MAX_BUCKETS && count >= 8) return bucketTicks;
+  }
+  return spacing * bestK;
+}
+
+/** Aggregate the per-tick ladder into tickSpacing-aligned price buckets, nearest touch first. */
+function makeDepth(
+  depth: DepthLevel[],
+  side: "ask" | "bid",
+  baseDecimals: number,
+  bucketTicks: number,
+): PredictionLevel[] {
+  const raw = rawDepth(depth, side, baseDecimals);
   if (raw.length === 0) return [];
-  const startTick = raw[0].tick;
+  const startBucket = bucketLowerTick(raw[0].tick, bucketTicks);
   const buckets = new Map<number, { size: number; tick: number }>();
   for (const r of raw) {
-    const idx = Math.floor(Math.abs(r.tick - startTick) / BUCKET_TICKS);
+    const bucketLo = bucketLowerTick(r.tick, bucketTicks);
+    const idx = bucketIndex(side, startBucket, bucketLo, bucketTicks);
+    if (idx < 0) continue;
     if (idx >= MAX_BUCKETS) break;
     const b = buckets.get(idx);
     if (b) b.size += r.size;
-    else buckets.set(idx, { size: r.size, tick: r.tick });
+    else buckets.set(idx, { size: r.size, tick: bucketLo });
   }
   let cum = 0;
   return [...buckets.entries()]
     .sort((a, b) => a[0] - b[0])
     .map(([, b]) => {
       cum += b.size;
-      return { probability: clampProb(tickToPrice(b.tick)), tick: b.tick, size: b.size, cum };
+      return {
+        probability: clampProb(tickToPrice(b.tick)),
+        upperProbability: clampProb(tickToPrice(b.tick + bucketTicks)),
+        tick: b.tick,
+        upperTick: b.tick + bucketTicks,
+        bucketTicks,
+        size: b.size,
+        cum,
+      };
     });
 }
 
 function invertDepth(levels: PredictionLevel[], side: "ask" | "bid"): PredictionLevel[] {
   let cum = 0;
   return levels
-    .map((l) => ({ probability: clampProb(1 - l.probability), tick: -l.tick, size: l.size }))
+    .map((l) => ({
+      probability: clampProb(1 - tickToPrice(l.upperTick)),
+      upperProbability: clampProb(1 - tickToPrice(l.tick)),
+      tick: -l.upperTick,
+      upperTick: -l.tick,
+      bucketTicks: l.bucketTicks,
+      size: l.size,
+    }))
     .sort((a, b) => (side === "ask" ? a.probability - b.probability : b.probability - a.probability))
     .map((l) => {
       cum += l.size;

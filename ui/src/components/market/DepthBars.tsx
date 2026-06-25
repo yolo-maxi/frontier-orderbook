@@ -53,6 +53,7 @@ export function DepthBars({
   const mirrorReserve1 = mirrorLiquidity?.reserve1 ?? 0n;
   const book = outcome === "YES" ? yes : no;
   const tickSpacing = book.tickSpacing;
+  const bucketTicks = Math.max(tickSpacing, book.depthBucketTicks);
   const bids = book.bidDepth;
   const asks = book.askDepth;
   const all = [...bids, ...asks];
@@ -98,7 +99,6 @@ export function DepthBars({
   // A full-height range box represents this many shares. It scales with visible
   // book depth but never below 500 sh, matching the ticket's largest quick preset.
   const rangeSizeMax = Math.max(RANGE_SIZE_SCALE_FLOOR_SHARES, maxSize * 2);
-  const barW = Math.max(1.6, Math.min(4.5, 64 / Math.max(8, all.length)));
   const seededAskMirror = seedMirror && mirrorReserve0 === 0n ? maxSize * 1.6 : 0;
   const seededBidMirror = seedMirror && mirrorReserve1 === 0n ? maxSize * Math.max(0.3, mid) * 1.6 : 0;
   const askMirrorFill = allocateMirrorFill(asks, Number(formatUnits(mirrorReserve0, baseDec)) + seededAskMirror);
@@ -141,6 +141,18 @@ export function DepthBars({
     const { min, max } = tickBounds();
     const clamped = Math.max(0.01, Math.min(0.99, probability));
     return Math.max(min, Math.min(max, alignTick(priceToTick(clamped), tickSpacing, up)));
+  };
+  const bucketTickBounds = () => {
+    const { min, max } = tickBounds();
+    return {
+      min: alignTick(min, bucketTicks, true),
+      max: alignTick(max, bucketTicks, false),
+    };
+  };
+  const snapBucketTick = (probability: number, up: boolean) => {
+    const { min, max } = bucketTickBounds();
+    const clamped = Math.max(0.01, Math.min(0.99, probability));
+    return Math.max(min, Math.min(max, alignTick(priceToTick(clamped), bucketTicks, up)));
   };
   const tickToCents = (tick: number) => Number((tickToPrice(tick) * 100).toFixed(4));
   const sizeAt = (clientY: number) => {
@@ -189,17 +201,17 @@ export function DepthBars({
       nhi = clamp(d.startHi + delta);
     }
     if (nlo > nhi) [nlo, nhi] = [nhi, nlo];
-    let loTick = snapTick(nlo, false);
-    let hiTick = snapTick(nhi, true);
+    let loTick = snapBucketTick(nlo, false);
+    let hiTick = snapBucketTick(nhi, true);
     if (loTick > hiTick) [loTick, hiTick] = [hiTick, loTick];
     if (loTick >= hiTick) {
-      const { min, max } = tickBounds();
+      const { min, max } = bucketTickBounds();
       if (d.part === "hi") {
-        hiTick = Math.min(max, loTick + tickSpacing);
+        hiTick = Math.min(max, loTick + bucketTicks);
       } else {
-        loTick = Math.max(min, hiTick - tickSpacing);
+        loTick = Math.max(min, hiTick - bucketTicks);
       }
-      if (loTick >= hiTick) loTick = Math.max(min, hiTick - tickSpacing);
+      if (loTick >= hiTick) loTick = Math.max(min, hiTick - bucketTicks);
     }
     onDragRange(tickToCents(loTick), tickToCents(hiTick));
   };
@@ -255,11 +267,17 @@ export function DepthBars({
                 <div
                   className={`dbx-range-box ${pv.side} ${boxExtendsLeft ? "extends-left" : ""} ${boxExtendsRight ? "extends-right" : ""}`}
                   style={{ left: `${boxLeft}%`, width: `${boxW}%`, height: `${boxHeight}%` }}
+                  data-lo-tick={snapTick(lo, false)}
+                  data-hi-tick={snapTick(hi, true)}
+                  data-bucket-ticks={bucketTicks}
                 />
                 {/* transparent grab layer — sits above the bars so the box can be dragged */}
                 <div
                   className={`dbx-range-grab ${draggable ? "on" : ""} ${boxExtendsLeft ? "extends-left" : ""} ${boxExtendsRight ? "extends-right" : ""}`}
                   style={{ left: `${boxLeft}%`, width: `${boxW}%`, height: `${boxHeight}%` }}
+                  data-lo-tick={snapTick(lo, false)}
+                  data-hi-tick={snapTick(hi, true)}
+                  data-bucket-ticks={bucketTicks}
                   onPointerDown={draggable ? onDown : undefined}
                   onPointerMove={draggable ? onMove : undefined}
                   onPointerUp={draggable ? onUp : undefined}
@@ -282,8 +300,8 @@ export function DepthBars({
               <Bar
                 key={`b${i}`}
                 level={l}
-                x={x(l.probability)}
-                w={barW}
+                left={bucketLeft(l, xRaw)}
+                width={bucketWidth(l, xRaw)}
                 h={(l.size / maxSize) * 100}
                 mirrorFill={bidMirrorFill[i] ?? 0}
                 side="bid"
@@ -293,8 +311,8 @@ export function DepthBars({
               <Bar
                 key={`a${i}`}
                 level={l}
-                x={x(l.probability)}
-                w={barW}
+                left={bucketLeft(l, xRaw)}
+                width={bucketWidth(l, xRaw)}
                 h={(l.size / maxSize) * 100}
                 mirrorFill={askMirrorFill[i] ?? 0}
                 side="ask"
@@ -349,15 +367,15 @@ export function DepthBars({
 
 function Bar({
   level,
-  x,
-  w,
+  left,
+  width,
   h,
   mirrorFill,
   side,
 }: {
   level: PredictionLevel;
-  x: number;
-  w: number;
+  left: number;
+  width: number;
   h: number;
   mirrorFill: number;
   side: "bid" | "ask";
@@ -365,12 +383,29 @@ function Bar({
   return (
     <div
       className={`dbx-bar2 ${side}`}
-      title={`${fmtCents(level.probability, 1)} · ${level.size.toLocaleString("en-US", { maximumFractionDigits: 1 })} sh`}
-      style={{ left: `${x - w / 2}%`, width: `${w}%`, height: `${Math.max(3, h)}%` }}
+      title={`${fmtCents(level.probability, 1)}-${fmtCents(level.upperProbability, 1)} · ${level.size.toLocaleString("en-US", { maximumFractionDigits: 1 })} sh`}
+      style={{ left: `${left}%`, width: `${width}%`, height: `${Math.max(3, h)}%` }}
+      data-tick-lo={level.tick}
+      data-tick-hi={level.upperTick}
+      data-bucket-ticks={level.bucketTicks}
     >
       {mirrorFill > 0 && <span className="dbx-bar-mirror" style={{ height: `${Math.max(7, mirrorFill * 100)}%` }} />}
     </div>
   );
+}
+
+function bucketLeft(level: PredictionLevel, xRaw: (p: number) => number): number {
+  const lo = xRaw(level.probability);
+  const hi = xRaw(level.upperProbability);
+  return Math.max(0, Math.min(100, Math.min(lo, hi)));
+}
+
+function bucketWidth(level: PredictionLevel, xRaw: (p: number) => number): number {
+  const lo = xRaw(level.probability);
+  const hi = xRaw(level.upperProbability);
+  const left = Math.max(0, Math.min(100, Math.min(lo, hi)));
+  const right = Math.max(0, Math.min(100, Math.max(lo, hi)));
+  return right - left;
 }
 
 function fmtUsdShort(n: number): string {
@@ -389,7 +424,10 @@ function allocateMirrorFill(levels: PredictionLevel[], budget: number): number[]
 }
 
 function computeDepthAxis(mid: number, levels: PredictionLevel[]): DepthAxis {
-  const liquiditySpans = levels.map((l) => Math.abs(l.probability - mid));
+  const liquiditySpans = levels.flatMap((l) => [
+    Math.abs(l.probability - mid),
+    Math.abs(l.upperProbability - mid),
+  ]);
   const half = Math.max(0.006, ...liquiditySpans) * 1.16;
   return { pMin: mid - half, half };
 }
@@ -401,8 +439,9 @@ function hasDepthDrift(frozen: DepthAxis, live: DepthAxis, mid: number, levels: 
   const midPct = pct(mid);
   if (midPct < 20 || midPct > 80) return true;
   if (levels.some((l) => {
-    const x = pct(l.probability);
-    return x <= 2 || x >= 98;
+    const lo = pct(l.probability);
+    const hi = pct(l.upperProbability);
+    return lo <= 2 || lo >= 98 || hi <= 2 || hi >= 98;
   })) {
     return true;
   }
