@@ -1,37 +1,37 @@
 {
   "name": "Frontier Testnet \u2014 YES/USDC",
-  "chainId": 5042002,
-  "rpcUrl": "https://rpc.testnet.arc.network",
+  "chainId": 84532,
+  "rpcUrl": "https://sepolia.base.org",
   "contracts": {
-    "book": "0x8dF8bba836512dEFf4B3755EA0b0c5B81764a83D",
-    "router": "0x965648Aecdd23b91970E497f497D51AAFFFBEaDD",
-    "lens": "0x25C53b1E4f36B17187C6e0Bc27F59Ba9feb44a37",
-    "factory": "0xE391ab3eA709f66896eE774FBD16096b0e2972a6",
-    "weth": "0x206f4b9069757A82d2059C369A9ED0c66fc437ad",
-    "usdc": "0xfF3088439D59559eb3Ba740429eBBA5303FB3D80"
+    "book": "0xFC1f8528C1E6beEe033e3c05dF24e3241Efe6AA5",
+    "router": "0x56309b3eBF8cc93Eb7FE2aF5B5f4208d0dC858f8",
+    "lens": "0x72D5008727de18CE33e1D1A85D665E5dCc308fe5",
+    "factory": "0x044fb9C1A90ee3e677677f8929ad9bB1AFa6aecC",
+    "weth": "0x2b4920Bc11f1919Ec05468e4AFE17207dA282893",
+    "usdc": "0x11A7892391A5599E51d88CdaE8e558d3c6EB4967"
   },
   "tokens": {
     "base": "YES",
     "quote": "USDC",
-    "baseAddress": "0x206f4b9069757A82d2059C369A9ED0c66fc437ad",
-    "quoteAddress": "0xfF3088439D59559eb3Ba740429eBBA5303FB3D80",
+    "baseAddress": "0x2b4920Bc11f1919Ec05468e4AFE17207dA282893",
+    "quoteAddress": "0x11A7892391A5599E51d88CdaE8e558d3c6EB4967",
     "baseDecimals": 6,
     "quoteDecimals": 6
   },
   "darkbox": {
-    "network": "frontier-testnet",
-    "marketFactory": "0x23bc8FB74d4Bb89e899BC1558B08A843E6eE9796",
-    "syntheticUSDC": "0xfF3088439D59559eb3Ba740429eBBA5303FB3D80",
+    "network": "base-sepolia",
+    "marketFactory": "0x5A6241Be0396A86f00243A394dAee48945ABA364",
+    "syntheticUSDC": "0x11A7892391A5599E51d88CdaE8e558d3c6EB4967",
     "selectedSide": "yes",
+    "category": "Crypto \u00b7 Price",
     "market": {
-      "marketId": "0x411057b1581c43730758ee056a2a9f92c097dce4ad350b054e987742812184a9",
-      "market": "0x4fbe02ed6F654ce151f993EAaf4FB5b2a83B32E9",
+      "marketId": "0x8422aa49d62ceb9494b66627b7870b2f4f053b7e49b21460c8700da30bceb976",
+      "market": "0x7E04D5B83b96dfE40Ad352C1339Aa4eE85E85239",
       "question": "Will ETH close above $5,000 in 2026?",
-      "yesToken": "0x206f4b9069757A82d2059C369A9ED0c66fc437ad",
-      "noToken": "0x95c9e2D314166531DdF20d1a45b5dC3dc528bdC1",
-      "yesBook": "0x8dF8bba836512dEFf4B3755EA0b0c5B81764a83D",
-      "noBook": "0xb14cA2720F22E98aABce78a1F9f032D0dBaE5ED8"
-    },
-    "category": "Crypto \u00b7 Price"
+      "yesToken": "0x2b4920Bc11f1919Ec05468e4AFE17207dA282893",
+      "noToken": "0x081Fc663414B1b994F3A94a2Bd9fD666a2F55aA5",
+      "yesBook": "0xFC1f8528C1E6beEe033e3c05dF24e3241Efe6AA5",
+      "noBook": "0x0d2A832bdd371C7621D6bbCb932e9FbBE2Ed7Dc0"
+    }
   }
 }
