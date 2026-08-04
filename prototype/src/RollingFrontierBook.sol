@@ -365,6 +365,10 @@ contract RollingFrontierBook is IRangeOrderBook, FrontierBookBase {
         _makerOpsCall();
     }
 
+    function quarantineBlockedPosition(uint256) external returns (uint256 amount0, uint256 amount1) {
+        _makerOpsCall();
+    }
+
     function depositShadow(uint256, uint256, uint256)
         external
         returns (uint256 shares, uint256 amount0, uint256 amount1)

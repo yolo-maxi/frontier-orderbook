@@ -4,6 +4,18 @@ pragma solidity ^0.8.24;
 import {FrontierBookBase} from "./FrontierBookBase.sol";
 import {FrontierHookFlags, IFrontierHooks} from "./hooks/IFrontierHooks.sol";
 
+interface IB20PositionQuarantine {
+    function canQuarantine(address account) external view returns (bool);
+    function recordPositionQuarantine(
+        address owner,
+        uint256 positionId,
+        address token0,
+        address token1,
+        uint256 amount0,
+        uint256 amount1
+    ) external;
+}
+
 /// @title FrontierMakerOps — the book's cold maker-management surface
 ///
 /// EIP-170 companion to RollingFrontierBook: requotes, cancels, and
@@ -303,5 +315,71 @@ contract FrontierMakerOps is FrontierBookBase {
         require(p.isBid, "not a bid");
         _authOwner(p.owner);
         return cancelBidWithWitness(positionId, _bidFrontier(p));
+    }
+
+    /// @notice Permissionless unwind for B20 policy-blocked accounts. Anyone
+    /// may remove the blocked owner's maker position from live liquidity, but
+    /// all value is transferred to the policy hook/quarantine receiver and
+    /// recorded for the rightful owner. The caller receives nothing.
+    function quarantineBlockedPosition(uint256 positionId) external returns (uint256 amount0, uint256 amount1) {
+        Position storage p = positions[positionId];
+        require(p.live, "not live");
+        address h = address(hooks);
+        require(h != address(0), "no quarantine");
+        require(IB20PositionQuarantine(h).canQuarantine(p.owner), "owner not blocked");
+
+        address owner = p.owner;
+        if (p.isBid) {
+            (amount0, amount1) = _quarantineBid(positionId, p);
+        } else {
+            (amount0, amount1) = _quarantineAsk(positionId, p);
+        }
+
+        if (amount0 > 0) require(token0.transfer(h, amount0), "transfer0 failed");
+        if (amount1 > 0) require(token1.transfer(h, amount1), "transfer1 failed");
+        IB20PositionQuarantine(h).recordPositionQuarantine(
+            owner, positionId, address(token0), address(token1), amount0, amount1
+        );
+        _callHook(
+            FrontierHookFlags.AFTER_CANCEL_FLAG,
+            abi.encodeCall(IFrontierHooks.afterCancel, (msg.sender, positionId, amount1, amount0)),
+            IFrontierHooks.afterCancel.selector
+        );
+    }
+
+    function _quarantineAsk(uint256 positionId, Position storage p)
+        internal
+        returns (uint256 principal0, uint256 proceeds1)
+    {
+        int24 frontier = _frontier(p);
+        if (frontier > p.claimedUpper) {
+            proceeds1 = _spanAmt1(p, p.claimedUpper, frontier);
+            p.claimedUpper = frontier;
+        }
+        if (frontier < p.upper) {
+            _removeOrderAt(frontier, p.lower, p.upper, p.liquidity, p.slope);
+            principal0 = _principalSpan(p.liquidity, p.slope, _levelOf(p, frontier), _levels(p.lower, p.upper));
+        }
+        p.live = false;
+        emit Cancel(positionId, proceeds1, principal0);
+    }
+
+    function _quarantineBid(uint256 positionId, Position storage p)
+        internal
+        returns (uint256 proceeds0, uint256 refund1)
+    {
+        int24 frontier = _bidFrontier(p);
+        if (frontier < p.claimedUpper) {
+            proceeds0 =
+                uint256(p.liquidity) * (uint256(uint24(p.claimedUpper - frontier)) / uint256(uint24(tickSpacing)));
+            p.claimedUpper = frontier;
+        }
+        if (frontier > p.lower) {
+            _writeBidDelta(frontier - tickSpacing, bidDelta[frontier - tickSpacing] - int256(uint256(p.liquidity)));
+            _writeBidDelta(p.lower - tickSpacing, bidDelta[p.lower - tickSpacing] + int256(uint256(p.liquidity)));
+            refund1 = _uniformSpanValue(p.lower, frontier, p.liquidity, false);
+        }
+        p.live = false;
+        emit Cancel(positionId, proceeds0, refund1);
     }
 }
